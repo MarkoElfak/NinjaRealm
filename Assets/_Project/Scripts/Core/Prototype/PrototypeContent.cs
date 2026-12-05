@@ -415,7 +415,7 @@ namespace NinjaRealm.Core.Prototype
                 Stage(2, 4, flameWardens, 11, tiles: Tiles(Mine(sacredSpring, 2, 0), Mine(stoneRidge, 3, 3), Mine(bloodAltar, 5, 2),
                     Theirs(emberBrazier, 3, 3), Theirs(meditationStone, 3, 0))),
                 Stage(2, 5, lavaBridge, 12, tiles: Tiles(Mine(barricade, 3, 3), Mine(highGround, 2, 0), Mine(meditationStone, 4, 0),
-                    Theirs(barricade, 3, 3), Theirs(emberBrazier, 4, 3))),
+                    Theirs(barricade, 3, 3), Theirs(emberBrazier, 4, 0))),
                 Stage(2, 6, emberClan, 13, tiles: Tiles(Mine(stoneRidge, 2, 3), Mine(sacredSpring, 4, 1), Mine(galePeak, 4, 3),
                     Theirs(emberBrazier, 3, 3), Theirs(emberBrazier, 2, 3))),
                 Stage(2, 7, smokeTemple, 14, tiles: Tiles(Mine(mudFlats, 3, 3), Mine(bloodAltar, 2, 3), Mine(highGround, 3, 0),

@@ -23,3 +23,24 @@ MonoBehaviour:
   firstClearKarma: 0
   firstClearSteel: 0
   firstClearNinja: {fileID: 0}
+  tiles:
+  - tile: {fileID: 11400000, guid: a9729fd94e6014c7da2c61bf971f658f, type: 2}
+    team: 0
+    column: 3
+    rowFromBack: 3
+  - tile: {fileID: 11400000, guid: 3e2e104ec72874fcc9367330865a782e, type: 2}
+    team: 0
+    column: 2
+    rowFromBack: 0
+  - tile: {fileID: 11400000, guid: add2d18e95fd24e4492dd55bcbadc6e9, type: 2}
+    team: 0
+    column: 4
+    rowFromBack: 0
+  - tile: {fileID: 11400000, guid: a9729fd94e6014c7da2c61bf971f658f, type: 2}
+    team: 1
+    column: 3
+    rowFromBack: 3
+  - tile: {fileID: 11400000, guid: 5e762c7458baa49aa915559744e16f87, type: 2}
+    team: 1
+    column: 4
+    rowFromBack: 0

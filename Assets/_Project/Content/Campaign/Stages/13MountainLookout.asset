@@ -23,3 +23,8 @@ MonoBehaviour:
   firstClearKarma: 0
   firstClearSteel: 0
   firstClearNinja: {fileID: 0}
+  tiles:
+  - tile: {fileID: 11400000, guid: 5e762c7458baa49aa915559744e16f87, type: 2}
+    team: 0
+    column: 2
+    rowFromBack: 3

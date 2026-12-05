@@ -18,12 +18,12 @@ MonoBehaviour:
     slows them by 30% for 2s.
   castTimeSeconds: 0.5
   actions:
-  - rid: 9055203296589381754
-  - rid: 9055203296589381755
+  - rid: 1299951624741191775
+  - rid: 1299951624741191776
   references:
     version: 2
     RefIds:
-    - rid: 9055203296589381754
+    - rid: 1299951624741191775
       type: {class: DamageAction, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
       data:
         target:
@@ -34,7 +34,7 @@ MonoBehaviour:
         baseDamage: 0
         attackDamagePercent: 220
         scalesWithAbilityPower: 0
-    - rid: 9055203296589381755
+    - rid: 1299951624741191776
       type: {class: ApplyStatusAction, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
       data:
         target:

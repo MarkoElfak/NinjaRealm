@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf5fe68887f64d47a823e575edce818a, type: 3}
+  m_Name: SacredSpring
+  m_EditorClassIdentifier: NinjaRealm.Core::NinjaRealm.Core.Definitions.TileDefinition
+  id: tile.sacred_spring
+  displayName: Sacred Spring
+  color: {r: 0.3, g: 0.65, b: 1, a: 1}
+  description: A clear spring that feeds Water's healing and douses Fire.
+  rows: 0
+  parts:
+  - traits:
+    - {fileID: 11400000, guid: df63a4a185d7d4cd38d0589986b1e3c6, type: 2}
+    harmful: 0
+    effects:
+    - rid: 1299951624741191724
+    - rid: 1299951624741191725
+    text: 
+  - traits:
+    - {fileID: 11400000, guid: fe46e266156c74316a3a65387c0fb69b, type: 2}
+    harmful: 1
+    effects:
+    - rid: 1299951624741191726
+    text: 
+  references:
+    version: 2
+    RefIds:
+    - rid: 1299951624741191724
+      type: {class: StatModifierEffect, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
+      data:
+        holders: 0
+        stat: {fileID: 11400000, guid: 7715c11003ae84bb5a8cc37a67519ae4, type: 2}
+        operation: 0
+        value: 25
+    - rid: 1299951624741191725
+      type: {class: StatModifierEffect, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
+      data:
+        holders: 0
+        stat: {fileID: 11400000, guid: 0ddf73056149a4b4899e3a5cd03c6189, type: 2}
+        operation: 0
+        value: 20
+    - rid: 1299951624741191726
+      type: {class: StatModifierEffect, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
+      data:
+        holders: 0
+        stat: {fileID: 11400000, guid: 042efc9b76e8544529a2a3b66d29458e, type: 2}
+        operation: 1
+        value: -20

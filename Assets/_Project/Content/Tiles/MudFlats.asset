@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf5fe68887f64d47a823e575edce818a, type: 3}
+  m_Name: MudFlats
+  m_EditorClassIdentifier: NinjaRealm.Core::NinjaRealm.Core.Definitions.TileDefinition
+  id: tile.mud_flats
+  displayName: Mud Flats
+  color: {r: 0.45, g: 0.38, b: 0.25, a: 1}
+  description: 'Thick mud: hard to knock down, harder to walk out of.'
+  rows: 0
+  parts:
+  - traits: []
+    harmful: 0
+    effects:
+    - rid: 1299951624741191758
+    - rid: 1299951624741191759
+    text: 
+  - traits: []
+    harmful: 1
+    effects:
+    - rid: 1299951624741191760
+    text: 
+  references:
+    version: 2
+    RefIds:
+    - rid: 1299951624741191758
+      type: {class: StatModifierEffect, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
+      data:
+        holders: 0
+        stat: {fileID: 11400000, guid: 5b14552f08bab4bf7949b9a1e163e33e, type: 2}
+        operation: 0
+        value: 25
+    - rid: 1299951624741191759
+      type: {class: StatModifierEffect, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
+      data:
+        holders: 0
+        stat: {fileID: 11400000, guid: 5f926ad93d96c4977b8c2e8ffc1cfc83, type: 2}
+        operation: 0
+        value: 25
+    - rid: 1299951624741191760
+      type: {class: StatModifierEffect, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
+      data:
+        holders: 0
+        stat: {fileID: 11400000, guid: c2a437464f70641128e223cf14f24a5a, type: 2}
+        operation: 1
+        value: -40
