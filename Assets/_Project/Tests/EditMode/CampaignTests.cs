@@ -102,13 +102,14 @@ namespace NinjaRealm.Tests
         }
 
         [Test]
-        public void Boss_FightsWithItsStars()
+        public void BossStage_FightsItsCreatureBesideOneStarNinjas()
         {
-            var chief = Stage("1_8");
+            var troll = Stage("1_8");
 
-            Assert.AreEqual(new NinjaRank(chief.Level, 2), chief.RankOf(Ninja("kaito")));
-            Assert.AreEqual(new NinjaRank(chief.Level, 1), chief.RankOf(Ninja("daichi")));
-            Assert.AreEqual(Ninja("mei"), chief.FirstClearNinja);
+            Assert.AreEqual(database.Get<BossDefinition>("boss.moss_troll"), troll.Creature);
+            Assert.AreEqual(new NinjaRank(troll.Level, 1), troll.RankOf(Ninja("kaito")));
+            Assert.AreEqual(new NinjaRank(troll.Level, 1), troll.RankOf(Ninja("daichi")));
+            Assert.AreEqual(Ninja("mei"), troll.FirstClearNinja);
             Assert.AreEqual(new NinjaRank(1, 1), Stage("1_1").RankOf(Ninja("kaito")));
         }
 
