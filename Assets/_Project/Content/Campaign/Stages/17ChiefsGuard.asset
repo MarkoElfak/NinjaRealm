@@ -15,7 +15,7 @@ MonoBehaviour:
   id: stage.1_7
   displayName: 1-7 Chief's Guard
   lineup: {fileID: 11400000, guid: 52ab165dafee2442e85f7f62504f94e7, type: 2}
-  level: 4
+  level: 3
   kind: 0
   rewardTier: 2
   boss: {fileID: 0}

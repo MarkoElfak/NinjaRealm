@@ -15,7 +15,7 @@ MonoBehaviour:
   id: lineup.shogun_guard
   displayName: Shogun's Guard
   description: 'The Shogun''s elite: every synergy they can field, the best weapons,
-    and a two-star Goro.'
+    a two-star Goro and Ryuu, a legend of the tides.'
   slots:
   - ninja: {fileID: 11400000, guid: 1d44ddad18d604730b0578c1c1e92743, type: 2}
     column: 3
@@ -51,3 +51,8 @@ MonoBehaviour:
     weapons:
     - {fileID: 11400000, guid: bb4264379e5bf4a0681a2d2224e3fc80, type: 2}
     - {fileID: 11400000, guid: 2fa7d1cf17aad44c38a9b8c1a4dc0690, type: 2}
+  - ninja: {fileID: 11400000, guid: bba30666934384d978065db9523ea766, type: 2}
+    column: 5
+    rowFromBack: 3
+    weapons:
+    - {fileID: 11400000, guid: 0932c9c722112441085e0f804bbb046e, type: 2}

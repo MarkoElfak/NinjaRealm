@@ -42,3 +42,8 @@ MonoBehaviour:
     column: 4
     rowFromBack: 0
     weapons: []
+  - ninja: {fileID: 11400000, guid: e2f82cf69c9d742b39860c8e1e88f977, type: 2}
+    column: 4
+    rowFromBack: 3
+    weapons:
+    - {fileID: 11400000, guid: 27a65804521d345bc85bed062bca1b74, type: 2}

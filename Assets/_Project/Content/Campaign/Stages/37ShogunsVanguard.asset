@@ -15,7 +15,7 @@ MonoBehaviour:
   id: stage.3_7
   displayName: 3-7 Shogun's Vanguard
   lineup: {fileID: 11400000, guid: e2f533b5495a0491abd63f7e777bbca3, type: 2}
-  level: 39
+  level: 37
   kind: 0
   rewardTier: 5
   boss: {fileID: 0}

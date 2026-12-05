@@ -121,7 +121,7 @@ Known limits for now: a timed buff to health does not change max health, and uni
 `NinjaRealm.Core.Lineups` holds what both sides of a fight bring to the board.
 
 * `LineupSlot`: a ninja, a hex on its team's half (column 0 to 6, `rowFromBack` 0 to 3, where 3 is the front row) and up to three weapons.
-* `LineupRules`: the limits (7 columns, 4 rows, 6 ninjas, 3 weapons each) and `Validate`, which lists every problem with a lineup.
+* `LineupRules`: the limits (7 columns, 4 rows, 7 ninjas, 3 weapons each) and `Validate`, which lists every problem with a lineup.
 * `LineupSynergies.Count`: counts each trait once per different ninja, the same way the simulation does.
 * `PlayerLineup`: the lineup the player edits. `Place`, `Move` (swaps when the hex is taken), `Remove`, `Equip` and `Unequip` all keep the rules, and `Changed` fires after each edit. `ToJson` and `LoadJson` save it by content ID; unknown IDs are skipped so old saves keep loading.
 * `BoardTile`: a `TileDefinition` on one hex of one half (team 0 is the player's, team 1 the enemy's), placed like a slot. `BoardTile.Validate` reports tiles off the board, on a row their definition doesn't allow, or sharing a hex.

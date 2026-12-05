@@ -22,31 +22,31 @@ MonoBehaviour:
   icon: {fileID: 0}
   ranks:
   - effects:
-    - rid: 1299951624741191733
+    - rid: 1299951626562306114
     fightGold: 0
     clanXp: 0
     income: 0
     text: 
   - effects:
-    - rid: 1299951624741191734
+    - rid: 1299951626562306115
     fightGold: 0
     clanXp: 0
     income: 0
     text: 
   - effects:
-    - rid: 1299951624741191735
+    - rid: 1299951626562306116
     fightGold: 0
     clanXp: 0
     income: 0
     text: 
   - effects:
-    - rid: 1299951624741191736
+    - rid: 1299951626562306117
     fightGold: 0
     clanXp: 0
     income: 0
     text: 
   - effects:
-    - rid: 1299951624741191737
+    - rid: 1299951626562306118
     fightGold: 0
     clanXp: 0
     income: 0
@@ -54,35 +54,35 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 1299951624741191733
+    - rid: 1299951626562306114
       type: {class: StatModifierEffect, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
       data:
         holders: 0
         stat: {fileID: 11400000, guid: d8592416d77ff4076b568b187068961f, type: 2}
         operation: 1
         value: 3
-    - rid: 1299951624741191734
+    - rid: 1299951626562306115
       type: {class: StatModifierEffect, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
       data:
         holders: 0
         stat: {fileID: 11400000, guid: d8592416d77ff4076b568b187068961f, type: 2}
         operation: 1
         value: 4.5
-    - rid: 1299951624741191735
+    - rid: 1299951626562306116
       type: {class: StatModifierEffect, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
       data:
         holders: 0
         stat: {fileID: 11400000, guid: d8592416d77ff4076b568b187068961f, type: 2}
         operation: 1
         value: 5.5
-    - rid: 1299951624741191736
+    - rid: 1299951626562306117
       type: {class: StatModifierEffect, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
       data:
         holders: 0
         stat: {fileID: 11400000, guid: d8592416d77ff4076b568b187068961f, type: 2}
         operation: 1
         value: 7
-    - rid: 1299951624741191737
+    - rid: 1299951626562306118
       type: {class: StatModifierEffect, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
       data:
         holders: 0

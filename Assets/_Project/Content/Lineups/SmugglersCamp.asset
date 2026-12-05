@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: NinjaRealm.Core::NinjaRealm.Core.Lineups.LineupDefinition
   id: lineup.smugglers_camp
   displayName: Smugglers' Camp
-  description: 'Four of them now: a wall, two blades and a healer.'
+  description: A wall, two blades and a healer, all at once.
   slots:
   - ninja: {fileID: 11400000, guid: e2f82cf69c9d742b39860c8e1e88f977, type: 2}
     column: 3

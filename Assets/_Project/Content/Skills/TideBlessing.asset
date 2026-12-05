@@ -17,11 +17,11 @@ MonoBehaviour:
   description: Heals the 2 most injured allies for 15% max health.
   castTimeSeconds: 0.5
   actions:
-  - rid: 1299951624741191858
+  - rid: 1299951626562306235
   references:
     version: 2
     RefIds:
-    - rid: 1299951624741191858
+    - rid: 1299951626562306235
       type: {class: HealAction, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
       data:
         target:

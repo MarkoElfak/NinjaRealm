@@ -117,13 +117,19 @@ namespace NinjaRealm.Core.Prototype
                 new TraitTier(3, "Burn for 8%, and burning enemies receive 40% less healing.",
                     OnHit(EffectScope.TraitMembers,
                         Status(Target(TargetKind.CurrentTarget), StatusKind.Burn, 8f, 2f),
-                        Status(Target(TargetKind.CurrentTarget), StatusKind.HealingReduction, 40f, 2f))));
+                        Status(Target(TargetKind.CurrentTarget), StatusKind.HealingReduction, 40f, 2f))),
+                new TraitTier(4, "Burn for 12%, and burning enemies receive 50% less healing.",
+                    OnHit(EffectScope.TraitMembers,
+                        Status(Target(TargetKind.CurrentTarget), StatusKind.Burn, 12f, 2f),
+                        Status(Target(TargetKind.CurrentTarget), StatusKind.HealingReduction, 50f, 2f))));
 
             var water = Trait("water", "Water", TraitKind.Element, new Color(0.18f, 0.55f, 0.92f),
                 new TraitTier(2, "Every 4s, heal the most injured ally for 5% max health.",
                     Periodic(4f, EffectScope.Team, new HealAction(Target(TargetKind.LowestHealthAllies), 5f))),
                 new TraitTier(3, "Heal for 8% instead.",
-                    Periodic(4f, EffectScope.Team, new HealAction(Target(TargetKind.LowestHealthAllies), 8f))));
+                    Periodic(4f, EffectScope.Team, new HealAction(Target(TargetKind.LowestHealthAllies), 8f))),
+                new TraitTier(4, "Heal the two most injured allies for 9% each.",
+                    Periodic(4f, EffectScope.Team, new HealAction(Target(TargetKind.LowestHealthAllies, 2), 9f))));
 
             var earth = Trait("earth", "Earth", TraitKind.Element, new Color(0.55f, 0.42f, 0.28f),
                 new TraitTier(2, "Earth ninjas gain 20 armor and 20 magic resist.",
@@ -133,7 +139,12 @@ namespace NinjaRealm.Core.Prototype
                     new StatModifierEffect(armor, ModifierOperation.Add, 40f, EffectScope.TraitMembers),
                     new StatModifierEffect(magicResist, ModifierOperation.Add, 40f, EffectScope.TraitMembers),
                     new StatModifierEffect(armor, ModifierOperation.Add, 10f, EffectScope.OtherAllies),
-                    new StatModifierEffect(magicResist, ModifierOperation.Add, 10f, EffectScope.OtherAllies)));
+                    new StatModifierEffect(magicResist, ModifierOperation.Add, 10f, EffectScope.OtherAllies)),
+                new TraitTier(4, "Earth ninjas gain 60 armor and 60 magic resist, and all other allies gain 20 of each.",
+                    new StatModifierEffect(armor, ModifierOperation.Add, 60f, EffectScope.TraitMembers),
+                    new StatModifierEffect(magicResist, ModifierOperation.Add, 60f, EffectScope.TraitMembers),
+                    new StatModifierEffect(armor, ModifierOperation.Add, 20f, EffectScope.OtherAllies),
+                    new StatModifierEffect(magicResist, ModifierOperation.Add, 20f, EffectScope.OtherAllies)));
 
             // Classes
             var vanguard = Trait("vanguard", "Vanguard", TraitKind.Class, new Color(0.62f, 0.66f, 0.72f),
@@ -298,69 +309,70 @@ namespace NinjaRealm.Core.Prototype
             var windBoots = Combined("wind_boots", "Wind Boots", "+10% dodge.", swiftSandals, swiftSandals, Mod(dodge, ModifierOperation.Add, 10f));
 
             // Enemy lineups, in the order the campaign meets them. Positions are seen from the enemy's side: row 3 is their front row.
-            // Chapter 1, Bandit Hills: three ninjas, then four, with at most one weapon component.
-            var banditPatrol = Lineup("bandit_patrol", "Bandit Patrol", "Three ninjas and no weapons. A warm-up.",
-                Slot(daichi, 3, 3), Slot(kaito, 2, 3), Slot(hana, 3, 0));
-            var hillScouts = Lineup("hill_scouts", "Hill Scouts", "Two Blademasters hit hard and early. Their healer stands alone at the back.",
-                Slot(kaito, 3, 3), Slot(goro, 4, 3), Slot(hana, 3, 0));
-            var mountainLookout = Lineup("mountain_lookout", "Mountain Lookout", "Two shielded Vanguards hold the line for a Mystic behind them.",
-                Slot(daichi, 3, 3), Slot(takeshi, 2, 3), Slot(mei, 3, 0));
-            var banditAmbush = Lineup("bandit_ambush", "Bandit Ambush", "Goro leads with a Kunai, and Saya's shields keep him standing.",
-                Slot(goro, 3, 3, kunai), Slot(kaito, 2, 3), Slot(saya, 3, 0));
-            var smugglersCamp = Lineup("smugglers_camp", "Smugglers' Camp", "Four of them now: a wall, two blades and a healer.",
+            // Chapter 1, Bandit Hills: four ninjas, then five, with at most one weapon component.
+            var banditPatrol = Lineup("bandit_patrol", "Bandit Patrol", "Four ninjas and no weapons. A warm-up.",
+                Slot(daichi, 3, 3), Slot(kaito, 2, 3), Slot(hana, 3, 0), Slot(saya, 4, 0));
+            var hillScouts = Lineup("hill_scouts", "Hill Scouts", "Two Blademasters hit hard and early beside Daichi. Their healer stands alone at the back.",
+                Slot(kaito, 3, 3), Slot(goro, 4, 3), Slot(hana, 3, 0), Slot(daichi, 2, 3));
+            var mountainLookout = Lineup("mountain_lookout", "Mountain Lookout", "Two shielded Vanguards hold the line for a Mystic and a healer behind them.",
+                Slot(daichi, 3, 3), Slot(takeshi, 2, 3), Slot(mei, 3, 0), Slot(hana, 4, 0));
+            var banditAmbush = Lineup("bandit_ambush", "Bandit Ambush", "Goro leads with a Kunai beside Daichi, and Saya's shields keep him standing.",
+                Slot(goro, 3, 3, kunai), Slot(kaito, 2, 3), Slot(saya, 3, 0), Slot(daichi, 4, 3));
+            var smugglersCamp = Lineup("smugglers_camp", "Smugglers' Camp", "A wall, two blades and a healer, all at once.",
                 Slot(daichi, 3, 3), Slot(kaito, 2, 3), Slot(goro, 4, 3), Slot(hana, 3, 0));
             var stolenShrine = Lineup("stolen_shrine", "Stolen Shrine", "Vanguards in front, a healer and a Mystic behind. Reach the back row.",
                 Slot(takeshi, 3, 3, jadeCharm), Slot(daichi, 2, 3), Slot(hana, 2, 0), Slot(mei, 4, 0));
-            var chiefsGuard = Lineup("chiefs_guard", "Chief's Guard", "Three Earth ninjas: armor and magic resist for the whole team.",
-                Slot(daichi, 3, 3, ironPlate), Slot(goro, 2, 3), Slot(mei, 4, 1), Slot(saya, 3, 0));
+            var chiefsGuard = Lineup("chiefs_guard", "Chief's Guard", "Five of them now. Three Earth ninjas give the whole team armor and magic resist.",
+                Slot(daichi, 3, 3, ironPlate), Slot(goro, 2, 3), Slot(mei, 4, 1), Slot(saya, 3, 0), Slot(kaito, 4, 3));
             var banditChief = Lineup("bandit_chief", "Bandit Chief", "The chief is a two-star Kaito with a Shadow Katana. His crits end fights.",
-                Slot(kaito, 3, 3, shadowKatana), Slot(daichi, 2, 3), Slot(goro, 4, 3), Slot(hana, 3, 0));
+                Slot(kaito, 3, 3, shadowKatana), Slot(daichi, 2, 3), Slot(goro, 4, 3), Slot(hana, 3, 0), Slot(saya, 4, 0));
 
-            // Chapter 2, Ember Valley: four ninjas, then five, with components and the odd combined weapon.
-            var valleyGate = Lineup("valley_gate", "Valley Gate", "A plated wall, a blade and two casters at the back.",
-                Slot(daichi, 3, 3, ironPlate), Slot(kaito, 2, 3), Slot(mei, 3, 0), Slot(hana, 4, 0));
-            var ashRoad = Lineup("ash_road", "Ash Road", "Two armed Blademasters with a Mystic and a Medic behind them.",
-                Slot(kaito, 3, 3, kunai), Slot(goro, 2, 3), Slot(mei, 2, 0, prayerBeads), Slot(saya, 4, 0));
+            // Chapter 2, Ember Valley: five ninjas, then six, with components and the odd combined weapon.
+            var valleyGate = Lineup("valley_gate", "Valley Gate", "A plated wall with Takeshi beside it, a blade and two casters at the back.",
+                Slot(daichi, 3, 3, ironPlate), Slot(kaito, 2, 3), Slot(mei, 3, 0), Slot(hana, 4, 0), Slot(takeshi, 4, 3));
+            var ashRoad = Lineup("ash_road", "Ash Road", "Two armed Blademasters beside Daichi, with a Mystic and a Medic behind them.",
+                Slot(kaito, 3, 3, kunai), Slot(goro, 2, 3), Slot(mei, 2, 0, prayerBeads), Slot(saya, 4, 0), Slot(daichi, 4, 3));
             var burningFields = Lineup("burning_fields", "Burning Fields", "Fast attacks at the front, steady healing at the back.",
-                Slot(takeshi, 3, 3, jadeCharm), Slot(kaito, 4, 3, swiftSandals), Slot(mei, 3, 1), Slot(hana, 3, 0, chakraScroll));
+                Slot(takeshi, 3, 3, jadeCharm), Slot(kaito, 4, 3, swiftSandals), Slot(mei, 3, 1), Slot(hana, 3, 0, chakraScroll),
+                Slot(jiro, 2, 3));
             var flameWardens = Lineup("flame_wardens", "Flame Wardens", "Three Fire ninjas: their burns cut your healing. Mei carries a Dragon Fan.",
-                Slot(jiro, 3, 3, ironPlate), Slot(kaito, 2, 3, kunai), Slot(mei, 3, 0, dragonFan), Slot(saya, 4, 0));
+                Slot(jiro, 3, 3, ironPlate), Slot(kaito, 2, 3, kunai), Slot(mei, 3, 0, dragonFan), Slot(saya, 4, 0), Slot(daichi, 4, 3, ironPlate));
             var lavaBridge = Lineup("lava_bridge", "Lava Bridge", "Five of them: two Vanguards, a blade, a healer and a Mystic.",
                 Slot(daichi, 3, 3, ironPlate), Slot(takeshi, 2, 3), Slot(goro, 4, 3, kunai), Slot(hana, 2, 0), Slot(mei, 4, 0, prayerBeads));
-            var emberClan = Lineup("ember_clan", "Ember Clan", "Three Fire ninjas set everything they hit burning.",
-                Slot(jiro, 3, 3, ironPlate), Slot(kaito, 2, 3), Slot(goro, 4, 3), Slot(mei, 3, 1), Slot(daichi, 1, 3));
-            var smokeTemple = Lineup("smoke_temple", "Smoke Temple", "Goro heals with every hit of his Kusarigama, behind two Vanguards.",
+            var emberClan = Lineup("ember_clan", "Ember Clan", "Six of them now. Three Fire ninjas set everything they hit burning, and Hana keeps them going.",
+                Slot(jiro, 3, 3, ironPlate), Slot(kaito, 2, 3), Slot(goro, 4, 3), Slot(mei, 3, 1), Slot(daichi, 1, 3), Slot(hana, 3, 0, chakraScroll));
+            var smokeTemple = Lineup("smoke_temple", "Smoke Temple", "Goro heals with every hit of his Kusarigama, beside three Vanguards.",
                 Slot(takeshi, 3, 3, jadeCharm), Slot(jiro, 2, 3, ironPlate), Slot(goro, 4, 3, kusarigama), Slot(saya, 2, 0, chakraScroll),
-                Slot(mei, 4, 0, prayerBeads));
+                Slot(mei, 4, 0, prayerBeads), Slot(daichi, 1, 3));
             var emberLord = Lineup("ember_lord", "Ember Lord", "Jiro, lord of the Ember Clan, fights at two stars with his clan around him.",
                 Slot(jiro, 3, 3, ironPlate, jadeCharm), Slot(kaito, 2, 3, kunai), Slot(goro, 4, 3, swiftSandals), Slot(mei, 3, 1, dragonFan),
-                Slot(daichi, 1, 3, ironPlate));
+                Slot(daichi, 1, 3, ironPlate), Slot(hana, 3, 0, chakraScroll));
 
-            // Chapter 3, Tide Coast: five ninjas, then six, with combined weapons.
+            // Chapter 3, Tide Coast: six ninjas, then seven, with combined weapons.
             var coastRoad = Lineup("coast_road", "Coast Road", "A full line with weapons on every ninja, and a Shadow Katana among them.",
                 Slot(takeshi, 3, 3, jadeCharm), Slot(daichi, 2, 3, ironPlate), Slot(kaito, 4, 3, shadowKatana), Slot(hana, 2, 0, chakraScroll),
-                Slot(mei, 4, 0, prayerBeads));
+                Slot(mei, 4, 0, prayerBeads), Slot(goro, 1, 3, kunai));
             var tideShrine = Lineup("tide_shrine", "Tide Shrine", "Water healers that outlast you behind a shielded wall.",
                 Slot(takeshi, 3, 3, jadeCharm), Slot(daichi, 2, 3, ironPlate), Slot(saya, 4, 1), Slot(hana, 2, 0, chakraScroll),
-                Slot(nami, 4, 0, dragonFan, windBoots));
+                Slot(nami, 4, 0, dragonFan, windBoots), Slot(jiro, 4, 3, ironPlate));
             var pearlDivers = Lineup("pearl_divers", "Pearl Divers", "Three Water ninjas and two Medics. Burst them down or they heal it all back.",
                 Slot(takeshi, 3, 3, jadeCharm, ironPlate), Slot(goro, 2, 3, kusarigama), Slot(nami, 3, 0, dragonFan), Slot(hana, 2, 0, chakraScroll),
-                Slot(saya, 4, 0));
+                Slot(saya, 4, 0), Slot(daichi, 4, 3, ironPlate));
             var stormMonks = Lineup("storm_monks", "Storm Monks", "Two Mystics with Dragon Fans behind two Vanguards. Their skills come fast.",
                 Slot(jiro, 3, 3, ironPlate, jadeCharm), Slot(takeshi, 2, 3, jadeCharm), Slot(nami, 3, 0, dragonFan, chakraScroll),
-                Slot(mei, 4, 0, dragonFan), Slot(saya, 2, 0, prayerBeads));
+                Slot(mei, 4, 0, dragonFan), Slot(saya, 2, 0, prayerBeads), Slot(goro, 4, 3, kusarigama));
             var stoneFortress = Lineup("stone_fortress", "Stone Fortress", "Three Vanguards and three Earth ninjas. Hard to break, slow to kill you.",
                 Slot(daichi, 3, 3, ironPlate, jadeCharm), Slot(jiro, 2, 3, ironPlate), Slot(takeshi, 4, 3, jadeCharm),
-                Slot(goro, 3, 2, kusarigama), Slot(saya, 2, 1), Slot(mei, 4, 0, chakraScroll));
-            var harborBlockade = Lineup("harbor_blockade", "Harbor Blockade", "Six ninjas: four across the front, a healer and Nami behind.",
+                Slot(goro, 3, 2, kusarigama), Slot(saya, 2, 1), Slot(mei, 4, 0, chakraScroll), Slot(hana, 5, 0, chakraScroll));
+            var harborBlockade = Lineup("harbor_blockade", "Harbor Blockade", "Seven ninjas: four across the front, a healer and two casters behind.",
                 Slot(daichi, 3, 3, ironPlate, jadeCharm), Slot(takeshi, 2, 3, jadeCharm), Slot(kaito, 4, 3, shadowKatana),
-                Slot(goro, 1, 3, kusarigama), Slot(hana, 2, 0, chakraScroll), Slot(nami, 4, 0, dragonFan));
-            var shogunsVanguard = Lineup("shoguns_vanguard", "Shogun's Vanguard", "Three Vanguards screen Goro and two casters. The last gate before the guard.",
+                Slot(goro, 1, 3, kusarigama), Slot(hana, 2, 0, chakraScroll), Slot(nami, 4, 0, dragonFan), Slot(mei, 3, 0, dragonFan));
+            var shogunsVanguard = Lineup("shoguns_vanguard", "Shogun's Vanguard", "Three Vanguards screen Goro and three casters. The last gate before the guard.",
                 Slot(jiro, 3, 3, ironPlate, jadeCharm), Slot(daichi, 2, 3, ironPlate), Slot(takeshi, 4, 3, jadeCharm),
-                Slot(goro, 3, 2, shadowKatana), Slot(saya, 2, 0, chakraScroll), Slot(mei, 4, 0, dragonFan, windBoots));
-            var shogunGuard = Lineup("shogun_guard", "Shogun's Guard", "The Shogun's elite: every synergy they can field, the best weapons, and a two-star Goro.",
+                Slot(goro, 3, 2, shadowKatana), Slot(saya, 2, 0, chakraScroll), Slot(mei, 4, 0, dragonFan, windBoots), Slot(nami, 3, 0, chakraScroll));
+            var shogunGuard = Lineup("shogun_guard", "Shogun's Guard", "The Shogun's elite: every synergy they can field, the best weapons, a two-star Goro and Ryuu, a legend of the tides.",
                 Slot(jiro, 3, 3, ironPlate, jadeCharm), Slot(goro, 2, 3, shadowKatana, kusarigama), Slot(kaito, 4, 3, shadowKatana),
-                Slot(takeshi, 1, 3, jadeCharm), Slot(nami, 3, 0, dragonFan, chakraScroll), Slot(mei, 5, 1, dragonFan, windBoots));
+                Slot(takeshi, 1, 3, jadeCharm), Slot(nami, 3, 0, dragonFan, chakraScroll), Slot(mei, 5, 1, dragonFan, windBoots), Slot(ryuu, 5, 3, kunai));
 
             // The campaign. Every fourth stage is an elite and every eighth a boss. What a fight
             // pays goes up a tier every five stages. Only a boss's first clear pays Karma: 250 per chapter number.
@@ -403,7 +415,7 @@ namespace NinjaRealm.Core.Prototype
                 Stage(1, 4, banditAmbush, 3, tiles: Tiles(Mine(stoneRidge, 3, 3))),
                 Stage(1, 5, smugglersCamp, 3, tiles: Tiles(Mine(sacredSpring, 3, 0), Mine(emberBrazier, 4, 3))),
                 Stage(1, 6, stolenShrine, 3, tiles: Tiles(Mine(bloodAltar, 3, 3), Mine(highGround, 3, 0), Theirs(barricade, 3, 3))),
-                Stage(1, 7, chiefsGuard, 4, tiles: Tiles(Mine(stoneRidge, 2, 3), Mine(meditationStone, 4, 0), Theirs(stoneRidge, 3, 3))),
+                Stage(1, 7, chiefsGuard, 3, tiles: Tiles(Mine(stoneRidge, 2, 3), Mine(meditationStone, 4, 0), Theirs(stoneRidge, 3, 3))),
                 Stage(1, 8, banditChief, 4, kaito, 2, mei,
                     Tiles(Mine(emberBrazier, 3, 3), Mine(sacredSpring, 2, 0), Mine(galePeak, 4, 3), Theirs(bloodAltar, 3, 3))));
 
@@ -425,21 +437,21 @@ namespace NinjaRealm.Core.Prototype
                         Theirs(emberBrazier, 3, 3), Theirs(bloodAltar, 4, 3))));
 
             Chapter(3, "tide_coast", "Tide Coast", "The Shogun's fleet has landed on the coast. Break through to his guard.", dragonFan,
-                Stage(3, 1, coastRoad, 25, tiles: Tiles(Mine(stoneRidge, 3, 3), Mine(highGround, 2, 0), Mine(emberBrazier, 4, 3),
+                Stage(3, 1, coastRoad, 22, tiles: Tiles(Mine(stoneRidge, 3, 3), Mine(highGround, 2, 0), Mine(emberBrazier, 4, 3),
                     Theirs(sacredSpring, 2, 0), Theirs(barricade, 3, 3))),
-                Stage(3, 2, tideShrine, 28, tiles: Tiles(Mine(emberBrazier, 3, 3), Mine(bloodAltar, 4, 3), Mine(highGround, 3, 0),
+                Stage(3, 2, tideShrine, 25, tiles: Tiles(Mine(emberBrazier, 3, 3), Mine(bloodAltar, 4, 3), Mine(highGround, 3, 0),
                     Theirs(sacredSpring, 4, 0), Theirs(sacredSpring, 2, 0), Theirs(barricade, 3, 3))),
-                Stage(3, 3, pearlDivers, 31, tiles: Tiles(Mine(galePeak, 3, 3), Mine(emberBrazier, 2, 3), Mine(meditationStone, 3, 0),
+                Stage(3, 3, pearlDivers, 27, tiles: Tiles(Mine(galePeak, 3, 3), Mine(emberBrazier, 2, 3), Mine(meditationStone, 3, 0),
                     Mine(mudFlats, 5, 3), Theirs(sacredSpring, 3, 0), Theirs(mudFlats, 3, 3))),
-                Stage(3, 4, stormMonks, 33, tiles: Tiles(Mine(barricade, 3, 3), Mine(highGround, 2, 0), Mine(highGround, 4, 0),
+                Stage(3, 4, stormMonks, 30, tiles: Tiles(Mine(barricade, 3, 3), Mine(highGround, 2, 0), Mine(highGround, 4, 0),
                     Mine(bloodAltar, 5, 3), Theirs(meditationStone, 3, 0), Theirs(meditationStone, 4, 0))),
-                Stage(3, 5, stoneFortress, 35, tiles: Tiles(Mine(emberBrazier, 3, 3), Mine(emberBrazier, 4, 3), Mine(galePeak, 2, 3),
+                Stage(3, 5, stoneFortress, 32, tiles: Tiles(Mine(emberBrazier, 3, 3), Mine(emberBrazier, 4, 3), Mine(galePeak, 2, 3),
                     Mine(meditationStone, 3, 0), Theirs(stoneRidge, 3, 3), Theirs(stoneRidge, 3, 2), Theirs(barricade, 2, 3))),
-                Stage(3, 6, harborBlockade, 37, tiles: Tiles(Mine(stoneRidge, 3, 3), Mine(sacredSpring, 2, 0), Mine(bloodAltar, 4, 3),
+                Stage(3, 6, harborBlockade, 35, tiles: Tiles(Mine(stoneRidge, 3, 3), Mine(sacredSpring, 2, 0), Mine(bloodAltar, 4, 3),
                     Mine(highGround, 4, 0), Theirs(sacredSpring, 4, 0), Theirs(barricade, 3, 3))),
-                Stage(3, 7, shogunsVanguard, 39, tiles: Tiles(Mine(mudFlats, 3, 3), Mine(galePeak, 2, 3), Mine(meditationStone, 2, 0),
+                Stage(3, 7, shogunsVanguard, 37, tiles: Tiles(Mine(mudFlats, 3, 3), Mine(galePeak, 2, 3), Mine(meditationStone, 2, 0),
                     Mine(highGround, 4, 0), Theirs(barricade, 3, 3), Theirs(barricade, 4, 3), Theirs(highGround, 4, 0))),
-                Stage(3, 8, shogunGuard, 40, goro, 2, nami,
+                Stage(3, 8, shogunGuard, 37, goro, 2, nami,
                     Tiles(Mine(emberBrazier, 3, 3), Mine(stoneRidge, 2, 3), Mine(sacredSpring, 3, 0), Mine(bloodAltar, 4, 3),
                         Mine(highGround, 5, 1), Theirs(bloodAltar, 2, 3), Theirs(emberBrazier, 3, 3), Theirs(meditationStone, 3, 0))));
 
@@ -521,7 +533,7 @@ namespace NinjaRealm.Core.Prototype
                 p.karma = karma;
                 p.steel = steel;
                 p.startingResources = new List<ResourceAmount> { new ResourceAmount(gold, 500), new ResourceAmount(karma, 100), new ResourceAmount(steel, 0) };
-                p.startingNinjas = new List<NinjaDefinition> { kaito, hana, daichi };
+                p.startingNinjas = new List<NinjaDefinition> { kaito, hana, daichi, takeshi };
                 p.startingWeapons = new List<WeaponDefinition> { kunai, ironPlate };
                 p.rosterLimit = 20;
                 p.levelCosts = levelCosts;
@@ -562,10 +574,10 @@ namespace NinjaRealm.Core.Prototype
                 p.clanXpPerLevel = 100;
                 p.teamSizes = new List<ProgressionDefinition.TeamSizeStep>
                 {
-                    new ProgressionDefinition.TeamSizeStep { clanLevel = 1, teamSize = 3 },
-                    new ProgressionDefinition.TeamSizeStep { clanLevel = 2, teamSize = 4 },
-                    new ProgressionDefinition.TeamSizeStep { clanLevel = 5, teamSize = 5 },
-                    new ProgressionDefinition.TeamSizeStep { clanLevel = 9, teamSize = 6 },
+                    new ProgressionDefinition.TeamSizeStep { clanLevel = 1, teamSize = 4 },
+                    new ProgressionDefinition.TeamSizeStep { clanLevel = 4, teamSize = 5 },
+                    new ProgressionDefinition.TeamSizeStep { clanLevel = 7, teamSize = 6 },
+                    new ProgressionDefinition.TeamSizeStep { clanLevel = 10, teamSize = 7 },
                 };
 
                 // Income: the Mint fills in 8 hours with about what four easy wins pay; the Steel Mine with enough for a forge and a half.

@@ -36,7 +36,7 @@ The five enemy lineups played against each other:
 | Stone Fortress | 100% | 100% | 98% | – | 0% | 74% |
 | Shogun's Guard | 100% | 100% | 100% | 100% | – | 100% |
 
-Difficulty goes up in order (difficulty 1 to 5). Example player lineups against them:
+Difficulty goes up in order (difficulty 1 to 5). Example player lineups against them (from before the team grew to 7):
 
 | Player lineup | Bandit Patrol | Ember Clan | Tide Shrine | Stone Fortress | Shogun's Guard |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -144,14 +144,14 @@ Three chapters of eight stages. Every fourth stage is an elite and every eighth 
 
 | Chapter | Enemies | Levels | Weapons | Boss | Boss reward |
 | --- | --- | --- | --- | --- | --- |
-| 1 Bandit Hills | 3, then 4 from 1-5 | 1, 2, 2, 3, 3, 3, 4, 4 | none, then one component | Kaito, 2 stars, Shadow Katana | Mei |
-| 2 Ember Valley | 4, then 5 from 2-5 | 7, 8, 10, 11, 12, 13, 14, 14 | components, a few combined | Jiro, 2 stars | Jiro |
-| 3 Tide Coast | 5, then 6 from 3-5 | 25, 28, 31, 33, 35, 37, 39, 40 | combined | Goro, 2 stars, two combined weapons | Nami |
+| 1 Bandit Hills | 4, then 5 from 1-7 | 1, 2, 2, 3, 3, 3, 3, 4 | none, then one component | Kaito, 2 stars, Shadow Katana | Mei |
+| 2 Ember Valley | 5, then 6 from 2-6 | 7, 8, 10, 11, 12, 13, 14, 14 | components, a few combined | Jiro, 2 stars | Jiro |
+| 3 Tide Coast | 6, then 7 from 3-5 | 22, 25, 27, 30, 32, 35, 37, 37 | combined | Goro, 2 stars, two combined weapons | Nami |
 
 * **Pay.** Every fight pays by the stage's reward tier, which goes up every five stages (tier 1 for 1-1 to 1-5, tier 5 from 3-5). Tier `t` pays `60 + 30t` Gold, `5t` Steel and `20 + 10t` clan XP for a win, and has a `30 + 10t` percent chance of a component.
 * **First clear.** `200t` Gold and a certain component. Elites add 20 Steel per chapter number, enough for a forge in chapter 1. Bosses add a ninja and 250 Karma per chapter number.
 * **Stars.** 1 for the win, 2 with at least half the team standing, 3 with nobody fallen. Each chapter has chests at 8, 16 and 24 stars: Gold and Steel (300 and 20 per chapter number), more Gold and Steel (500 and 30 per chapter number), and a combined weapon (Wind Boots, Kusarigama, Dragon Fan). The last chest needs three stars on every stage.
-* **Pace.** The targets are about 15 fights for chapter 1, 40 for chapter 2 and 80 for chapter 3. Clan XP is the clock behind that: the team grows to 4 at clan level 2, to 5 at level 5 and to 6 at level 9, which the walker reaches about when the enemy teams grow at 1-5, 2-5 and 3-5. With the earlier steps (3, 6 and 10) the fifth stage of each chapter was a wall of 8 to 20 fights that no level could soften, because a team one ninja short loses whatever the levels are.
+* **Pace.** The targets are about 15 fights for chapter 1, 40 for chapter 2 and 80 for chapter 3. Clan XP is the clock behind that: a new clan fields 4 ninjas (it starts with Kaito, Hana, Daichi and Takeshi), and the team grows to 5 at clan level 4, to 6 at level 7 and to 7 at level 10, which the walker reaches about when the enemy teams grow at 1-7, 2-6 and 3-5. Before the cap went up to 7, the steps were 3, 4, 5 and 6 ninjas at clan levels 1, 2, 5 and 9, with enemies growing at 1-5, 2-5 and 3-5. With the earlier steps (3, 6 and 10) the fifth stage of each chapter was a wall of 8 to 20 fights that no level could soften, because a team one ninja short loses whatever the levels are.
 * **Checking it.** **Ninja Realm > Balance > Walk the Campaign** plays the campaign three times with `CampaignWalker` and writes the fights per stage and chapter to `Logs/campaign_walk.md`. The walker is a plain player: strongest ninjas, altar slots lit and filled with Common runes, the altar's Karma collected once a day (every 10 fights), Karma into the lowest level, Dojo offers that help, chests opened at once, and a fight on the stage before after two losses in a row. A real player who places ninjas well needs fewer fights.
 
 ### Walks behind these levels
@@ -190,6 +190,14 @@ From stage 1-3 on, every stage puts special tiles on the board (see `docs/ARCHIT
 * Stages put 1 to 3 tiles on the player's half in chapter 1 and 2 to 5 later, and from 1-6 on, 1 to 3 on the enemy's half under the enemies they help (`TileTests.EnemyTiles_LieUnderAnEnemyTheyHelp` checks that).
 * The walker moves ninjas off tiles that only hurt them and puts the ninja a tile helps most onto it. It leaves trade-off tiles alone, so a real player who uses them well needs fewer fights.
 * **Walk with tiles** (seeds 1 to 3): 211, 155 and 174 fights (was 201, 198 and 193). Chapters took 18 / 74 / 119, 45 / 26 / 84 and 25 / 42 / 107. The team ended at an average level of 10.8 to 12.5 and 2.1 to 2.3 stars. The longest stages were Stone Fortress (3-5: 46 and 20 tries on seeds 1 and 2), Shogun's Guard (3-8: 26 tries on seed 3), Smoke Temple (2-7: 22 on seed 1) and Coast Road (3-1: 16 on seed 3). Stone Fortress puts two Stone Ridges and a Barricade under its enemies; if it stays a wall, take one Stone Ridge off it first.
+
+## Teams of seven
+
+The team cap went from 6 to 7. A new clan fields 4 ninjas (Kaito, Hana, Daichi and Takeshi) and gets a 5th at clan level 4, a 6th at 7 and a 7th at 10. Every enemy lineup has one more ninja than before: 4, then 5 from 1-7; 5, then 6 from 2-6; 6, then 7 from 3-5. Each element has a 4th trait tier (Fire burns for 12% and cuts healing by 50%, Water heals the two most injured allies for 9%, Earth gives 60 armor and magic resist and 20 to everyone else). Classes stop at 3, since each class has only three ninjas.
+
+* **First walk** at the old levels (seeds 1 to 3): 231, 222 and 215 fights; Tide Coast took 126 to 149, with Coast Road (3-1), Pearl Divers (3-3) and Shogun's Guard (3-8) as walls, and Chief's Guard (1-7) took 7 to 11 tries.
+* **After easing** Chief's Guard to level 3 and Tide Coast to 22, 25, 27, 30, 32, 35, 37 and 37: 229, 200 and 197 fights, close to the 201, 198 and 193 before tiles. Chapters took 23 / 59 / 147, 54 / 21 / 125 and 47 / 63 / 87. The team ends at an average level of 10.7 to 12.1 and 2.0 to 2.1 stars.
+* Still heavy: Stone Fortress (3-5) takes 14 to 20 tries on every seed, and Pearl Divers (3-3), Shogun's Guard (3-8), Tide Shrine (3-2) and Bandit Chief (1-8) take 12 to 25 on one or two seeds. Chapter 1 runs over its 15 fight target (23 to 54), mostly at 1-7 and 1-8 where the enemy has five and the team reaches five only around clan level 4. Next levers: take one Stone Ridge off Stone Fortress, or move the 5-ninja step to clan level 3.
 
 ## Next
 

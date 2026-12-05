@@ -17,12 +17,12 @@ MonoBehaviour:
   description: Deals 130 magic damage around the target and sets enemies burning.
   castTimeSeconds: 0.5
   actions:
-  - rid: 1299951624741191829
-  - rid: 1299951624741191830
+  - rid: 1299951626562306206
+  - rid: 1299951626562306207
   references:
     version: 2
     RefIds:
-    - rid: 1299951624741191829
+    - rid: 1299951626562306206
       type: {class: DamageAction, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
       data:
         target:
@@ -33,7 +33,7 @@ MonoBehaviour:
         baseDamage: 130
         attackDamagePercent: 0
         scalesWithAbilityPower: 1
-    - rid: 1299951624741191830
+    - rid: 1299951626562306207
       type: {class: ApplyStatusAction, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
       data:
         target:

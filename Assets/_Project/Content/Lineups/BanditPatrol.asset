@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: NinjaRealm.Core::NinjaRealm.Core.Lineups.LineupDefinition
   id: lineup.bandit_patrol
   displayName: Bandit Patrol
-  description: Three ninjas and no weapons. A warm-up.
+  description: Four ninjas and no weapons. A warm-up.
   slots:
   - ninja: {fileID: 11400000, guid: e2f82cf69c9d742b39860c8e1e88f977, type: 2}
     column: 3
@@ -26,5 +26,9 @@ MonoBehaviour:
     weapons: []
   - ninja: {fileID: 11400000, guid: e977f33e862674aab8db5468cc09892b, type: 2}
     column: 3
+    rowFromBack: 0
+    weapons: []
+  - ninja: {fileID: 11400000, guid: 3ffe0c667350d47b78224745b55c234a, type: 2}
+    column: 4
     rowFromBack: 0
     weapons: []

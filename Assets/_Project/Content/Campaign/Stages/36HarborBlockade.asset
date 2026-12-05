@@ -15,7 +15,7 @@ MonoBehaviour:
   id: stage.3_6
   displayName: 3-6 Harbor Blockade
   lineup: {fileID: 11400000, guid: d3a0ca1a7876f4ee3951316edeaab378, type: 2}
-  level: 37
+  level: 35
   kind: 0
   rewardTier: 5
   boss: {fileID: 0}
