@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bf5fe68887f64d47a823e575edce818a, type: 3}
+  m_Name: MeditationStone
+  m_EditorClassIdentifier: NinjaRealm.Core::NinjaRealm.Core.Definitions.TileDefinition
+  id: tile.meditation_stone
+  displayName: Meditation Stone
+  color: {r: 0.72, g: 0.55, b: 1, a: 1}
+  description: A flat stone for stilling the mind. Skills come sooner; hands come
+    slower.
+  rows: 0
+  parts:
+  - traits: []
+    harmful: 0
+    effects:
+    - rid: 1299951624741191831
+    text: 
+  - traits: []
+    harmful: 1
+    effects:
+    - rid: 1299951624741191832
+    text: 
+  references:
+    version: 2
+    RefIds:
+    - rid: 1299951624741191831
+      type: {class: StatModifierEffect, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
+      data:
+        holders: 0
+        stat: {fileID: 11400000, guid: 0ddf73056149a4b4899e3a5cd03c6189, type: 2}
+        operation: 0
+        value: 30
+    - rid: 1299951624741191832
+      type: {class: StatModifierEffect, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
+      data:
+        holders: 0
+        stat: {fileID: 11400000, guid: 042efc9b76e8544529a2a3b66d29458e, type: 2}
+        operation: 1
+        value: -20
