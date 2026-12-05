@@ -21,24 +21,24 @@ MonoBehaviour:
   - traits: []
     harmful: 0
     effects:
-    - rid: 1299951624741191731
+    - rid: 1299951626525605942
     text: 
   - traits: []
     harmful: 1
     effects:
-    - rid: 1299951624741191732
+    - rid: 1299951626525605943
     text: 
   references:
     version: 2
     RefIds:
-    - rid: 1299951624741191731
+    - rid: 1299951626525605942
       type: {class: StatModifierEffect, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
       data:
         holders: 0
         stat: {fileID: 11400000, guid: 03c6bfeec1d874d918e033513da824be, type: 2}
         operation: 1
         value: 25
-    - rid: 1299951624741191732
+    - rid: 1299951626525605943
       type: {class: StatModifierEffect, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
       data:
         holders: 0

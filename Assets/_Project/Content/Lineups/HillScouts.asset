@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: NinjaRealm.Core::NinjaRealm.Core.Lineups.LineupDefinition
   id: lineup.hill_scouts
   displayName: Hill Scouts
-  description: Two Blademasters hit hard and early. Their healer stands alone at
-    the back.
+  description: Two Blademasters hit hard and early beside Daichi. Their healer stands
+    alone at the back.
   slots:
   - ninja: {fileID: 11400000, guid: 772a516b0b8d74a88a95196f41487d77, type: 2}
     column: 3
@@ -28,4 +28,8 @@ MonoBehaviour:
   - ninja: {fileID: 11400000, guid: e977f33e862674aab8db5468cc09892b, type: 2}
     column: 3
     rowFromBack: 0
+    weapons: []
+  - ninja: {fileID: 11400000, guid: e2f82cf69c9d742b39860c8e1e88f977, type: 2}
+    column: 2
+    rowFromBack: 3
     weapons: []

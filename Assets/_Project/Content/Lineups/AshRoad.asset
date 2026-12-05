@@ -14,7 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: NinjaRealm.Core::NinjaRealm.Core.Lineups.LineupDefinition
   id: lineup.ash_road
   displayName: Ash Road
-  description: Two armed Blademasters with a Mystic and a Medic behind them.
+  description: Two armed Blademasters beside Daichi, with a Mystic and a Medic behind
+    them.
   slots:
   - ninja: {fileID: 11400000, guid: 772a516b0b8d74a88a95196f41487d77, type: 2}
     column: 3
@@ -33,4 +34,8 @@ MonoBehaviour:
   - ninja: {fileID: 11400000, guid: 3ffe0c667350d47b78224745b55c234a, type: 2}
     column: 4
     rowFromBack: 0
+    weapons: []
+  - ninja: {fileID: 11400000, guid: e2f82cf69c9d742b39860c8e1e88f977, type: 2}
+    column: 4
+    rowFromBack: 3
     weapons: []

@@ -14,7 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: NinjaRealm.Core::NinjaRealm.Core.Lineups.LineupDefinition
   id: lineup.chiefs_guard
   displayName: Chief's Guard
-  description: 'Three Earth ninjas: armor and magic resist for the whole team.'
+  description: Five of them now. Three Earth ninjas give the whole team armor and
+    magic resist.
   slots:
   - ninja: {fileID: 11400000, guid: e2f82cf69c9d742b39860c8e1e88f977, type: 2}
     column: 3
@@ -32,4 +33,8 @@ MonoBehaviour:
   - ninja: {fileID: 11400000, guid: 3ffe0c667350d47b78224745b55c234a, type: 2}
     column: 3
     rowFromBack: 0
+    weapons: []
+  - ninja: {fileID: 11400000, guid: 772a516b0b8d74a88a95196f41487d77, type: 2}
+    column: 4
+    rowFromBack: 3
     weapons: []

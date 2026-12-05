@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: NinjaRealm.Core::NinjaRealm.Core.Lineups.LineupDefinition
   id: lineup.smoke_temple
   displayName: Smoke Temple
-  description: Goro heals with every hit of his Kusarigama, behind two Vanguards.
+  description: Goro heals with every hit of his Kusarigama, beside three Vanguards.
   slots:
   - ninja: {fileID: 11400000, guid: 82c482e3f22f74e51b146e90b6abf13b, type: 2}
     column: 3
@@ -41,3 +41,7 @@ MonoBehaviour:
     rowFromBack: 0
     weapons:
     - {fileID: 11400000, guid: c15884f15ba1d4dfb89f9a10b05b0114, type: 2}
+  - ninja: {fileID: 11400000, guid: e2f82cf69c9d742b39860c8e1e88f977, type: 2}
+    column: 1
+    rowFromBack: 3
+    weapons: []

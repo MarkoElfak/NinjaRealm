@@ -17,12 +17,12 @@ MonoBehaviour:
   description: Gains 30 armor and burns adjacent enemies for 4s.
   castTimeSeconds: 0.5
   actions:
-  - rid: 1299951624741191827
-  - rid: 1299951624741191828
+  - rid: 1299951626525606044
+  - rid: 1299951626525606045
   references:
     version: 2
     RefIds:
-    - rid: 1299951624741191827
+    - rid: 1299951626525606044
       type: {class: StatBuffAction, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
       data:
         target:
@@ -33,7 +33,7 @@ MonoBehaviour:
         operation: 0
         value: 30
         durationSeconds: 4
-    - rid: 1299951624741191828
+    - rid: 1299951626525606045
       type: {class: ApplyStatusAction, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
       data:
         target:

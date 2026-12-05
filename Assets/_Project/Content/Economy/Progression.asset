@@ -28,6 +28,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 772a516b0b8d74a88a95196f41487d77, type: 2}
   - {fileID: 11400000, guid: e977f33e862674aab8db5468cc09892b, type: 2}
   - {fileID: 11400000, guid: e2f82cf69c9d742b39860c8e1e88f977, type: 2}
+  - {fileID: 11400000, guid: 82c482e3f22f74e51b146e90b6abf13b, type: 2}
   startingWeapons:
   - {fileID: 11400000, guid: 0932c9c722112441085e0f804bbb046e, type: 2}
   - {fileID: 11400000, guid: 27a65804521d345bc85bed062bca1b74, type: 2}
@@ -89,13 +90,13 @@ MonoBehaviour:
   clanXpPerLevel: 100
   teamSizes:
   - clanLevel: 1
-    teamSize: 3
-  - clanLevel: 2
     teamSize: 4
-  - clanLevel: 5
+  - clanLevel: 4
     teamSize: 5
-  - clanLevel: 9
+  - clanLevel: 7
     teamSize: 6
+  - clanLevel: 10
+    teamSize: 7
   incomes:
   - id: mint
     resource: {fileID: 11400000, guid: 78def9f59f9534804ae1254ec50a037b, type: 2}

@@ -18,12 +18,12 @@ MonoBehaviour:
     20% attack damage for 4s.
   castTimeSeconds: 0.5
   actions:
-  - rid: 1299951624741191833
-  - rid: 1299951624741191834
+  - rid: 1299951626525606050
+  - rid: 1299951626525606051
   references:
     version: 2
     RefIds:
-    - rid: 1299951624741191833
+    - rid: 1299951626525606050
       type: {class: HealAction, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
       data:
         target:
@@ -31,7 +31,7 @@ MonoBehaviour:
           count: 3
           radius: 1
         percentOfMaxHealth: 18
-    - rid: 1299951624741191834
+    - rid: 1299951626525606051
       type: {class: StatBuffAction, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
       data:
         target:

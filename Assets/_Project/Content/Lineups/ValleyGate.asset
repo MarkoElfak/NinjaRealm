@@ -14,7 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: NinjaRealm.Core::NinjaRealm.Core.Lineups.LineupDefinition
   id: lineup.valley_gate
   displayName: Valley Gate
-  description: A plated wall, a blade and two casters at the back.
+  description: A plated wall with Takeshi beside it, a blade and two casters at the
+    back.
   slots:
   - ninja: {fileID: 11400000, guid: e2f82cf69c9d742b39860c8e1e88f977, type: 2}
     column: 3
@@ -32,4 +33,8 @@ MonoBehaviour:
   - ninja: {fileID: 11400000, guid: e977f33e862674aab8db5468cc09892b, type: 2}
     column: 4
     rowFromBack: 0
+    weapons: []
+  - ninja: {fileID: 11400000, guid: 82c482e3f22f74e51b146e90b6abf13b, type: 2}
+    column: 4
+    rowFromBack: 3
     weapons: []

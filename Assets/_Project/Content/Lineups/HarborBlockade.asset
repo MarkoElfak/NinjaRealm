@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: NinjaRealm.Core::NinjaRealm.Core.Lineups.LineupDefinition
   id: lineup.harbor_blockade
   displayName: Harbor Blockade
-  description: 'Six ninjas: four across the front, a healer and Nami behind.'
+  description: 'Seven ninjas: four across the front, a healer and two casters behind.'
   slots:
   - ninja: {fileID: 11400000, guid: e2f82cf69c9d742b39860c8e1e88f977, type: 2}
     column: 3
@@ -44,6 +44,11 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 94a16b508917f49c38a74d1122bd2f8f, type: 2}
   - ninja: {fileID: 11400000, guid: 964fac9240ffb45faa41c0f532c4ab3d, type: 2}
     column: 4
+    rowFromBack: 0
+    weapons:
+    - {fileID: 11400000, guid: bb4264379e5bf4a0681a2d2224e3fc80, type: 2}
+  - ninja: {fileID: 11400000, guid: 89e4d2494d7f8401b9de91061a693bc5, type: 2}
+    column: 3
     rowFromBack: 0
     weapons:
     - {fileID: 11400000, guid: bb4264379e5bf4a0681a2d2224e3fc80, type: 2}

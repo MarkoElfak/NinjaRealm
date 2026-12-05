@@ -519,7 +519,7 @@ namespace NinjaRealm.Tests
 
             var loaded = new ProfileService(profile, database, progression);
 
-            CollectionAssert.AreEquivalent(new[] { "ninja.daichi", "ninja.kaito" }, loaded.OwnedNinjas().Select(n => n.Id));
+            CollectionAssert.AreEquivalent(new[] { "ninja.daichi", "ninja.kaito", "ninja.takeshi" }, loaded.OwnedNinjas().Select(n => n.Id));
             Assert.AreEqual(0, loaded.WeaponCount(Weapon("kunai")));
             Assert.AreEqual(1, loaded.WeaponCount(Weapon("iron_plate")));
             var first = loaded.Profile.ninjas[0];

@@ -19,13 +19,13 @@ MonoBehaviour:
   componentB: {fileID: 11400000, guid: 0932c9c722112441085e0f804bbb046e, type: 2}
   description: Crits deal +30% damage.
   effects:
-  - rid: 1299951624741191773
+  - rid: 1299951626525605988
   icon: {fileID: 0}
   modelPrefab: {fileID: 0}
   references:
     version: 2
     RefIds:
-    - rid: 1299951624741191773
+    - rid: 1299951626525605988
       type: {class: StatModifierEffect, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
       data:
         holders: 0
