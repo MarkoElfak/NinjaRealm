@@ -23,31 +23,31 @@ MonoBehaviour:
   icon: {fileID: 0}
   ranks:
   - effects:
-    - rid: 1299951630501806203
+    - rid: 1299951630708899959
     fightGold: 0
     clanXp: 0
     income: 0
     text: 'Once a fight, below 30% health: heal 20% of max health'
   - effects:
-    - rid: 1299951630501806204
+    - rid: 1299951630708899960
     fightGold: 0
     clanXp: 0
     income: 0
     text: 'Once a fight, below 30% health: heal 25% of max health'
   - effects:
-    - rid: 1299951630501806205
+    - rid: 1299951630708899961
     fightGold: 0
     clanXp: 0
     income: 0
     text: 'Once a fight, below 30% health: heal 30% of max health'
   - effects:
-    - rid: 1299951630501806206
+    - rid: 1299951630708899962
     fightGold: 0
     clanXp: 0
     income: 0
     text: 'Once a fight, below 30% health: heal 35% of max health'
   - effects:
-    - rid: 1299951630501806207
+    - rid: 1299951630708899963
     fightGold: 0
     clanXp: 0
     income: 0
@@ -55,7 +55,7 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 1299951630501806203
+    - rid: 1299951630708899959
       type: {class: TriggeredEffect, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
       data:
         holders: 0
@@ -65,8 +65,8 @@ MonoBehaviour:
         everyNth: 1
         oncePerFight: 1
         actions:
-        - rid: 1299951630501806208
-    - rid: 1299951630501806204
+        - rid: 1299951630708899964
+    - rid: 1299951630708899960
       type: {class: TriggeredEffect, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
       data:
         holders: 0
@@ -76,8 +76,8 @@ MonoBehaviour:
         everyNth: 1
         oncePerFight: 1
         actions:
-        - rid: 1299951630501806209
-    - rid: 1299951630501806205
+        - rid: 1299951630708899965
+    - rid: 1299951630708899961
       type: {class: TriggeredEffect, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
       data:
         holders: 0
@@ -87,8 +87,8 @@ MonoBehaviour:
         everyNth: 1
         oncePerFight: 1
         actions:
-        - rid: 1299951630501806210
-    - rid: 1299951630501806206
+        - rid: 1299951630708899966
+    - rid: 1299951630708899962
       type: {class: TriggeredEffect, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
       data:
         holders: 0
@@ -98,8 +98,8 @@ MonoBehaviour:
         everyNth: 1
         oncePerFight: 1
         actions:
-        - rid: 1299951630501806211
-    - rid: 1299951630501806207
+        - rid: 1299951630708899967
+    - rid: 1299951630708899963
       type: {class: TriggeredEffect, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
       data:
         holders: 0
@@ -109,8 +109,8 @@ MonoBehaviour:
         everyNth: 1
         oncePerFight: 1
         actions:
-        - rid: 1299951630501806212
-    - rid: 1299951630501806208
+        - rid: 1299951630708899968
+    - rid: 1299951630708899964
       type: {class: HealAction, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
       data:
         target:
@@ -118,7 +118,7 @@ MonoBehaviour:
           count: 1
           radius: 1
         percentOfMaxHealth: 20
-    - rid: 1299951630501806209
+    - rid: 1299951630708899965
       type: {class: HealAction, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
       data:
         target:
@@ -126,7 +126,7 @@ MonoBehaviour:
           count: 1
           radius: 1
         percentOfMaxHealth: 25
-    - rid: 1299951630501806210
+    - rid: 1299951630708899966
       type: {class: HealAction, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
       data:
         target:
@@ -134,7 +134,7 @@ MonoBehaviour:
           count: 1
           radius: 1
         percentOfMaxHealth: 30
-    - rid: 1299951630501806211
+    - rid: 1299951630708899967
       type: {class: HealAction, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
       data:
         target:
@@ -142,7 +142,7 @@ MonoBehaviour:
           count: 1
           radius: 1
         percentOfMaxHealth: 35
-    - rid: 1299951630501806212
+    - rid: 1299951630708899968
       type: {class: HealAction, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
       data:
         target:

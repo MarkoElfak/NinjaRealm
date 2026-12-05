@@ -36,8 +36,8 @@ MonoBehaviour:
   - stat: {fileID: 11400000, guid: e496c0e9f3cdb4bef86a9fd5b5820f5e, type: 2}
     value: 0
   passives:
-  - rid: 1299951630501806087
-  - rid: 1299951630501806088
+  - rid: 1299951630708899905
+  - rid: 1299951630708899906
   size: 1
   stunImmune: 1
   portrait: {fileID: 0}
@@ -46,7 +46,7 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 1299951630501806087
+    - rid: 1299951630708899905
       type: {class: TriggeredEffect, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
       data:
         holders: 0
@@ -56,8 +56,8 @@ MonoBehaviour:
         everyNth: 1
         oncePerFight: 0
         actions:
-        - rid: 1299951630501806089
-    - rid: 1299951630501806088
+        - rid: 1299951630708899907
+    - rid: 1299951630708899906
       type: {class: TriggeredEffect, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
       data:
         holders: 0
@@ -67,9 +67,9 @@ MonoBehaviour:
         everyNth: 1
         oncePerFight: 1
         actions:
-        - rid: 1299951630501806090
-        - rid: 1299951630501806091
-    - rid: 1299951630501806089
+        - rid: 1299951630708899908
+        - rid: 1299951630708899909
+    - rid: 1299951630708899907
       type: {class: HealAction, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
       data:
         target:
@@ -77,7 +77,7 @@ MonoBehaviour:
           count: 1
           radius: 1
         percentOfMaxHealth: 2.5
-    - rid: 1299951630501806090
+    - rid: 1299951630708899908
       type: {class: StatBuffAction, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
       data:
         target:
@@ -88,7 +88,7 @@ MonoBehaviour:
         operation: 1
         value: 40
         durationSeconds: 60
-    - rid: 1299951630501806091
+    - rid: 1299951630708899909
       type: {class: StatBuffAction, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
       data:
         target:

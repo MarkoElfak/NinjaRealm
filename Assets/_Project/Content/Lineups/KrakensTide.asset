@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: ShogunsGuard
   m_EditorClassIdentifier: NinjaRealm.Core::NinjaRealm.Core.Lineups.LineupDefinition
   id: lineup.shogun_guard
-  displayName: Shogun's Guard
-  description: 'The Shogun''s elite: every synergy they can field, the best weapons,
-    and a two-star Goro.'
+  displayName: Kraken's Tide
+  description: 'The Shogun''s elite fight beside the Abyssal Kraken: the best weapons,
+    and Nami behind the tide.'
   slots:
   - ninja: {fileID: 11400000, guid: 1d44ddad18d604730b0578c1c1e92743, type: 2}
     column: 3
@@ -40,14 +40,8 @@ MonoBehaviour:
     weapons:
     - {fileID: 11400000, guid: 106452185e12c49709cda856cc3de09b, type: 2}
   - ninja: {fileID: 11400000, guid: 964fac9240ffb45faa41c0f532c4ab3d, type: 2}
-    column: 3
+    column: 6
     rowFromBack: 0
     weapons:
     - {fileID: 11400000, guid: bb4264379e5bf4a0681a2d2224e3fc80, type: 2}
     - {fileID: 11400000, guid: 94a16b508917f49c38a74d1122bd2f8f, type: 2}
-  - ninja: {fileID: 11400000, guid: 89e4d2494d7f8401b9de91061a693bc5, type: 2}
-    column: 5
-    rowFromBack: 1
-    weapons:
-    - {fileID: 11400000, guid: bb4264379e5bf4a0681a2d2224e3fc80, type: 2}
-    - {fileID: 11400000, guid: 2fa7d1cf17aad44c38a9b8c1a4dc0690, type: 2}

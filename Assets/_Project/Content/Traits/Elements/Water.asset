@@ -21,15 +21,15 @@ MonoBehaviour:
   - requiredCount: 2
     description: Every 4s, heal the most injured ally for 5% max health.
     effects:
-    - rid: 1299951630501806213
+    - rid: 1299951630708899969
   - requiredCount: 3
     description: Heal for 8% instead.
     effects:
-    - rid: 1299951630501806214
+    - rid: 1299951630708899970
   references:
     version: 2
     RefIds:
-    - rid: 1299951630501806213
+    - rid: 1299951630708899969
       type: {class: TriggeredEffect, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
       data:
         holders: 4
@@ -39,8 +39,8 @@ MonoBehaviour:
         everyNth: 1
         oncePerFight: 0
         actions:
-        - rid: 1299951630501806215
-    - rid: 1299951630501806214
+        - rid: 1299951630708899971
+    - rid: 1299951630708899970
       type: {class: TriggeredEffect, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
       data:
         holders: 4
@@ -50,8 +50,8 @@ MonoBehaviour:
         everyNth: 1
         oncePerFight: 0
         actions:
-        - rid: 1299951630501806216
-    - rid: 1299951630501806215
+        - rid: 1299951630708899972
+    - rid: 1299951630708899971
       type: {class: HealAction, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
       data:
         target:
@@ -59,7 +59,7 @@ MonoBehaviour:
           count: 1
           radius: 1
         percentOfMaxHealth: 5
-    - rid: 1299951630501806216
+    - rid: 1299951630708899972
       type: {class: HealAction, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
       data:
         target:

@@ -18,12 +18,12 @@ MonoBehaviour:
     for 8% max health over 4s.'
   castTimeSeconds: 0.5
   actions:
-  - rid: 1299951630501806082
-  - rid: 1299951630501806083
+  - rid: 1299951630708900036
+  - rid: 1299951630708900037
   references:
     version: 2
     RefIds:
-    - rid: 1299951630501806082
+    - rid: 1299951630708900036
       type: {class: DamageAction, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
       data:
         target:
@@ -34,7 +34,7 @@ MonoBehaviour:
         baseDamage: 160
         attackDamagePercent: 0
         scalesWithAbilityPower: 1
-    - rid: 1299951630501806083
+    - rid: 1299951630708900037
       type: {class: ApplyStatusAction, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
       data:
         target:

@@ -20,23 +20,23 @@ MonoBehaviour:
   skill: {fileID: 11400000, guid: 435f2b59892d64bbb8b2a8eed5fdac71, type: 2}
   baseStats:
   - stat: {fileID: 11400000, guid: d8592416d77ff4076b568b187068961f, type: 2}
-    value: 3800
+    value: 9000
   - stat: {fileID: 11400000, guid: 03c6bfeec1d874d918e033513da824be, type: 2}
-    value: 65
+    value: 125
   - stat: {fileID: 11400000, guid: 042efc9b76e8544529a2a3b66d29458e, type: 2}
-    value: 0.8
+    value: 0.9
   - stat: {fileID: 11400000, guid: fb3218ad4ece549f489755bb3551f415, type: 2}
     value: 2
   - stat: {fileID: 11400000, guid: 5b14552f08bab4bf7949b9a1e163e33e, type: 2}
-    value: 30
+    value: 50
   - stat: {fileID: 11400000, guid: 5f926ad93d96c4977b8c2e8ffc1cfc83, type: 2}
-    value: 45
+    value: 60
   - stat: {fileID: 11400000, guid: 2997b6728e63d4b77a55255e8dde3a5d, type: 2}
-    value: 100
+    value: 85
   - stat: {fileID: 11400000, guid: e496c0e9f3cdb4bef86a9fd5b5820f5e, type: 2}
     value: 0
   passives:
-  - rid: 1299951630501806097
+  - rid: 1299951630708899890
   size: 1
   stunImmune: 1
   portrait: {fileID: 0}
@@ -45,7 +45,7 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 1299951630501806097
+    - rid: 1299951630708899890
       type: {class: TriggeredEffect, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
       data:
         holders: 0
@@ -55,9 +55,9 @@ MonoBehaviour:
         everyNth: 1
         oncePerFight: 1
         actions:
-        - rid: 1299951630501806098
-        - rid: 1299951630501806099
-    - rid: 1299951630501806098
+        - rid: 1299951630708899891
+        - rid: 1299951630708899892
+    - rid: 1299951630708899891
       type: {class: ShieldAction, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
       data:
         target:
@@ -66,7 +66,7 @@ MonoBehaviour:
           radius: 1
         percentOfMaxHealth: 15
         durationSeconds: 6
-    - rid: 1299951630501806099
+    - rid: 1299951630708899892
       type: {class: StatBuffAction, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
       data:
         target:

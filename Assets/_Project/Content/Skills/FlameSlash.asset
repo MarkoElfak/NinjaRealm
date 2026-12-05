@@ -17,11 +17,11 @@ MonoBehaviour:
   description: Hits the target and enemies next to it for 180% attack damage.
   castTimeSeconds: 0.5
   actions:
-  - rid: 1299951630501806185
+  - rid: 1299951630708899936
   references:
     version: 2
     RefIds:
-    - rid: 1299951630501806185
+    - rid: 1299951630708899936
       type: {class: DamageAction, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
       data:
         target:

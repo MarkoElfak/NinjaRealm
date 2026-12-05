@@ -22,31 +22,31 @@ MonoBehaviour:
   icon: {fileID: 0}
   ranks:
   - effects:
-    - rid: 1299951630501806119
+    - rid: 1299951630708899862
     fightGold: 0
     clanXp: 0
     income: 0
     text: 'Every 3rd attack: +40 magic damage'
   - effects:
-    - rid: 1299951630501806120
+    - rid: 1299951630708899863
     fightGold: 0
     clanXp: 0
     income: 0
     text: 'Every 3rd attack: +55 magic damage'
   - effects:
-    - rid: 1299951630501806121
+    - rid: 1299951630708899864
     fightGold: 0
     clanXp: 0
     income: 0
     text: 'Every 3rd attack: +70 magic damage'
   - effects:
-    - rid: 1299951630501806122
+    - rid: 1299951630708899865
     fightGold: 0
     clanXp: 0
     income: 0
     text: 'Every 3rd attack: +85 magic damage'
   - effects:
-    - rid: 1299951630501806123
+    - rid: 1299951630708899866
     fightGold: 0
     clanXp: 0
     income: 0
@@ -54,7 +54,7 @@ MonoBehaviour:
   references:
     version: 2
     RefIds:
-    - rid: 1299951630501806119
+    - rid: 1299951630708899862
       type: {class: TriggeredEffect, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
       data:
         holders: 0
@@ -64,8 +64,8 @@ MonoBehaviour:
         everyNth: 3
         oncePerFight: 0
         actions:
-        - rid: 1299951630501806124
-    - rid: 1299951630501806120
+        - rid: 1299951630708899867
+    - rid: 1299951630708899863
       type: {class: TriggeredEffect, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
       data:
         holders: 0
@@ -75,8 +75,8 @@ MonoBehaviour:
         everyNth: 3
         oncePerFight: 0
         actions:
-        - rid: 1299951630501806125
-    - rid: 1299951630501806121
+        - rid: 1299951630708899868
+    - rid: 1299951630708899864
       type: {class: TriggeredEffect, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
       data:
         holders: 0
@@ -86,8 +86,8 @@ MonoBehaviour:
         everyNth: 3
         oncePerFight: 0
         actions:
-        - rid: 1299951630501806126
-    - rid: 1299951630501806122
+        - rid: 1299951630708899869
+    - rid: 1299951630708899865
       type: {class: TriggeredEffect, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
       data:
         holders: 0
@@ -97,8 +97,8 @@ MonoBehaviour:
         everyNth: 3
         oncePerFight: 0
         actions:
-        - rid: 1299951630501806127
-    - rid: 1299951630501806123
+        - rid: 1299951630708899870
+    - rid: 1299951630708899866
       type: {class: TriggeredEffect, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
       data:
         holders: 0
@@ -108,8 +108,8 @@ MonoBehaviour:
         everyNth: 3
         oncePerFight: 0
         actions:
-        - rid: 1299951630501806128
-    - rid: 1299951630501806124
+        - rid: 1299951630708899871
+    - rid: 1299951630708899867
       type: {class: DamageAction, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
       data:
         target:
@@ -120,7 +120,7 @@ MonoBehaviour:
         baseDamage: 40
         attackDamagePercent: 0
         scalesWithAbilityPower: 0
-    - rid: 1299951630501806125
+    - rid: 1299951630708899868
       type: {class: DamageAction, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
       data:
         target:
@@ -131,7 +131,7 @@ MonoBehaviour:
         baseDamage: 55
         attackDamagePercent: 0
         scalesWithAbilityPower: 0
-    - rid: 1299951630501806126
+    - rid: 1299951630708899869
       type: {class: DamageAction, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
       data:
         target:
@@ -142,7 +142,7 @@ MonoBehaviour:
         baseDamage: 70
         attackDamagePercent: 0
         scalesWithAbilityPower: 0
-    - rid: 1299951630501806127
+    - rid: 1299951630708899870
       type: {class: DamageAction, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
       data:
         target:
@@ -153,7 +153,7 @@ MonoBehaviour:
         baseDamage: 85
         attackDamagePercent: 0
         scalesWithAbilityPower: 0
-    - rid: 1299951630501806128
+    - rid: 1299951630708899871
       type: {class: DamageAction, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
       data:
         target:

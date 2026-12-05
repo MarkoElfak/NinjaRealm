@@ -13,14 +13,14 @@ MonoBehaviour:
   m_Name: 18BanditChief
   m_EditorClassIdentifier: NinjaRealm.Core::NinjaRealm.Core.Campaign.StageDefinition
   id: stage.1_8
-  displayName: 1-8 Bandit Chief
+  displayName: 1-8 Troll's Den
   lineup: {fileID: 11400000, guid: 1f43730dee8ad4b51b858ad18d21de73, type: 2}
   level: 4
   kind: 2
   rewardTier: 2
-  boss: {fileID: 11400000, guid: 772a516b0b8d74a88a95196f41487d77, type: 2}
-  bossStars: 2
-  creature: {fileID: 0}
+  boss: {fileID: 0}
+  bossStars: 1
+  creature: {fileID: 11400000, guid: e9f1ae39bb5cf4a2498cea9743b8ffaa, type: 2}
   creatureColumn: 3
   creatureRow: 1
   firstClearKarma: 250
@@ -43,3 +43,7 @@ MonoBehaviour:
     team: 1
     column: 3
     rowFromBack: 3
+  - tile: {fileID: 11400000, guid: 3f93dd6dd9c1e41fe93c9abd46bc9181, type: 2}
+    team: 1
+    column: 3
+    rowFromBack: 1

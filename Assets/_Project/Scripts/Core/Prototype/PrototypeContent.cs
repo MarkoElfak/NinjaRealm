@@ -275,7 +275,7 @@ namespace NinjaRealm.Core.Prototype
                 Enrage(new StatBuffAction(Target(TargetKind.Self), abilityDamage, ModifierOperation.Add, 35f, 60f),
                     new StatBuffAction(Target(TargetKind.Self), attackSpeed, ModifierOperation.AddPercent, 30f, 60f)));
             var abyssalKraken = Boss("abyssal_kraken", "Abyssal Kraken", "A kraken that rises from a whirlpool. Its tentacles reach anyone, and it hides behind the tide when hurt.",
-                water, tidalGrasp, BossStats(6000f, 95f, 0.85f, 2f, 40f, 50f, 90f),
+                water, tidalGrasp, BossStats(9000f, 125f, 0.9f, 2f, 50f, 60f, 85f),
                 Enrage(new ShieldAction(Target(TargetKind.Self), 15f, 6f),
                     new StatBuffAction(Target(TargetKind.Self), attackSpeed, ModifierOperation.AddPercent, 40f, 60f)));
 
