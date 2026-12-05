@@ -13,13 +13,16 @@ MonoBehaviour:
   m_Name: 38ShogunsGuard
   m_EditorClassIdentifier: NinjaRealm.Core::NinjaRealm.Core.Campaign.StageDefinition
   id: stage.3_8
-  displayName: 3-8 Shogun's Guard
+  displayName: 3-8 Kraken's Tide
   lineup: {fileID: 11400000, guid: 7822cd9f76bc44d1b13b8d6df5655514, type: 2}
   level: 40
   kind: 2
   rewardTier: 5
-  boss: {fileID: 11400000, guid: 26b32c614cc804a9bb10bb02b7549b8e, type: 2}
-  bossStars: 2
+  boss: {fileID: 0}
+  bossStars: 1
+  creature: {fileID: 11400000, guid: 1076ecbd7a5734b7b99a605656069c6b, type: 2}
+  creatureColumn: 3
+  creatureRow: 1
   firstClearKarma: 750
   firstClearSteel: 0
   firstClearNinja: {fileID: 11400000, guid: 964fac9240ffb45faa41c0f532c4ab3d, type: 2}

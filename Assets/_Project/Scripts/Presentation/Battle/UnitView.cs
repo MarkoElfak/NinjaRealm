@@ -39,6 +39,17 @@ namespace NinjaRealm.Presentation.Battle
         /// <summary>True when the ninja shows its model instead of the placeholder body.</summary>
         public bool HasModel => model != null;
 
+        /// <summary>
+        /// Size against a ninja: 1 for a ninja, about 2.5 for a boss. The model, ring and bars grow with it.
+        /// </summary>
+        public float Scale { get; private set; } = 1f;
+
+        /// <summary>
+        /// True for a model without an animator, such as a dragon Meshy can't rig: it breathes,
+        /// lunges, rears up to cast, flinches and topples over in code instead.
+        /// </summary>
+        public bool IsProcedural => model != null && (animator == null || animator.runtimeAnimatorController == null);
+
         /// <summary>The model's animator, if it has one.</summary>
         public Animator Animator => animator;
 
@@ -55,6 +66,7 @@ namespace NinjaRealm.Presentation.Battle
         Transform shieldFill;
         Transform manaFill;
         Material clothMaterial;
+        Color bodyColor = ClothColor;
         Transform model;
         Animator animator;
         Renderer[] modelRenderers;
@@ -68,14 +80,17 @@ namespace NinjaRealm.Presentation.Battle
         float moveDuration = 1f;
 
         Vector3 attackDirection;
-        float attackTime = AttackSeconds;
+        float attackTime = 999f;
         float flashTime = HitFlashSeconds;
-        float castTime = CastSeconds;
+        float castTime = 999f;
         float deathTime;
+        float aliveTime;
 
         /// <summary>Creates a unit. With a model prefab it shows that model; without one, the placeholder body.</summary>
+        /// <param name="scale">Size against a ninja, for a boss.</param>
+        /// <param name="footprint">Hexes it fills around its own (a boss's size), for the team ring.</param>
         public static UnitView Create(Transform parent, int index, int team, string displayName, Color accent, Vector3 position,
-            GameObject modelPrefab = null)
+            GameObject modelPrefab = null, float scale = 1f, int footprint = 0)
         {
             var root = new GameObject($"{index} {displayName}");
             root.transform.SetParent(parent, false);
@@ -87,19 +102,23 @@ namespace NinjaRealm.Presentation.Battle
             view.Team = team;
             view.DisplayName = displayName;
             view.moveFrom = view.moveTo = position;
-            view.BuildRing();
+            view.Scale = Mathf.Max(0.1f, scale);
+            view.BuildRing(footprint);
             if (modelPrefab != null) view.BuildModel(modelPrefab);
+            else if (view.Scale > 1.01f) view.BuildCreatureBody(accent);
             else view.BuildBody(accent);
             view.BuildBars();
             return view;
         }
 
-        void BuildRing()
+        void BuildRing(int footprint)
         {
             visual = new GameObject("Visual").transform;
             visual.SetParent(transform, false);
 
-            ring = PrototypeVisuals.Part(PrimitiveType.Cylinder, transform, new Vector3(0f, 0.01f, 0f), new Vector3(0.95f, 0.01f, 0.95f),
+            // A boss's ring spans the hexes it fills: its own and the rings around it.
+            var width = 0.95f * (1 + 2 * Mathf.Max(0, footprint));
+            ring = PrototypeVisuals.Part(PrimitiveType.Cylinder, transform, new Vector3(0f, 0.01f, 0f), new Vector3(width, 0.01f, width),
                 PrototypeVisuals.Lit(PrototypeVisuals.TeamColor(Team)), "Team Ring").transform;
         }
 
@@ -124,7 +143,7 @@ namespace NinjaRealm.Presentation.Battle
             if (modelRenderers.Length > 0)
             {
                 var bounds = LocalBounds();
-                if (bounds.size.y > 0.0001f) model.localScale *= ModelHeight / bounds.size.y;
+                if (bounds.size.y > 0.0001f) model.localScale *= ModelHeight * Scale / bounds.size.y;
                 bounds = LocalBounds();
                 model.localPosition -= new Vector3(bounds.center.x, bounds.min.y, bounds.center.z);
             }
@@ -172,11 +191,32 @@ namespace NinjaRealm.Presentation.Battle
             PrototypeVisuals.Part(PrimitiveType.Cube, visual, new Vector3(0.38f, 0.45f, 0.12f), new Vector3(0.05f, 0.05f, 0.7f), PrototypeVisuals.Lit(SteelColor), "Blade");
         }
 
+        /// <summary>The placeholder for a boss without a model: a hunched beast in its element colour, with horns.</summary>
+        void BuildCreatureBody(Color accent)
+        {
+            bodyColor = Color.Lerp(accent, ClothColor, 0.45f);
+            clothMaterial = PrototypeVisuals.NewLit(bodyColor);
+            var hornMaterial = PrototypeVisuals.Lit(new Color(0.92f, 0.88f, 0.78f));
+            var eyeMaterial = PrototypeVisuals.Unlit(accent);
+            var s = Scale * ModelHeight / 1.2f;
+
+            PrototypeVisuals.Part(PrimitiveType.Sphere, visual, new Vector3(0f, 0.55f, 0f) * s, new Vector3(1.1f, 0.85f, 1.2f) * s, clothMaterial, "Body");
+            PrototypeVisuals.Part(PrimitiveType.Sphere, visual, new Vector3(0f, 1.05f, 0.45f) * s, new Vector3(0.6f, 0.5f, 0.55f) * s, clothMaterial, "Head");
+            PrototypeVisuals.Part(PrimitiveType.Cube, visual, new Vector3(0f, 1.1f, 0.72f) * s, new Vector3(0.36f, 0.07f, 0.05f) * s, eyeMaterial, "Eyes");
+            var left = PrototypeVisuals.Part(PrimitiveType.Capsule, visual, new Vector3(-0.22f, 1.38f, 0.38f) * s, new Vector3(0.08f, 0.18f, 0.08f) * s, hornMaterial, "Horn L");
+            left.transform.localRotation = Quaternion.Euler(0f, 0f, 25f);
+            var right = PrototypeVisuals.Part(PrimitiveType.Capsule, visual, new Vector3(0.22f, 1.38f, 0.38f) * s, new Vector3(0.08f, 0.18f, 0.08f) * s, hornMaterial, "Horn R");
+            right.transform.localRotation = Quaternion.Euler(0f, 0f, -25f);
+            PrototypeVisuals.Part(PrimitiveType.Capsule, visual, new Vector3(-0.55f, 0.35f, 0.25f) * s, new Vector3(0.28f, 0.4f, 0.28f) * s, clothMaterial, "Arm L");
+            PrototypeVisuals.Part(PrimitiveType.Capsule, visual, new Vector3(0.55f, 0.35f, 0.25f) * s, new Vector3(0.28f, 0.4f, 0.28f) * s, clothMaterial, "Arm R");
+        }
+
         void BuildBars()
         {
             bars = new GameObject("Bars").transform;
             bars.SetParent(transform, false);
-            bars.localPosition = new Vector3(0f, BarHeight, 0f);
+            bars.localPosition = new Vector3(0f, Scale > 1.01f ? ModelHeight * Scale + 0.4f : BarHeight, 0f);
+            if (Scale > 1.01f) bars.localScale = new Vector3(2f, 1.4f, 1f);
 
             Transform Quad(string name, float y, float height, float z, Color color)
             {
@@ -302,7 +342,7 @@ namespace NinjaRealm.Presentation.Battle
         /// <summary>The hit flash: the placeholder turns white, a model takes a red tint.</summary>
         void SetHitFlash(bool on)
         {
-            if (clothMaterial != null) PrototypeVisuals.SetColor(clothMaterial, on ? Color.white : ClothColor);
+            if (clothMaterial != null) PrototypeVisuals.SetColor(clothMaterial, on ? Color.white : bodyColor);
             if (modelRenderers == null) return;
 
             tintBlock ??= new MaterialPropertyBlock();
@@ -381,6 +421,12 @@ namespace NinjaRealm.Presentation.Battle
         /// </summary>
         void TickModel(float deltaTime, Camera viewCamera)
         {
+            if (IsProcedural)
+            {
+                TickProcedural(deltaTime, viewCamera);
+                return;
+            }
+
             moveTime = Mathf.Min(moveDuration, moveTime + deltaTime);
             transform.position = Vector3.Lerp(moveFrom, moveTo, moveTime / moveDuration);
 
@@ -418,6 +464,68 @@ namespace NinjaRealm.Presentation.Battle
                 animator.speed = AnimationSpeed;
                 if (!Application.isPlaying) animator.Update(deltaTime);
             }
+
+            if (viewCamera != null) bars.rotation = viewCamera.transform.rotation;
+        }
+
+        /// <summary>
+        /// Motion for a model with no rig, such as a dragon or a kraken: it breathes while idle,
+        /// lunges at its target, rears up and swells to cast, rocks back when hit, and on death
+        /// topples onto its side and sinks into the board.
+        /// </summary>
+        void TickProcedural(float deltaTime, Camera viewCamera)
+        {
+            moveTime = Mathf.Min(moveDuration, moveTime + deltaTime);
+            transform.position = Vector3.Lerp(moveFrom, moveTo, moveTime / moveDuration);
+            aliveTime += deltaTime * AnimationSpeed;
+
+            var size = Scale;
+            var lunge = Vector3.zero;
+            var pitch = 0f;
+            var roll = 0f;
+            var swell = 1f;
+
+            if (!IsDead) swell += Mathf.Sin(aliveTime * 2.2f) * 0.025f;
+
+            if (attackTime < AttackSeconds * 1.6f)
+            {
+                attackTime += deltaTime;
+                var a = Mathf.Clamp01(attackTime / (AttackSeconds * 1.6f));
+                var strike = Mathf.Sin(a * Mathf.PI);
+                lunge = attackDirection * (strike * 0.22f * size);
+                pitch += strike * 12f;
+            }
+
+            if (castTime < CastSeconds * 2f)
+            {
+                castTime += deltaTime;
+                var c = Mathf.Clamp01(castTime / (CastSeconds * 2f));
+                var rear = Mathf.Sin(c * Mathf.PI);
+                pitch -= rear * 18f;
+                swell += rear * 0.12f;
+            }
+
+            if (flashTime < HitFlashSeconds)
+            {
+                flashTime += deltaTime;
+                SetHitFlash(flashTime < HitFlashSeconds);
+                pitch -= Mathf.Sin(Mathf.Clamp01(flashTime / HitFlashSeconds) * Mathf.PI) * 4f;
+            }
+
+            var sink = 0f;
+            if (IsDead)
+            {
+                deathTime += deltaTime;
+                var fall = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(deathTime / ModelDeathSeconds));
+                roll = fall * 80f;
+                var sunk = Mathf.Clamp01((deathTime - ModelDeathSeconds) / ModelSinkSeconds);
+                sink = sunk * ModelHeight * size;
+                if (sunk >= 1f && visual.gameObject.activeSelf) visual.gameObject.SetActive(false);
+            }
+
+            visual.position = transform.position + lunge + Vector3.down * sink;
+            visual.localRotation = Quaternion.Euler(pitch, 0f, roll);
+            visual.localScale = new Vector3(1f, swell, 1f);
 
             if (viewCamera != null) bars.rotation = viewCamera.transform.rotation;
         }

@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: EmberLord
   m_EditorClassIdentifier: NinjaRealm.Core::NinjaRealm.Core.Lineups.LineupDefinition
   id: lineup.ember_lord
-  displayName: Ember Lord
-  description: Jiro, lord of the Ember Clan, fights at two stars with his clan around
-    him.
+  displayName: Dragon's Lair
+  description: Jiro, lord of the Ember Clan, guards his Ember Dragon with Kaito and
+    Mei.
   slots:
   - ninja: {fileID: 11400000, guid: 1d44ddad18d604730b0578c1c1e92743, type: 2}
     column: 3
@@ -24,22 +24,17 @@ MonoBehaviour:
     - {fileID: 11400000, guid: 27a65804521d345bc85bed062bca1b74, type: 2}
     - {fileID: 11400000, guid: 106452185e12c49709cda856cc3de09b, type: 2}
   - ninja: {fileID: 11400000, guid: 772a516b0b8d74a88a95196f41487d77, type: 2}
-    column: 2
+    column: 1
     rowFromBack: 3
     weapons:
     - {fileID: 11400000, guid: 0932c9c722112441085e0f804bbb046e, type: 2}
   - ninja: {fileID: 11400000, guid: 26b32c614cc804a9bb10bb02b7549b8e, type: 2}
-    column: 4
+    column: 5
     rowFromBack: 3
     weapons:
     - {fileID: 11400000, guid: 5d60e996db498467cb24ff32b39cb72c, type: 2}
   - ninja: {fileID: 11400000, guid: 89e4d2494d7f8401b9de91061a693bc5, type: 2}
-    column: 3
+    column: 6
     rowFromBack: 1
     weapons:
     - {fileID: 11400000, guid: bb4264379e5bf4a0681a2d2224e3fc80, type: 2}
-  - ninja: {fileID: 11400000, guid: e2f82cf69c9d742b39860c8e1e88f977, type: 2}
-    column: 1
-    rowFromBack: 3
-    weapons:
-    - {fileID: 11400000, guid: 27a65804521d345bc85bed062bca1b74, type: 2}

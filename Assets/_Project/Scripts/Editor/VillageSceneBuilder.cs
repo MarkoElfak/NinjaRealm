@@ -68,7 +68,7 @@ namespace NinjaRealm.Editor
         {
             Piece Building(VillageBuildingKind kind, float x, float z, float size, float yaw) => new Piece(ModelOf(kind), x, z, size, yaw, kind);
 
-            // The six buildings round the plaza. The Command Hall, Dojo, Shrine and Steel Mine
+            // The seven buildings round the plaza. The Command Hall, Dojo, Shrine and Steel Mine
             // models face away from the camera at yaw 0, so they are turned round to face the plaza.
             yield return Building(VillageBuildingKind.CommandHall, 0f, 14.3f, 7f, 180f);
             yield return Building(VillageBuildingKind.Dojo, -9.5f, 8f, 5.5f, 127.7f);
@@ -76,6 +76,7 @@ namespace NinjaRealm.Editor
             yield return Building(VillageBuildingKind.Blacksmith, -10.5f, -1.5f, 4.5f, 70f);
             yield return Building(VillageBuildingKind.Mint, 10.5f, -1.5f, 4.5f, -70f);
             yield return Building(VillageBuildingKind.SteelMine, -17f, 12f, 5f, 135f);
+            yield return Building(VillageBuildingKind.BossArena, 17f, 12f, 6f, -135f);
 
             // The entrance: a torii gate and a path of lanterns into the plaza.
             yield return new Piece("ToriiGate", 0f, -9f, 4.5f);
@@ -88,7 +89,7 @@ namespace NinjaRealm.Editor
             }
 
             // Houses and the watchtower round the edge.
-            yield return new Piece("VillageHouse", 17f, 12f, 4f, -40f);
+            yield return new Piece("VillageHouse", 16f, -13f, 4f, -20f);
             yield return new Piece("VillageHouse", -6f, 19f, 4f, 10f);
             yield return new Piece("VillageHouse", 7f, 19.5f, 4f, -10f);
             yield return new Piece("VillageHouse", -18f, 1.5f, 4f, 80f);

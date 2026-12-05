@@ -17,12 +17,12 @@ MonoBehaviour:
   description: Deals 110 magic damage around the target and stuns them for 1.5s.
   castTimeSeconds: 0.5
   actions:
-  - rid: 1299951624741191745
-  - rid: 1299951624741191746
+  - rid: 1299951630935392334
+  - rid: 1299951630935392335
   references:
     version: 2
     RefIds:
-    - rid: 1299951624741191745
+    - rid: 1299951630935392334
       type: {class: DamageAction, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
       data:
         target:
@@ -33,7 +33,7 @@ MonoBehaviour:
         baseDamage: 110
         attackDamagePercent: 0
         scalesWithAbilityPower: 1
-    - rid: 1299951624741191746
+    - rid: 1299951630935392335
       type: {class: ApplyStatusAction, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
       data:
         target:

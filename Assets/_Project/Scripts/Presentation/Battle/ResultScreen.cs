@@ -30,6 +30,7 @@ namespace NinjaRealm.Presentation.Battle
         VisualElement buttons;
         CombatResult shown;
         FightRewards shownRewards;
+        BossFightRewards shownBossRewards;
 
         void Awake()
         {
@@ -66,13 +67,13 @@ namespace NinjaRealm.Presentation.Battle
             }
 
             // A replay or a new fight gives a new result; rewards arrive with the result.
-            if (result != shown || controller.LastRewards != shownRewards) Build(result);
+            if (result != shown || controller.LastRewards != shownRewards || controller.LastBossRewards != shownBossRewards) Build(result);
 
             var keyboard = Keyboard.current;
             if (keyboard == null) return;
             if (keyboard.escapeKey.wasPressedThisFrame) controller.EnterSetup();
             else if (keyboard.rKey.wasPressedThisFrame) controller.Replay();
-            else if (keyboard.nKey.wasPressedThisFrame) controller.FightAgain();
+            else if (keyboard.nKey.wasPressedThisFrame && controller.CanFightAgain) controller.FightAgain();
             else if (keyboard.enterKey.wasPressedThisFrame && Won && controller.NextStage != null) controller.GoToNextStage();
         }
 
@@ -82,6 +83,7 @@ namespace NinjaRealm.Presentation.Battle
         {
             shown = result;
             shownRewards = controller.LastRewards;
+            shownBossRewards = controller.LastBossRewards;
 
             var won = result.WinningTeam == 0;
             var lost = result.WinningTeam == 1;
@@ -90,10 +92,12 @@ namespace NinjaRealm.Presentation.Battle
             panel.EnableInClassList("result--victory", won);
             panel.EnableInClassList("result--defeat", !won);
 
-            var opponent = controller.Opponent != null ? controller.Opponent.DisplayName : "the enemy";
-            var stage = controller.Stage != null && controller.Campaign != null && controller.Opponent == controller.Stage.Lineup
-                ? $"Stage {controller.Campaign.LabelOf(controller.Stage)}, "
-                : "";
+            var boss = controller.LastBoss;
+            var opponent = boss != null ? boss.DisplayName : controller.Opponent != null ? controller.Opponent.DisplayName : "the enemy";
+            var stage = boss != null ? $"Boss Arena, rank {ProfileService.RomanRank(controller.LastBossRank)}, "
+                : controller.Stage != null && controller.Campaign != null && controller.Opponent == controller.Stage.Lineup
+                    ? $"Stage {controller.Campaign.LabelOf(controller.Stage)}, "
+                    : "";
             var timing = result.DecidedByTimeout ? $"Time ran out after {result.DurationSeconds:0.0}s; decided by health left" : $"Fight lasted {result.DurationSeconds:0.0}s";
             summary.text = $"{stage}against {opponent}.  {timing}.  Seed {controller.CurrentSeed}";
 
@@ -130,6 +134,8 @@ namespace NinjaRealm.Presentation.Battle
             var profile = controller.Profile;
             if (profile == null) return null;
 
+            if (controller.LastBoss != null) return BossRewardLines(profile, controller.LastBossRewards);
+
             var fightRewards = controller.LastRewards;
             if (fightRewards == null) return new List<string> { "<color=#9ca3b0>Replays don't pay rewards.</color>" };
 
@@ -161,6 +167,33 @@ namespace NinjaRealm.Presentation.Battle
                 lines.Add(line);
             }
 
+            return lines;
+        }
+
+        /// <summary>What a Boss Arena fight paid: only a kill pays, and the first kill at a rank pays its bonus too.</summary>
+        static List<string> BossRewardLines(ProfileService profile, BossFightRewards paid)
+        {
+            if (paid == null) return new List<string> { "<color=#9ca3b0>Replays don't pay rewards.</color>" };
+            var gold = PrototypeGui.Hex(profile.Progression.Gold != null ? profile.Progression.Gold.Color : PrototypeGui.Gold);
+            var left = profile.ArenaAttemptsLeft(DateTime.Now);
+            var attempts = $"<color=#9ca3b0>{left} arena fight{(left == 1 ? "" : "s")} left today.</color>";
+            if (!paid.Won)
+                return new List<string> { $"<b>No reward</b>   Only a kill pays in the Boss Arena.   {attempts}" };
+
+            var parts = new List<string>();
+            if (paid.Gold > 0) parts.Add($"<color=#{gold}>+{paid.Gold} Gold</color>");
+            if (paid.Steel > 0) parts.Add($"+{paid.Steel} Steel");
+            if (paid.Karma > 0) parts.Add($"+{paid.Karma} Karma");
+            var lines = new List<string> { $"<b>Rewards</b>   {string.Join("   ", parts)}   {attempts}" };
+            if (paid.FirstKill)
+            {
+                var next = paid.Boss.ArenaRank(paid.Rank + 1) != null ? $" Rank {ProfileService.RomanRank(paid.Rank + 1)} is open." : " That was its highest rank.";
+                lines.Add($"<color=#{gold}>First kill at rank {ProfileService.RomanRank(paid.Rank)}: its bonus is in the rewards.{next}</color>");
+            }
+
+            foreach (var weapon in paid.Components) lines.Add($"Found a weapon: <b>{weapon.DisplayName}</b>");
+            if (paid.Rune != null) lines.Add($"<color=#{gold}>A new rune: <b>{paid.Rune.DisplayName}</b></color>");
+            foreach (var shard in paid.Shards) lines.Add(shard);
             return lines;
         }
 
@@ -212,6 +245,11 @@ namespace NinjaRealm.Presentation.Battle
                 name = ninja.DisplayName;
                 if (ninja.Element != null) color = ninja.Element.Color;
             }
+            else if (database != null && database.TryGet<BossDefinition>(unit.DefinitionId, out var boss))
+            {
+                name = boss.DisplayName;
+                if (boss.Element != null) color = boss.Element.Color;
+            }
 
             var row = GameUi.Element("log-row");
             var nameCell = GameUi.Element("log__name");
@@ -253,7 +291,7 @@ namespace NinjaRealm.Presentation.Battle
             buttons.Clear();
             buttons.Add(GameUi.Button("Lineup (Esc)", controller.EnterSetup));
             buttons.Add(GameUi.Button("Replay (R)", controller.Replay));
-            buttons.Add(GameUi.Button("Fight again (N)", controller.FightAgain));
+            if (controller.CanFightAgain) buttons.Add(GameUi.Button("Fight again (N)", controller.FightAgain));
             if (won && controller.NextStage != null) buttons.Add(GameUi.Button("Next stage (Enter)", controller.GoToNextStage, "button--primary"));
             if (controller.CanLeaveToVillage) buttons.Add(GameUi.Button("Back to village", controller.LeaveToVillage));
             var last = buttons.childCount - 1;

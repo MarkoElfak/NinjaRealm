@@ -238,6 +238,87 @@ namespace NinjaRealm.Core.Prototype
             var akane = Ninja("akane", "Akane", Rarity.Legendary, fire, medic, phoenixRite);
             var ryuu = Ninja("ryuu", "Ryuu", Rarity.Legendary, water, blademaster, tidalCleave);
 
+            // Bosses: big creatures that end each chapter and wait in the Boss Arena. Each fills its
+            // hex and the six around it, never moves, shrugs off stuns, and enrages at half health.
+            // Their stats are tuned so a boss alone is worth about three ninjas of its level.
+            StatValue[] BossStats(float hp, float ad, float speed, float reach, float arm, float mr, float mana) => new[]
+            {
+                new StatValue(health, hp), new StatValue(attackDamage, ad), new StatValue(attackSpeed, speed), new StatValue(range, reach),
+                new StatValue(armor, arm), new StatValue(magicResist, mr), new StatValue(maxMana, mana), new StatValue(critChance, 0f),
+            };
+            TriggeredEffect Enrage(params ActionEffect[] actions) =>
+                new TriggeredEffect(EffectTrigger.HealthBelowThreshold, EffectScope.Self, actions) { healthThresholdPercent = 50f, oncePerFight = true };
+
+            var boulderSlam = Skill("boulder_slam", "Boulder Slam", "Slams the ground: 150% attack damage to every enemy next to it, and stuns them for 1s.",
+                new DamageAction(Target(TargetKind.EnemiesInRadiusOfSelf, radius: 1), DamageType.Physical, 0f, 150f, false),
+                Status(Target(TargetKind.EnemiesInRadiusOfSelf, radius: 1), StatusKind.Stun, 0f, 1f));
+            var flameBreath = Skill("flame_breath", "Flame Breath", "Breathes fire: 160 magic damage around the target, and burns them for 8% max health over 4s.",
+                new DamageAction(Target(TargetKind.EnemiesInRadiusOfTarget, radius: 1), DamageType.Magic, 160f, 0f, true),
+                Status(Target(TargetKind.EnemiesInRadiusOfTarget, radius: 1), StatusKind.Burn, 8f, 4f));
+            var tidalGrasp = Skill("tidal_grasp", "Tidal Grasp", "Tentacles strike 3 random enemies for 130% attack damage and slow them by 40% for 3s. Heals itself for 6% max health.",
+                new DamageAction(Target(TargetKind.RandomEnemies, count: 3), DamageType.Physical, 0f, 130f, false),
+                Status(Target(TargetKind.RandomEnemies, count: 3), StatusKind.Slow, 40f, 3f),
+                new HealAction(Target(TargetKind.Self), 6f));
+
+            BossDefinition Boss(string id, string name, string description, TraitDefinition element, SkillDefinition skill,
+                StatValue[] stats, BossArenaRank[] arenaRanks, params PassiveEffect[] passives) =>
+                sink.Provide<BossDefinition>("Bosses", "boss." + id, name, b =>
+                {
+                    b.Configure(description, element, skill, stats, passives);
+                    b.SetArenaRanks(arenaRanks);
+                });
+
+            // The Boss Arena: five ranks per boss, rank I a little above its campaign stage. Only a
+            // kill pays, and each boss pays its own way: the troll Steel and components, the dragon
+            // Karma and runes, the kraken Gold and ninja shards. The first kill at a rank pays a bonus.
+            BossArenaRank ArenaRank(int level, BossReward kill, BossReward firstKill) =>
+                new BossArenaRank { level = level, kill = kill, firstKill = firstKill };
+            BossReward Pays(int gold = 0, int steel = 0, int karma = 0, int components = 0, int componentChance = 0, int runeChance = 0, int shards = 0) =>
+                new BossReward
+                {
+                    gold = gold, steel = steel, karma = karma, components = components,
+                    componentChance = componentChance, runeChance = runeChance, shards = shards,
+                };
+            var trollRanks = new[]
+            {
+                ArenaRank(6, Pays(steel: 25, components: 1), Pays(steel: 50, components: 1)),
+                ArenaRank(12, Pays(steel: 35, components: 1, componentChance: 3000), Pays(steel: 70, components: 1)),
+                ArenaRank(20, Pays(steel: 50, components: 1, componentChance: 6000), Pays(steel: 100, components: 2)),
+                ArenaRank(30, Pays(steel: 65, components: 2), Pays(steel: 130, components: 2)),
+                ArenaRank(40, Pays(steel: 80, components: 2, componentChance: 5000), Pays(steel: 160, components: 3)),
+            };
+            var dragonRanks = new[]
+            {
+                ArenaRank(16, Pays(karma: 40, runeChance: 1000), Pays(karma: 100)),
+                ArenaRank(24, Pays(karma: 55, runeChance: 1500), Pays(karma: 150)),
+                ArenaRank(32, Pays(karma: 70, runeChance: 2000), Pays(karma: 200, runeChance: 10000)),
+                ArenaRank(42, Pays(karma: 90, runeChance: 2500), Pays(karma: 250)),
+                ArenaRank(52, Pays(karma: 120, runeChance: 3500), Pays(karma: 300, runeChance: 10000)),
+            };
+            var krakenRanks = new[]
+            {
+                ArenaRank(42, Pays(gold: 300, shards: 1), Pays(gold: 800, shards: 1)),
+                ArenaRank(50, Pays(gold: 450, shards: 1), Pays(gold: 1200, shards: 2)),
+                ArenaRank(58, Pays(gold: 600, shards: 2), Pays(gold: 1600, shards: 2)),
+                ArenaRank(66, Pays(gold: 800, shards: 2), Pays(gold: 2000, shards: 3)),
+                ArenaRank(75, Pays(gold: 1000, shards: 3), Pays(gold: 2500, shards: 3)),
+            };
+
+            var mossTroll = Boss("moss_troll", "Moss Troll", "A hill troll grown over with moss and stones. It heals while it fights and goes wild when hurt.",
+                earth, boulderSlam, BossStats(3600f, 85f, 0.6f, 1f, 45f, 30f, 90f), trollRanks,
+                Periodic(5f, EffectScope.Self, new HealAction(Target(TargetKind.Self), 2.5f)),
+                Enrage(new StatBuffAction(Target(TargetKind.Self), attackSpeed, ModifierOperation.AddPercent, 40f, 60f),
+                    new StatBuffAction(Target(TargetKind.Self), attackDamage, ModifierOperation.AddPercent, 20f, 60f)));
+            var emberDragon = Boss("ember_dragon", "Ember Dragon", "A dragon of cracked lava stone. Its breath burns whole lines, and it burns hotter as it bleeds.",
+                fire, flameBreath, BossStats(3200f, 75f, 0.65f, 2f, 35f, 40f, 80f), dragonRanks,
+                Periodic(6f, EffectScope.Self, new DamageAction(Target(TargetKind.RandomEnemies, count: 2), DamageType.Magic, 60f, 0f, true)),
+                Enrage(new StatBuffAction(Target(TargetKind.Self), abilityDamage, ModifierOperation.Add, 35f, 60f),
+                    new StatBuffAction(Target(TargetKind.Self), attackSpeed, ModifierOperation.AddPercent, 30f, 60f)));
+            var abyssalKraken = Boss("abyssal_kraken", "Abyssal Kraken", "A kraken that rises from a whirlpool. Its tentacles reach anyone, and it hides behind the tide when hurt.",
+                water, tidalGrasp, BossStats(9000f, 125f, 0.9f, 2f, 50f, 60f, 85f), krakenRanks,
+                Enrage(new ShieldAction(Target(TargetKind.Self), 15f, 6f),
+                    new StatBuffAction(Target(TargetKind.Self), attackSpeed, ModifierOperation.AddPercent, 40f, 60f)));
+
             // Board tiles: special hexes a stage puts on the board. The ninja that starts a fight on
             // one carries its effects all fight. Five favour one kind of ninja and hurt another; four
             // give whoever stands there a bonus and a drawback together. A good tile is worth about
@@ -313,8 +394,10 @@ namespace NinjaRealm.Core.Prototype
                 Slot(takeshi, 3, 3, jadeCharm), Slot(daichi, 2, 3), Slot(hana, 2, 0), Slot(mei, 4, 0));
             var chiefsGuard = Lineup("chiefs_guard", "Chief's Guard", "Three Earth ninjas: armor and magic resist for the whole team.",
                 Slot(daichi, 3, 3, ironPlate), Slot(goro, 2, 3), Slot(mei, 4, 1), Slot(saya, 3, 0));
-            var banditChief = Lineup("bandit_chief", "Bandit Chief", "The chief is a two-star Kaito with a Shadow Katana. His crits end fights.",
-                Slot(kaito, 3, 3, shadowKatana), Slot(daichi, 2, 3), Slot(goro, 4, 3), Slot(hana, 3, 0));
+            // The chapters' last stages are boss creatures in the middle of the enemy half (column 3,
+            // row 1: it fills columns 2 to 4 of the back three rows) with a few escorts around it.
+            var banditChief = Lineup("bandit_chief", "Troll's Den", "The bandits keep a Moss Troll. Their chief Kaito and a guard hold the front; Hana heals from the corner.",
+                Slot(kaito, 3, 3, shadowKatana), Slot(daichi, 1, 3), Slot(hana, 6, 0));
 
             // Chapter 2, Ember Valley: four ninjas, then five, with components and the odd combined weapon.
             var valleyGate = Lineup("valley_gate", "Valley Gate", "A plated wall, a blade and two casters at the back.",
@@ -332,9 +415,8 @@ namespace NinjaRealm.Core.Prototype
             var smokeTemple = Lineup("smoke_temple", "Smoke Temple", "Goro heals with every hit of his Kusarigama, behind two Vanguards.",
                 Slot(takeshi, 3, 3, jadeCharm), Slot(jiro, 2, 3, ironPlate), Slot(goro, 4, 3, kusarigama), Slot(saya, 2, 0, chakraScroll),
                 Slot(mei, 4, 0, prayerBeads));
-            var emberLord = Lineup("ember_lord", "Ember Lord", "Jiro, lord of the Ember Clan, fights at two stars with his clan around him.",
-                Slot(jiro, 3, 3, ironPlate, jadeCharm), Slot(kaito, 2, 3, kunai), Slot(goro, 4, 3, swiftSandals), Slot(mei, 3, 1, dragonFan),
-                Slot(daichi, 1, 3, ironPlate));
+            var emberLord = Lineup("ember_lord", "Dragon's Lair", "Jiro, lord of the Ember Clan, guards his Ember Dragon with Kaito and Mei.",
+                Slot(jiro, 3, 3, ironPlate, jadeCharm), Slot(kaito, 1, 3, kunai), Slot(goro, 5, 3, swiftSandals), Slot(mei, 6, 1, dragonFan));
 
             // Chapter 3, Tide Coast: five ninjas, then six, with combined weapons.
             var coastRoad = Lineup("coast_road", "Coast Road", "A full line with weapons on every ninja, and a Shadow Katana among them.",
@@ -358,15 +440,15 @@ namespace NinjaRealm.Core.Prototype
             var shogunsVanguard = Lineup("shoguns_vanguard", "Shogun's Vanguard", "Three Vanguards screen Goro and two casters. The last gate before the guard.",
                 Slot(jiro, 3, 3, ironPlate, jadeCharm), Slot(daichi, 2, 3, ironPlate), Slot(takeshi, 4, 3, jadeCharm),
                 Slot(goro, 3, 2, shadowKatana), Slot(saya, 2, 0, chakraScroll), Slot(mei, 4, 0, dragonFan, windBoots));
-            var shogunGuard = Lineup("shogun_guard", "Shogun's Guard", "The Shogun's elite: every synergy they can field, the best weapons, and a two-star Goro.",
+            var shogunGuard = Lineup("shogun_guard", "Kraken's Tide", "The Shogun's elite fight beside the Abyssal Kraken: the best weapons, and Nami behind the tide.",
                 Slot(jiro, 3, 3, ironPlate, jadeCharm), Slot(goro, 2, 3, shadowKatana, kusarigama), Slot(kaito, 4, 3, shadowKatana),
-                Slot(takeshi, 1, 3, jadeCharm), Slot(nami, 3, 0, dragonFan, chakraScroll), Slot(mei, 5, 1, dragonFan, windBoots));
+                Slot(takeshi, 1, 3, jadeCharm), Slot(nami, 6, 0, dragonFan, chakraScroll));
 
             // The campaign. Every fourth stage is an elite and every eighth a boss. What a fight
             // pays goes up a tier every five stages. Only a boss's first clear pays Karma: 250 per chapter number.
             var stageCount = 0;
             StageDefinition Stage(int chapter, int place, LineupDefinition lineup, int level,
-                NinjaDefinition boss = null, int bossStars = 1, NinjaDefinition reward = null, BoardTile[] tiles = null)
+                NinjaDefinition boss = null, int bossStars = 1, NinjaDefinition reward = null, BoardTile[] tiles = null, BossDefinition creature = null)
             {
                 var kind = place == 8 ? StageKind.Boss : place == 4 ? StageKind.Elite : StageKind.Normal;
                 var tier = Math.Min(5, stageCount / 5 + 1);
@@ -375,6 +457,7 @@ namespace NinjaRealm.Core.Prototype
                 {
                     stage.Configure(lineup, level, kind, tier);
                     stage.SetBoss(boss, bossStars);
+                    if (creature != null) stage.SetCreature(creature, 3, 1);
                     stage.SetFirstClear(kind == StageKind.Boss ? 250 * chapter : 0, kind == StageKind.Elite ? 20 * chapter : 0, reward);
                     stage.SetTiles(tiles);
                 });
@@ -391,7 +474,9 @@ namespace NinjaRealm.Core.Prototype
             void Chapter(int number, string id, string name, string description, WeaponDefinition lastChest, params StageDefinition[] stages) =>
                 sink.Provide<ChapterDefinition>("Campaign/Chapters", "chapter." + id, name, c => c.Configure(number, description, stages, Chests(number, lastChest)));
 
-            // The bosses fight with stars: Kaito, Jiro and Goro at two stars. Beating one wins a ninja.
+            // Each chapter ends with a boss creature and its escorts; beating it wins a ninja. Tiles under
+            // the creature make it tougher: a Stone Ridge for the troll, an Ember Brazier for the
+            // dragon, a Meditation Stone for the kraken.
             // The levels are tuned with the campaign walker; see docs/BALANCE.md.
             // Tiles on a stage: Mine(...) is on the player's half, Theirs(...) on the enemy's, both seen
             // from that half's own side (row 3 is the front). The enemy's tiles sit under the ninjas
@@ -404,8 +489,8 @@ namespace NinjaRealm.Core.Prototype
                 Stage(1, 5, smugglersCamp, 3, tiles: Tiles(Mine(sacredSpring, 3, 0), Mine(emberBrazier, 4, 3))),
                 Stage(1, 6, stolenShrine, 3, tiles: Tiles(Mine(bloodAltar, 3, 3), Mine(highGround, 3, 0), Theirs(barricade, 3, 3))),
                 Stage(1, 7, chiefsGuard, 4, tiles: Tiles(Mine(stoneRidge, 2, 3), Mine(meditationStone, 4, 0), Theirs(stoneRidge, 3, 3))),
-                Stage(1, 8, banditChief, 4, kaito, 2, mei,
-                    Tiles(Mine(emberBrazier, 3, 3), Mine(sacredSpring, 2, 0), Mine(galePeak, 4, 3), Theirs(bloodAltar, 3, 3))));
+                Stage(1, 8, banditChief, 4, reward: mei, creature: mossTroll, tiles:
+                    Tiles(Mine(emberBrazier, 3, 3), Mine(sacredSpring, 2, 0), Mine(galePeak, 4, 3), Theirs(bloodAltar, 3, 3), Theirs(stoneRidge, 3, 1))));
 
             Chapter(2, "ember_valley", "Ember Valley", "The Ember Clan burns everything it touches. Their lord Jiro waits at the end of the valley.", kusarigama,
                 Stage(2, 1, valleyGate, 7, tiles: Tiles(Mine(emberBrazier, 2, 3), Mine(highGround, 4, 0), Theirs(highGround, 3, 0))),
@@ -420,9 +505,9 @@ namespace NinjaRealm.Core.Prototype
                     Theirs(emberBrazier, 3, 3), Theirs(emberBrazier, 2, 3))),
                 Stage(2, 7, smokeTemple, 14, tiles: Tiles(Mine(mudFlats, 3, 3), Mine(bloodAltar, 2, 3), Mine(highGround, 3, 0),
                     Theirs(barricade, 3, 3), Theirs(meditationStone, 2, 0))),
-                Stage(2, 8, emberLord, 14, jiro, 2, jiro,
+                Stage(2, 8, emberLord, 14, reward: jiro, creature: emberDragon, tiles:
                     Tiles(Mine(sacredSpring, 3, 0), Mine(stoneRidge, 3, 3), Mine(galePeak, 5, 3), Mine(meditationStone, 1, 0),
-                        Theirs(emberBrazier, 3, 3), Theirs(bloodAltar, 4, 3))));
+                        Theirs(emberBrazier, 3, 3), Theirs(bloodAltar, 5, 3), Theirs(emberBrazier, 2, 1))));
 
             Chapter(3, "tide_coast", "Tide Coast", "The Shogun's fleet has landed on the coast. Break through to his guard.", dragonFan,
                 Stage(3, 1, coastRoad, 25, tiles: Tiles(Mine(stoneRidge, 3, 3), Mine(highGround, 2, 0), Mine(emberBrazier, 4, 3),
@@ -439,7 +524,7 @@ namespace NinjaRealm.Core.Prototype
                     Mine(highGround, 4, 0), Theirs(sacredSpring, 4, 0), Theirs(barricade, 3, 3))),
                 Stage(3, 7, shogunsVanguard, 39, tiles: Tiles(Mine(mudFlats, 3, 3), Mine(galePeak, 2, 3), Mine(meditationStone, 2, 0),
                     Mine(highGround, 4, 0), Theirs(barricade, 3, 3), Theirs(barricade, 4, 3), Theirs(highGround, 4, 0))),
-                Stage(3, 8, shogunGuard, 40, goro, 2, nami,
+                Stage(3, 8, shogunGuard, 40, reward: nami, creature: abyssalKraken, tiles:
                     Tiles(Mine(emberBrazier, 3, 3), Mine(stoneRidge, 2, 3), Mine(sacredSpring, 3, 0), Mine(bloodAltar, 4, 3),
                         Mine(highGround, 5, 1), Theirs(bloodAltar, 2, 3), Theirs(emberBrazier, 3, 3), Theirs(meditationStone, 3, 0))));
 
@@ -607,6 +692,11 @@ namespace NinjaRealm.Core.Prototype
                 p.homeSealPrice = 7500;
                 p.maxLegendaryRunes = 1;
                 p.runeKarmaStorageHours = 12;
+
+                // The Boss Arena: three free fights a day, then three more for Gold.
+                p.arenaFreeAttempts = 3;
+                p.arenaAttemptPrices = new List<int> { 200, 400, 800 };
+                p.arenaRuneKarma = 100;
 
                 // Karma packs for the store. Nothing sells them yet; ProfileService.TryGrantKarmaPack pays one out.
                 p.karmaPacks = new List<ProgressionDefinition.KarmaPack>

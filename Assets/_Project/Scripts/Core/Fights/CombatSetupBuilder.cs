@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using NinjaRealm.Combat;
+using NinjaRealm.Core.Campaign;
 using NinjaRealm.Core.Content;
 using NinjaRealm.Core.Definitions;
 using NinjaRealm.Core.Definitions.Effects;
@@ -81,6 +82,57 @@ namespace NinjaRealm.Core.Fights
         }
 
         /// <summary>
+        /// Adds a boss creature with its middle hex at a board position. It fills that hex and
+        /// <see cref="BossDefinition.Size"/> rings around it, never moves, and fights at
+        /// <paramref name="level"/> (one star). Tiles under any hex it fills give it their effects.
+        /// </summary>
+        public CombatSetupBuilder AddBoss(int team, BossDefinition boss, HexCoord position, int level = 1, IEnumerable<PassiveEffect> bonuses = null)
+        {
+            if (boss == null) throw new ArgumentNullException(nameof(boss));
+            if (team != 0 && team != 1) throw new ArgumentOutOfRangeException(nameof(team), "Team must be 0 or 1.");
+            var bonusList = bonuses != null ? new List<PassiveEffect>(bonuses) : new List<PassiveEffect>();
+            entries.Add(new Entry(team, boss, position, new NinjaRank(Math.Max(1, level), 1), bonusList));
+            return this;
+        }
+
+        /// <summary>
+        /// Adds a campaign stage's enemy side: its lineup at the stage's level (the boss ninja with
+        /// its stars), its boss creature if it has one, and its tiles on both halves.
+        /// </summary>
+        public CombatSetupBuilder AddStage(StageDefinition stage)
+        {
+            if (stage == null) throw new ArgumentNullException(nameof(stage));
+            if (stage.Lineup != null) AddLineup(1, stage.Lineup.Slots, stage.RankOf);
+            if (stage.Creature != null) AddBoss(1, stage.Creature, TeamPosition(1, stage.CreatureColumn, stage.CreatureRow), stage.Level);
+            AddTiles(stage.Tiles);
+            return this;
+        }
+
+        /// <summary>Where a Boss Arena boss stands on the enemy half: the middle column, one row from the back.</summary>
+        public const int ArenaColumn = 3;
+
+        public const int ArenaRowFromBack = 1;
+
+        /// <summary>Adds a Boss Arena boss alone on the enemy half at its rank's level. The arena has no tiles.</summary>
+        public CombatSetupBuilder AddArenaBoss(BossDefinition boss, int rank)
+        {
+            if (boss == null) throw new ArgumentNullException(nameof(boss));
+            var arenaRank = boss.ArenaRank(rank) ?? throw new ArgumentOutOfRangeException(nameof(rank), $"{boss.Id} has no arena rank {rank}.");
+            return AddBoss(1, boss, TeamPosition(1, ArenaColumn, ArenaRowFromBack), arenaRank.level);
+        }
+
+        /// <summary>Every tile under the hexes a unit of this size fills around a position, in the order they were added.</summary>
+        public IEnumerable<TileDefinition> TilesUnder(HexCoord position, int size)
+        {
+            foreach (var entry in tiles)
+            {
+                if (entry.team != 0 && entry.team != 1) continue;
+                if (entry.column < 0 || entry.column >= BoardColumns || entry.rowFromBack < 0 || entry.rowFromBack >= BoardRows / 2) continue;
+                if (HexCoord.Distance(TeamPosition(entry.team, entry.column, entry.rowFromBack), position) <= size) yield return entry.tile;
+            }
+        }
+
+        /// <summary>
         /// Puts special tiles on the board, such as a stage's.
         /// A ninja that starts on one carries the tile's effects for that ninja, after its weapons and bonuses.
         /// </summary>
@@ -126,6 +178,12 @@ namespace NinjaRealm.Core.Fights
 
             foreach (var entry in entries)
             {
+                if (entry.Boss != null)
+                {
+                    setup.Units.Add(BuildBoss(entry));
+                    continue;
+                }
+
                 setup.Units.Add(BuildUnit(entry));
                 foreach (var trait in entry.Ninja.Traits)
                     traits[trait.Id] = trait;
@@ -186,6 +244,47 @@ namespace NinjaRealm.Core.Fights
             return unit;
         }
 
+        CombatUnitSpec BuildBoss(Entry entry)
+        {
+            var boss = entry.Boss;
+            var unit = new CombatUnitSpec
+            {
+                DefinitionId = boss.Id,
+                Team = entry.Team,
+                Position = entry.Position,
+                Skill = BuildSkill(boss.Skill),
+                Size = boss.Size,
+                Immobile = true,
+                StunImmune = boss.StunImmune,
+            };
+
+            foreach (var stat in stats)
+                unit.Stats[stat.Id] = Fixed.FromFloat(boss.GetBaseStat(stat));
+            foreach (var entryStat in boss.BaseStats)
+                if (entryStat.stat != null && !unit.Stats.ContainsKey(entryStat.stat.Id))
+                    unit.Stats[entryStat.stat.Id] = Fixed.FromFloat(entryStat.value);
+
+            // Its level scales base health and attack damage the same way a ninja's does.
+            var multiplier = Progression != null ? Progression.StatMultiplier(entry.Rank.Level, 1) : ProgressionDefinition.BasisPoints;
+            if (multiplier != ProgressionDefinition.BasisPoints)
+                foreach (var id in new[] { StatIds.Health, StatIds.AttackDamage })
+                    if (unit.Stats.TryGetValue(id, out var value))
+                        unit.Stats[id] = value * multiplier / ProgressionDefinition.BasisPoints;
+
+            // No trait IDs: a boss counts toward no synergy, and team synergies don't reach it.
+            foreach (var effect in boss.Passives)
+                if (effect != null) unit.Passives.Add(effect.ToSpec());
+            foreach (var effect in entry.Bonuses)
+                if (effect != null) unit.Passives.Add(effect.ToSpec());
+
+            // Every tile under a hex it fills, last.
+            foreach (var tile in TilesUnder(entry.Position, boss.Size))
+                foreach (var effect in tile.PassivesFor(boss))
+                    unit.Passives.Add(effect.ToSpec());
+
+            return unit;
+        }
+
         static SkillSpec BuildSkill(SkillDefinition skill)
         {
             if (skill == null) return null;
@@ -215,6 +314,7 @@ namespace NinjaRealm.Core.Fights
         {
             public readonly int Team;
             public readonly NinjaDefinition Ninja;
+            public readonly BossDefinition Boss;
             public readonly HexCoord Position;
             public readonly NinjaRank Rank;
             public readonly WeaponDefinition[] Weapons;
@@ -224,9 +324,21 @@ namespace NinjaRealm.Core.Fights
             {
                 Team = team;
                 Ninja = ninja;
+                Boss = null;
                 Position = position;
                 Rank = rank;
                 Weapons = weapons;
+                Bonuses = bonuses;
+            }
+
+            public Entry(int team, BossDefinition boss, HexCoord position, NinjaRank rank, List<PassiveEffect> bonuses)
+            {
+                Team = team;
+                Ninja = null;
+                Boss = boss;
+                Position = position;
+                Rank = rank;
+                Weapons = Array.Empty<WeaponDefinition>();
                 Bonuses = bonuses;
             }
         }

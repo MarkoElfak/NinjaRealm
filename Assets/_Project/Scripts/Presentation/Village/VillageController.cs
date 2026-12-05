@@ -109,6 +109,14 @@ namespace NinjaRealm.Presentation.Village
             Initialize();
             ApplyCamera();
             MusicPlayer.Play(MusicPlayer.Village);
+
+            // Back from a Boss Arena fight: open the arena again.
+            if (GameScenes.ReturnToBossArena)
+            {
+                GameScenes.ReturnToBossArena = false;
+                var arena = Find(VillageBuildingKind.BossArena);
+                if (arena != null) Open(arena);
+            }
         }
 
         /// <summary>Loads the content, the save and the buildings. Safe to call more than once.</summary>

@@ -13,13 +13,16 @@ MonoBehaviour:
   m_Name: 28EmberLord
   m_EditorClassIdentifier: NinjaRealm.Core::NinjaRealm.Core.Campaign.StageDefinition
   id: stage.2_8
-  displayName: 2-8 Ember Lord
+  displayName: 2-8 Dragon's Lair
   lineup: {fileID: 11400000, guid: ace754f44e64e4967b554231d7c2d052, type: 2}
   level: 14
   kind: 2
   rewardTier: 4
-  boss: {fileID: 11400000, guid: 1d44ddad18d604730b0578c1c1e92743, type: 2}
-  bossStars: 2
+  boss: {fileID: 0}
+  bossStars: 1
+  creature: {fileID: 11400000, guid: ebf2629f0b6c64b0abd7032926260990, type: 2}
+  creatureColumn: 3
+  creatureRow: 1
   firstClearKarma: 500
   firstClearSteel: 0
   firstClearNinja: {fileID: 11400000, guid: 1d44ddad18d604730b0578c1c1e92743, type: 2}
@@ -46,5 +49,9 @@ MonoBehaviour:
     rowFromBack: 3
   - tile: {fileID: 11400000, guid: 977fde99394bb4b4dacf261c0c223b9c, type: 2}
     team: 1
-    column: 4
+    column: 5
     rowFromBack: 3
+  - tile: {fileID: 11400000, guid: 5e762c7458baa49aa915559744e16f87, type: 2}
+    team: 1
+    column: 2
+    rowFromBack: 1

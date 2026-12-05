@@ -87,11 +87,19 @@ namespace NinjaRealm.Tests
         }
 
         [Test]
-        public void EnemyTiles_LieUnderAnEnemyTheyHelp()
+        public void EnemyTiles_LieUnderAnEnemyOrBossTheyHelp()
         {
             foreach (var stage in database.GetAll<StageDefinition>())
                 foreach (var entry in stage.Tiles.Where(entry => entry.team == 1))
                 {
+                    // A tile under a hex the stage's creature fills helps the creature.
+                    if (stage.Creature != null &&
+                        LineupRules.HalfDistance(1, entry.column, entry.rowFromBack, stage.CreatureColumn, stage.CreatureRow) <= stage.Creature.Size)
+                    {
+                        Assert.GreaterOrEqual(entry.tile.Score(stage.Creature), 0, $"{stage.Id}: {entry.tile.Id} hurts {stage.Creature.Id}.");
+                        continue;
+                    }
+
                     var slot = stage.Lineup.Slots.FirstOrDefault(s => s.column == entry.column && s.rowFromBack == entry.rowFromBack);
                     Assert.IsNotNull(slot, $"{stage.Id}: {entry.tile.Id} at {entry.column},{entry.rowFromBack} has nobody on it.");
                     Assert.GreaterOrEqual(entry.tile.Score(slot.ninja), 0, $"{stage.Id}: {entry.tile.Id} hurts {slot.ninja.Id}.");

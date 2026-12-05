@@ -89,23 +89,27 @@ namespace NinjaRealm.Tests
                 Assert.AreEqual(stage.Kind == StageKind.Boss ? 250 * (i / 8 + 1) : 0, stage.FirstClearKarma, stage.Id + ": only bosses pay Karma");
                 Assert.AreEqual(stage.Kind == StageKind.Elite, stage.FirstClearSteel > 0, stage.Id);
                 Assert.AreEqual(stage.Kind == StageKind.Boss, stage.FirstClearNinja != null, stage.Id);
-                Assert.AreEqual(stage.Kind == StageKind.Boss, stage.Boss != null, stage.Id);
+                Assert.AreEqual(stage.Kind == StageKind.Boss, stage.Creature != null, stage.Id + ": bosses are creatures");
+                Assert.IsNull(stage.Boss, stage.Id + ": no star-ranked boss ninjas any more");
                 if (i == 0) continue;
                 Assert.That(stage.Level, Is.GreaterThanOrEqualTo(stages[i - 1].Level), stage.Id);
-                Assert.That(stage.Lineup.Slots.Count, Is.GreaterThanOrEqualTo(stages[i - 1].Lineup.Slots.Count), stage.Id);
+                // A boss stage trades ninjas for its creature, so the count only grows between ninja stages.
+                if (stage.Creature == null && stages[i - 1].Creature == null)
+                    Assert.That(stage.Lineup.Slots.Count, Is.GreaterThanOrEqualTo(stages[i - 1].Lineup.Slots.Count), stage.Id);
             }
 
             Assert.AreEqual(24, stages.Select(stage => stage.Lineup).Distinct().Count(), "every stage has a lineup of its own");
         }
 
         [Test]
-        public void Boss_FightsWithItsStars()
+        public void BossStage_FightsItsCreatureBesideOneStarNinjas()
         {
-            var chief = Stage("1_8");
+            var troll = Stage("1_8");
 
-            Assert.AreEqual(new NinjaRank(chief.Level, 2), chief.RankOf(Ninja("kaito")));
-            Assert.AreEqual(new NinjaRank(chief.Level, 1), chief.RankOf(Ninja("daichi")));
-            Assert.AreEqual(Ninja("mei"), chief.FirstClearNinja);
+            Assert.AreEqual(database.Get<BossDefinition>("boss.moss_troll"), troll.Creature);
+            Assert.AreEqual(new NinjaRank(troll.Level, 1), troll.RankOf(Ninja("kaito")));
+            Assert.AreEqual(new NinjaRank(troll.Level, 1), troll.RankOf(Ninja("daichi")));
+            Assert.AreEqual(Ninja("mei"), troll.FirstClearNinja);
             Assert.AreEqual(new NinjaRank(1, 1), Stage("1_1").RankOf(Ninja("kaito")));
         }
 

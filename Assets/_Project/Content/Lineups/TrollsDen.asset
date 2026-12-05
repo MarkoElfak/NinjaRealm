@@ -13,9 +13,9 @@ MonoBehaviour:
   m_Name: BanditChief
   m_EditorClassIdentifier: NinjaRealm.Core::NinjaRealm.Core.Lineups.LineupDefinition
   id: lineup.bandit_chief
-  displayName: Bandit Chief
-  description: The chief is a two-star Kaito with a Shadow Katana. His crits end
-    fights.
+  displayName: Troll's Den
+  description: The bandits keep a Moss Troll. Their chief Kaito and a guard hold
+    the front; Hana heals from the corner.
   slots:
   - ninja: {fileID: 11400000, guid: 772a516b0b8d74a88a95196f41487d77, type: 2}
     column: 3
@@ -23,14 +23,10 @@ MonoBehaviour:
     weapons:
     - {fileID: 11400000, guid: e95978c1c4a7542aaaf76c640a72816d, type: 2}
   - ninja: {fileID: 11400000, guid: e2f82cf69c9d742b39860c8e1e88f977, type: 2}
-    column: 2
-    rowFromBack: 3
-    weapons: []
-  - ninja: {fileID: 11400000, guid: 26b32c614cc804a9bb10bb02b7549b8e, type: 2}
-    column: 4
+    column: 1
     rowFromBack: 3
     weapons: []
   - ninja: {fileID: 11400000, guid: e977f33e862674aab8db5468cc09892b, type: 2}
-    column: 3
+    column: 6
     rowFromBack: 0
     weapons: []

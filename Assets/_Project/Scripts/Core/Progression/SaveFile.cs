@@ -12,7 +12,7 @@ namespace NinjaRealm.Core.Progression
     /// </summary>
     public static class SaveFile
     {
-        public const int CurrentVersion = 4;
+        public const int CurrentVersion = 5;
 
         /// <summary>Migrations[i] turns a version i profile into version i + 1.</summary>
         static readonly Action<PlayerProfile>[] Migrations =
@@ -28,6 +28,9 @@ namespace NinjaRealm.Core.Progression
             profile => { },
 
             // 3 to 4: runes make Karma and Karma can be bought. The altar starts filling when the village opens.
+            profile => { },
+
+            // 4 to 5: the Boss Arena. Older saves have killed no bosses there and have today's free fights.
             profile => { },
         };
 

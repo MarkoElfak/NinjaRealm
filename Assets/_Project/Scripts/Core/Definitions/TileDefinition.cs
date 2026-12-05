@@ -53,11 +53,14 @@ namespace NinjaRealm.Core.Definitions
 
         public bool ForEveryone => traits.Count == 0;
 
-        public bool AppliesTo(NinjaDefinition ninja)
+        public bool AppliesTo(NinjaDefinition ninja) => ninja != null && AppliesTo(ninja.Traits);
+
+        /// <summary>True for a unit with any of these traits, or for everyone when the part names none. Bosses use their element.</summary>
+        public bool AppliesTo(IEnumerable<TraitDefinition> holderTraits)
         {
-            if (ninja == null) return false;
             if (traits.Count == 0) return true;
-            foreach (var trait in ninja.Traits)
+            if (holderTraits == null) return false;
+            foreach (var trait in holderTraits)
                 if (traits.Contains(trait)) return true;
             return false;
         }
@@ -145,6 +148,26 @@ namespace NinjaRealm.Core.Definitions
             foreach (var part in PartsFor(ninja))
                 foreach (var effect in part.effects)
                     if (effect != null) yield return effect;
+        }
+
+        /// <summary>Every passive a boss carries from filling this hex, in order: the parts for its element and for everyone.</summary>
+        public IEnumerable<PassiveEffect> PassivesFor(BossDefinition boss)
+        {
+            if (boss == null) yield break;
+            foreach (var part in parts)
+                if (part != null && part.AppliesTo(boss.Traits))
+                    foreach (var effect in part.effects)
+                        if (effect != null) yield return effect;
+        }
+
+        /// <summary>Bonuses minus drawbacks for a boss: above 0 is good for it.</summary>
+        public int Score(BossDefinition boss)
+        {
+            if (boss == null) return 0;
+            var score = 0;
+            foreach (var part in parts)
+                if (part != null && part.AppliesTo(boss.Traits)) score += part.harmful ? -1 : 1;
+            return score;
         }
 
         /// <summary>Bonuses minus drawbacks this ninja gets here: above 0 is good for it, below 0 bad.</summary>

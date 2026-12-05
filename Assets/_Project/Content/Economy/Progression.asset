@@ -164,6 +164,9 @@ MonoBehaviour:
   homeSealPrice: 7500
   maxLegendaryRunes: 1
   runeKarmaStorageHours: 12
+  arenaFreeAttempts: 3
+  arenaAttemptPrices: c80000009001000020030000
+  arenaRuneKarma: 100
   karmaPacks:
   - id: karma_small
     displayName: Pouch of Karma

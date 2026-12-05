@@ -144,9 +144,9 @@ Three chapters of eight stages. Every fourth stage is an elite and every eighth 
 
 | Chapter | Enemies | Levels | Weapons | Boss | Boss reward |
 | --- | --- | --- | --- | --- | --- |
-| 1 Bandit Hills | 3, then 4 from 1-5 | 1, 2, 2, 3, 3, 3, 4, 4 | none, then one component | Kaito, 2 stars, Shadow Katana | Mei |
-| 2 Ember Valley | 4, then 5 from 2-5 | 7, 8, 10, 11, 12, 13, 14, 14 | components, a few combined | Jiro, 2 stars | Jiro |
-| 3 Tide Coast | 5, then 6 from 3-5 | 25, 28, 31, 33, 35, 37, 39, 40 | combined | Goro, 2 stars, two combined weapons | Nami |
+| 1 Bandit Hills | 3, then 4 from 1-5 | 1, 2, 2, 3, 3, 3, 4, 4 | none, then one component | Moss Troll with 3 ninjas (Troll's Den) | Mei |
+| 2 Ember Valley | 4, then 5 from 2-5 | 7, 8, 10, 11, 12, 13, 14, 14 | components, a few combined | Ember Dragon with 4 ninjas (Dragon's Lair) | Jiro |
+| 3 Tide Coast | 5, then 6 from 3-5 | 25, 28, 31, 33, 35, 37, 39, 40 | combined | Abyssal Kraken with 5 ninjas (Kraken's Tide) | Nami |
 
 * **Pay.** Every fight pays by the stage's reward tier, which goes up every five stages (tier 1 for 1-1 to 1-5, tier 5 from 3-5). Tier `t` pays `60 + 30t` Gold, `5t` Steel and `20 + 10t` clan XP for a win, and has a `30 + 10t` percent chance of a component.
 * **First clear.** `200t` Gold and a certain component. Elites add 20 Steel per chapter number, enough for a forge in chapter 1. Bosses add a ninja and 250 Karma per chapter number.
@@ -169,7 +169,21 @@ What the walks showed:
 * **Stars and team size count for far more than levels.** A level adds 4% to health and attack damage; a star multiplies them by 1.6 and a fifth ninja adds a quarter of a team. So enemy levels run well ahead of the player's: the walker clears chapter 3 (enemy levels 25 to 40, one star) with six ninjas at level 13 or 14 and two stars on average. If that reads badly on the stage card, the fix is a star rank for the whole enemy lineup on `StageDefinition`, not higher levels.
 * **Bosses are the walls.** A boss star is worth about fifteen levels, so each boss takes a third of its chapter. Three-star bosses were too much: a three-star Jiro at level 15 took a median of 44 fights and a three-star Goro at level 36 took 56, so all three bosses fight at two stars and the last one makes up the difference in levels.
 * **Luck in the Dojo is the spread.** The same levels take between 93 and 331 fights for the whole campaign depending on which ninjas and shards the Dojo offers. Chapter 3 has the widest spread.
+* **Boss creatures** (seeds 1 to 3) replaced the two-star boss ninjas. A creature fights at its stage's level beside one-star ninjas and stands on the enemy tiles under it. Tries on 1-8 / 2-8 / 3-8: 12 / 16 / 17, 1 / 7 / 1 and 5 / 6 / 7. Chapters took 36 / 45 / 101, 45 / 30 / 80 and 32 / 20 / 82. The Abyssal Kraken needed the most: at 3800 health it fell in one try on every walk, and stepping it up to 11000 health and 140 attack damage only reached a median of 5 tries, because a strong walk comes to 3-8 well ahead of it. It stays at 9000 health and 125 attack damage, where chapter 3 is on its target. If the bosses should be bigger walls, give the creatures a star rank of their own rather than more stats.
 * The first pass (levels 1 to 26, three-star bosses in chapters 2 and 3, team steps at 3, 6 and 10) took a median of 26, 68 and 40 fights, with 44 of chapter 2's fights on its boss and chapter 3 over in one try per stage until its boss.
+
+## Boss Arena
+
+Three free fights a day shared by the three bosses, then up to three more for 200, 400 and 800 Gold. Only a kill pays, and each boss pays its own way. The first kill at each rank pays a bonus once.
+
+| Boss | Ranks I to V (level) | A kill pays (rank I to V) | First kill adds (rank I to V) |
+| --- | --- | --- | --- |
+| Moss Troll | 6, 12, 20, 30, 40 | 25 to 80 Steel and 1 or 2 components (some ranks a chance of one more) | 50 to 160 Steel and 1 to 3 components |
+| Ember Dragon | 16, 24, 32, 42, 52 | 40 to 120 Karma and a 10% to 35% chance of a new rune | 100 to 300 Karma; ranks III and V a certain rune |
+| Abyssal Kraken | 42, 50, 58, 66, 75 | 300 to 1000 Gold and 1 to 3 ninja shards | 800 to 2500 Gold and 1 to 3 shards |
+
+* A rune drop is a rune the player doesn't own, weighted like the Shrine's offers; with every rune owned it pays 100 Karma instead. Shards go to owned ninjas of the boss's element first, so the Kraken feeds Water ninjas.
+* Rank I sits a few levels above the boss's campaign stage because the boss fights alone, without the stage's ninjas or tiles. These levels are a first guess and have not been walked yet; the next step is a walker pass that fights each rank with the team the campaign walk has when it beats the boss.
 
 ## Board tiles
 
@@ -187,7 +201,7 @@ From stage 1-3 on, every stage puts special tiles on the board (see `docs/ARCHIT
 | Meditation Stone | Everyone: +30 starting mana | Everyone: -20% attack speed |
 | Mud Flats | Everyone: +25 armor and magic resist | Everyone: -40% move speed |
 
-* Stages put 1 to 3 tiles on the player's half in chapter 1 and 2 to 5 later, and from 1-6 on, 1 to 3 on the enemy's half under the enemies they help (`TileTests.EnemyTiles_LieUnderAnEnemyTheyHelp` checks that).
+* Stages put 1 to 3 tiles on the player's half in chapter 1 and 2 to 5 later, and from 1-6 on, 1 to 3 on the enemy's half under the enemies they help (or under the boss creature on a boss stage (`TileTests.EnemyTiles_LieUnderAnEnemyOrBossTheyHelp` checks that).
 * The walker moves ninjas off tiles that only hurt them and puts the ninja a tile helps most onto it. It leaves trade-off tiles alone, so a real player who uses them well needs fewer fights.
 * **Walk with tiles** (seeds 1 to 3): 211, 155 and 174 fights (was 201, 198 and 193). Chapters took 18 / 74 / 119, 45 / 26 / 84 and 25 / 42 / 107. The team ended at an average level of 10.8 to 12.5 and 2.1 to 2.3 stars. The longest stages were Stone Fortress (3-5: 46 and 20 tries on seeds 1 and 2), Shogun's Guard (3-8: 26 tries on seed 3), Smoke Temple (2-7: 22 on seed 1) and Coast Road (3-1: 16 on seed 3). Stone Fortress puts two Stone Ridges and a Barricade under its enemies; if it stays a wall, take one Stone Ridge off it first.
 

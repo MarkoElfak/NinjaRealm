@@ -41,6 +41,16 @@ namespace NinjaRealm.Core.Campaign
 
         [SerializeField, Range(1, 3)] int bossStars = 1;
 
+        [Header("Boss creature")]
+        [SerializeField, Tooltip("Optional. A big creature that fights with the lineup, at the stage's level.")]
+        BossDefinition creature;
+
+        [SerializeField, Range(0, LineupRules.Columns - 1), Tooltip("The creature's middle hex on the enemy half.")]
+        int creatureColumn = 3;
+
+        [SerializeField, Range(0, LineupRules.RowsPerTeam - 1), Tooltip("0 is the back row. A creature of size 1 needs row 1 or 2.")]
+        int creatureRow = 1;
+
         [Header("First clear, on top of the first-win Gold and weapon")]
         [SerializeField, Min(0), Tooltip("Bosses only: Karma comes from runes, bosses and purchases.")] int firstClearKarma;
 
@@ -66,6 +76,13 @@ namespace NinjaRealm.Core.Campaign
         public NinjaDefinition Boss => boss;
 
         public int BossStars => bossStars;
+
+        /// <summary>The big creature on the enemy side, or null.</summary>
+        public BossDefinition Creature => creature;
+
+        public int CreatureColumn => creatureColumn;
+
+        public int CreatureRow => creatureRow;
 
         public int FirstClearKarma => firstClearKarma;
 
@@ -95,6 +112,15 @@ namespace NinjaRealm.Core.Campaign
             foreach (var message in BoardTile.Validate(tiles))
                 yield return "Its " + message;
 
+            if (creature != null)
+            {
+                if (!LineupRules.FitsOnHalf(1, creatureColumn, creatureRow, creature.Size))
+                    yield return $"Its creature {creature.DisplayName} at column {creatureColumn}, row {creatureRow} does not fit on the enemy half.";
+                foreach (var slot in lineup.Slots)
+                    if (slot?.ninja != null && LineupRules.HalfDistance(1, slot.column, slot.rowFromBack, creatureColumn, creatureRow) <= creature.Size)
+                        yield return $"Its creature {creature.DisplayName} fills the hex of {slot.ninja.DisplayName}.";
+            }
+
             if (boss == null) yield break;
 
             var found = false;
@@ -114,7 +140,17 @@ namespace NinjaRealm.Core.Campaign
             firstClearKarma = 0;
             firstClearSteel = 0;
             firstClearNinja = null;
+            creature = null;
+            creatureColumn = 3;
+            creatureRow = 1;
             tiles = new List<BoardTile>();
+        }
+
+        internal void SetCreature(BossDefinition creature, int column, int rowFromBack)
+        {
+            this.creature = creature;
+            creatureColumn = column;
+            creatureRow = rowFromBack;
         }
 
         internal void SetBoss(NinjaDefinition boss, int stars)

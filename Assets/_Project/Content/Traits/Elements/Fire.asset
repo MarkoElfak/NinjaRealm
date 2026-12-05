@@ -21,15 +21,15 @@ MonoBehaviour:
   - requiredCount: 2
     description: Fire ninjas' attacks burn for 4% max health over 2s.
     effects:
-    - rid: 1299951624741191714
+    - rid: 1299951630935392285
   - requiredCount: 3
     description: Burn for 8%, and burning enemies receive 40% less healing.
     effects:
-    - rid: 1299951624741191715
+    - rid: 1299951630935392286
   references:
     version: 2
     RefIds:
-    - rid: 1299951624741191714
+    - rid: 1299951630935392285
       type: {class: TriggeredEffect, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
       data:
         holders: 1
@@ -39,8 +39,8 @@ MonoBehaviour:
         everyNth: 1
         oncePerFight: 0
         actions:
-        - rid: 1299951624741191716
-    - rid: 1299951624741191715
+        - rid: 1299951630935392287
+    - rid: 1299951630935392286
       type: {class: TriggeredEffect, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
       data:
         holders: 1
@@ -50,9 +50,9 @@ MonoBehaviour:
         everyNth: 1
         oncePerFight: 0
         actions:
-        - rid: 1299951624741191717
-        - rid: 1299951624741191718
-    - rid: 1299951624741191716
+        - rid: 1299951630935392288
+        - rid: 1299951630935392289
+    - rid: 1299951630935392287
       type: {class: ApplyStatusAction, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
       data:
         target:
@@ -62,7 +62,7 @@ MonoBehaviour:
         status: 2
         value: 4
         durationSeconds: 2
-    - rid: 1299951624741191717
+    - rid: 1299951630935392288
       type: {class: ApplyStatusAction, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
       data:
         target:
@@ -72,7 +72,7 @@ MonoBehaviour:
         status: 2
         value: 8
         durationSeconds: 2
-    - rid: 1299951624741191718
+    - rid: 1299951630935392289
       type: {class: ApplyStatusAction, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
       data:
         target:

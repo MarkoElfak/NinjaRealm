@@ -256,7 +256,7 @@ namespace NinjaRealm.Combat
             }
 
             var range = Math.Max(1, (int)(unit.GetStat(StatIds.Range) / Fixed.One));
-            if (HexCoord.Distance(unit.Position, target.Position) <= range)
+            if (CombatUnit.Gap(unit, target) <= range)
             {
                 if (unit.AttackCooldown > 0) return;
                 Attack(unit, target);
@@ -289,7 +289,7 @@ namespace NinjaRealm.Combat
             foreach (var other in units)
             {
                 if (!other.IsAlive || other.Team == unit.Team) continue;
-                var distance = HexCoord.Distance(unit.Position, other.Position);
+                var distance = CombatUnit.Gap(unit, other);
                 if (distance < bestDistance)
                 {
                     best = other;
@@ -303,7 +303,7 @@ namespace NinjaRealm.Combat
 
         void Move(CombatUnit unit, CombatUnit target)
         {
-            if (unit.MoveCooldown > 0) return;
+            if (unit.Immobile || unit.MoveCooldown > 0) return;
 
             var current = HexCoord.Distance(unit.Position, target.Position);
             var bestHex = unit.Position;
@@ -313,7 +313,7 @@ namespace NinjaRealm.Combat
             for (var direction = 0; direction < 6; direction++)
             {
                 var next = unit.Position.Neighbor(direction);
-                if (!IsOnBoard(next) || IsOccupied(next)) continue;
+                if (!IsOnBoard(next) || IsOccupied(next, unit)) continue;
 
                 var distance = HexCoord.Distance(next, target.Position);
                 if (distance < bestDistance)
@@ -470,26 +470,26 @@ namespace NinjaRealm.Combat
                     if (!hasContext) break;
                     targets.Add(contextTarget);
                     foreach (var unit in units)
-                        if (unit != contextTarget && IsEnemy(caster, unit) && HexCoord.Distance(unit.Position, contextTarget.Position) <= 1)
+                        if (unit != contextTarget && IsEnemy(caster, unit) && CombatUnit.Gap(unit, contextTarget) <= 1)
                             targets.Add(unit);
                     break;
 
                 case TargetKind.AdjacentEnemies:
                     foreach (var unit in units)
-                        if (IsEnemy(caster, unit) && HexCoord.Distance(unit.Position, caster.Position) <= 1)
+                        if (IsEnemy(caster, unit) && CombatUnit.Gap(unit, caster) <= 1)
                             targets.Add(unit);
                     break;
 
                 case TargetKind.EnemiesInRadiusOfTarget:
                     if (!hasContext) break;
                     foreach (var unit in units)
-                        if (IsEnemy(caster, unit) && HexCoord.Distance(unit.Position, contextTarget.Position) <= spec.Radius)
+                        if (IsEnemy(caster, unit) && CombatUnit.Gap(unit, contextTarget) <= spec.Radius)
                             targets.Add(unit);
                     break;
 
                 case TargetKind.EnemiesInRadiusOfSelf:
                     foreach (var unit in units)
-                        if (IsEnemy(caster, unit) && HexCoord.Distance(unit.Position, caster.Position) <= spec.Radius)
+                        if (IsEnemy(caster, unit) && CombatUnit.Gap(unit, caster) <= spec.Radius)
                             targets.Add(unit);
                     break;
 
@@ -634,6 +634,7 @@ namespace NinjaRealm.Combat
         void ApplyStatus(CombatUnit source, CombatUnit target, StatusSpec spec)
         {
             if (!target.IsAlive) return;
+            if (spec.Status == StatusKind.Stun && target.StunImmune) return;
 
             var duration = Math.Max(1, spec.DurationTicks);
             target.Statuses.RemoveAll(existing => existing.Kind == spec.Status);
@@ -742,10 +743,11 @@ namespace NinjaRealm.Combat
         bool IsOnBoard(HexCoord hex) =>
             hex.Column >= 0 && hex.Column < setup.BoardColumns && hex.Row >= 0 && hex.Row < setup.BoardRows;
 
-        bool IsOccupied(HexCoord hex)
+        /// <summary>True when a living unit other than <paramref name="mover"/> stands on the hex or fills it.</summary>
+        bool IsOccupied(HexCoord hex, CombatUnit mover)
         {
             foreach (var unit in units)
-                if (unit.IsAlive && unit.Position == hex) return true;
+                if (unit != mover && unit.IsAlive && unit.Covers(hex)) return true;
             return false;
         }
 
