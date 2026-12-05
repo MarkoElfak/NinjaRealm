@@ -61,16 +61,16 @@ namespace NinjaRealm.Tests
         // ---------------------------------------------------------------- new save
 
         [Test]
-        public void NewSave_StartsWithThreeNinjasTwoWeaponsAndResources()
+        public void NewSave_StartsWithFourNinjasTwoWeaponsAndResources()
         {
-            CollectionAssert.AreEquivalent(new[] { "ninja.daichi", "ninja.hana", "ninja.kaito" }, service.OwnedNinjas().Select(n => n.Id));
+            CollectionAssert.AreEquivalent(new[] { "ninja.daichi", "ninja.hana", "ninja.kaito", "ninja.takeshi" }, service.OwnedNinjas().Select(n => n.Id));
             Assert.AreEqual(1, service.WeaponCount(Weapon("kunai")));
             Assert.AreEqual(1, service.WeaponCount(Weapon("iron_plate")));
             Assert.AreEqual(500, Gold);
             Assert.AreEqual(100, Karma);
             Assert.AreEqual(0, Steel);
             Assert.AreEqual(1, service.ClanLevel);
-            Assert.AreEqual(3, service.TeamSize);
+            Assert.AreEqual(4, service.TeamSize);
             Assert.AreEqual(1, storage.Writes, "a new save is written straight away");
         }
 
@@ -89,11 +89,13 @@ namespace NinjaRealm.Tests
             Assert.AreEqual(13600, progression.StatMultiplier(10, 1));
             Assert.AreEqual(16000, progression.StatMultiplier(1, 2));
             Assert.AreEqual(21760, progression.StatMultiplier(10, 2));
-            Assert.AreEqual(3, progression.TeamSize(1));
-            Assert.AreEqual(4, progression.TeamSize(2));
-            Assert.AreEqual(4, progression.TeamSize(4));
-            Assert.AreEqual(5, progression.TeamSize(5));
-            Assert.AreEqual(6, progression.TeamSize(20));
+            Assert.AreEqual(4, progression.TeamSize(1));
+            Assert.AreEqual(4, progression.TeamSize(3));
+            Assert.AreEqual(5, progression.TeamSize(4));
+            Assert.AreEqual(6, progression.TeamSize(7));
+            Assert.AreEqual(6, progression.TeamSize(9));
+            Assert.AreEqual(7, progression.TeamSize(10));
+            Assert.AreEqual(7, progression.TeamSize(20));
         }
 
         // ---------------------------------------------------------------- levels and stars
@@ -201,7 +203,7 @@ namespace NinjaRealm.Tests
 
             Assert.AreEqual(1500, Gold);
             Assert.AreEqual(4, service.ClanLevel);
-            Assert.AreEqual(3, service.OwnedNinjas().Count);
+            Assert.AreEqual(4, service.OwnedNinjas().Count);
         }
 
         [Test]
@@ -402,16 +404,16 @@ namespace NinjaRealm.Tests
             service.Profile.stages.Add(new StageProgress { id = shogun.Id, stars = 3 });
             FightRewards rewards = null;
             var levels = 0;
-            while (service.ClanLevel < 2)
+            while (service.ClanLevel < 4)
             {
                 rewards = service.ApplyStageResult(shogun, 3, levels);
                 levels += rewards.ClanLevelsGained;
             }
 
-            Assert.AreEqual(1, levels);
+            Assert.AreEqual(3, levels);
             Assert.AreEqual(100, Karma, "clan levels pay no Karma");
-            Assert.AreEqual(4, service.TeamSize);
-            Assert.AreEqual(4, rewards.TeamSizeAfter);
+            Assert.AreEqual(5, service.TeamSize);
+            Assert.AreEqual(5, rewards.TeamSizeAfter);
         }
 
         // ---------------------------------------------------------------- lineup
@@ -431,7 +433,7 @@ namespace NinjaRealm.Tests
 
             Assert.IsTrue(service.FitLineup(lineup));
 
-            Assert.AreEqual(3, lineup.MaxUnits);
+            Assert.AreEqual(4, lineup.MaxUnits);
             CollectionAssert.AreEqual(new[] { "ninja.kaito", "ninja.daichi", "ninja.hana" }, lineup.Slots.Select(s => s.ninja.Id));
             Assert.AreEqual(1, lineup.EquippedCount(Weapon("kunai")));
             Assert.AreEqual(1, lineup.EquippedCount(Weapon("iron_plate")));
@@ -462,6 +464,7 @@ namespace NinjaRealm.Tests
                 new LineupSlot(Ninja("daichi"), 3, 3, Weapon("iron_plate")),
                 new LineupSlot(Ninja("kaito"), 2, 3, Weapon("kunai")),
                 new LineupSlot(Ninja("hana"), 3, 0),
+                new LineupSlot(Ninja("takeshi"), 4, 3),
             });
             var bandits = new BalanceTeam("Bandit Patrol", Opponent("bandit_patrol").Slots.ToList());
 
@@ -550,7 +553,7 @@ namespace NinjaRealm.Tests
 
             Assert.IsNotNull(loaded.LoadProblem);
             Assert.AreEqual("{ this is not a save", broken.SetAsideText);
-            Assert.AreEqual(3, loaded.OwnedNinjas().Count);
+            Assert.AreEqual(4, loaded.OwnedNinjas().Count);
             Assert.IsTrue(SaveFile.TryRead(broken.Text, out _, out _), "the new save was written");
         }
 

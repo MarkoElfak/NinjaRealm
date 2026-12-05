@@ -66,8 +66,8 @@ namespace NinjaRealm.Tests
             var tooManyWeapons = new[] { new LineupSlot(Ninja("kaito"), 3, 3, kunai, kunai, kunai, kunai) };
             StringAssert.Contains("4 weapons", LineupRules.Validate(tooManyWeapons).Single());
 
-            var tooMany = Enumerable.Range(0, 7).Select(i => new LineupSlot(Ninja("kaito"), i, 0)).ToList();
-            Assert.IsTrue(LineupRules.Validate(tooMany).Any(message => message.Contains("the most is 6")));
+            var tooMany = Enumerable.Range(0, 8).Select(i => new LineupSlot(Ninja("kaito"), i % 7, i / 7)).ToList();
+            Assert.IsTrue(LineupRules.Validate(tooMany).Any(message => message.Contains("the most is 7")));
         }
 
         [Test]

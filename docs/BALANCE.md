@@ -36,7 +36,7 @@ The five enemy lineups played against each other:
 | Stone Fortress | 100% | 100% | 98% | – | 0% | 74% |
 | Shogun's Guard | 100% | 100% | 100% | 100% | – | 100% |
 
-Difficulty goes up in order (difficulty 1 to 5). Example player lineups against them:
+Difficulty goes up in order (difficulty 1 to 5). Example player lineups against them (from before the team grew to 7):
 
 | Player lineup | Bandit Patrol | Ember Clan | Tide Shrine | Stone Fortress | Shogun's Guard |
 | --- | ---: | ---: | ---: | ---: | ---: |
@@ -144,14 +144,14 @@ Three chapters of eight stages. Every fourth stage is an elite and every eighth 
 
 | Chapter | Enemies | Levels | Weapons | Boss | Boss reward |
 | --- | --- | --- | --- | --- | --- |
-| 1 Bandit Hills | 3, then 4 from 1-5 | 1, 2, 2, 3, 3, 3, 4, 4 | none, then one component | Kaito, 2 stars, Shadow Katana | Mei |
-| 2 Ember Valley | 4, then 5 from 2-5 | 7, 8, 10, 11, 12, 13, 14, 14 | components, a few combined | Jiro, 2 stars | Jiro |
-| 3 Tide Coast | 5, then 6 from 3-5 | 25, 28, 31, 33, 35, 37, 39, 40 | combined | Goro, 2 stars, two combined weapons | Nami |
+| 1 Bandit Hills | 4, then 5 from 1-7 | 1, 2, 2, 3, 3, 3, 4, 4 | none, then one component | Kaito, 2 stars, Shadow Katana | Mei |
+| 2 Ember Valley | 5, then 6 from 2-6 | 7, 8, 10, 11, 12, 13, 14, 14 | components, a few combined | Jiro, 2 stars | Jiro |
+| 3 Tide Coast | 6, then 7 from 3-5 | 25, 28, 31, 33, 35, 37, 39, 40 | combined | Goro, 2 stars, two combined weapons | Nami |
 
 * **Pay.** Every fight pays by the stage's reward tier, which goes up every five stages (tier 1 for 1-1 to 1-5, tier 5 from 3-5). Tier `t` pays `60 + 30t` Gold, `5t` Steel and `20 + 10t` clan XP for a win, and has a `30 + 10t` percent chance of a component.
 * **First clear.** `200t` Gold and a certain component. Elites add 20 Steel per chapter number, enough for a forge in chapter 1. Bosses add a ninja and 250 Karma per chapter number.
 * **Stars.** 1 for the win, 2 with at least half the team standing, 3 with nobody fallen. Each chapter has chests at 8, 16 and 24 stars: Gold and Steel (300 and 20 per chapter number), more Gold and Steel (500 and 30 per chapter number), and a combined weapon (Wind Boots, Kusarigama, Dragon Fan). The last chest needs three stars on every stage.
-* **Pace.** The targets are about 15 fights for chapter 1, 40 for chapter 2 and 80 for chapter 3. Clan XP is the clock behind that: the team grows to 4 at clan level 2, to 5 at level 5 and to 6 at level 9, which the walker reaches about when the enemy teams grow at 1-5, 2-5 and 3-5. With the earlier steps (3, 6 and 10) the fifth stage of each chapter was a wall of 8 to 20 fights that no level could soften, because a team one ninja short loses whatever the levels are.
+* **Pace.** The targets are about 15 fights for chapter 1, 40 for chapter 2 and 80 for chapter 3. Clan XP is the clock behind that: a new clan fields 4 ninjas (it starts with Kaito, Hana, Daichi and Takeshi), and the team grows to 5 at clan level 4, to 6 at level 7 and to 7 at level 10, which the walker reaches about when the enemy teams grow at 1-7, 2-6 and 3-5. Before the cap went up to 7, the steps were 3, 4, 5 and 6 ninjas at clan levels 1, 2, 5 and 9, with enemies growing at 1-5, 2-5 and 3-5. With the earlier steps (3, 6 and 10) the fifth stage of each chapter was a wall of 8 to 20 fights that no level could soften, because a team one ninja short loses whatever the levels are.
 * **Checking it.** **Ninja Realm > Balance > Walk the Campaign** plays the campaign three times with `CampaignWalker` and writes the fights per stage and chapter to `Logs/campaign_walk.md`. The walker is a plain player: strongest ninjas, altar slots lit and filled with Common runes, the altar's Karma collected once a day (every 10 fights), Karma into the lowest level, Dojo offers that help, chests opened at once, and a fight on the stage before after two losses in a row. A real player who places ninjas well needs fewer fights.
 
 ### Walks behind these levels

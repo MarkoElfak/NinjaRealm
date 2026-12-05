@@ -1,5 +1,6 @@
 using System.Linq;
 using NinjaRealm.Combat;
+using NinjaRealm.Core.Campaign;
 using NinjaRealm.Core.Content;
 using NinjaRealm.Core.Definitions;
 using NinjaRealm.Core.Fights;
@@ -56,6 +57,27 @@ namespace NinjaRealm.Tests
                 Assert.IsNotEmpty(lineup.Description, lineup.Id);
                 Assert.IsEmpty(LineupRules.Validate(lineup.Slots).ToList(), lineup.Id);
             }
+        }
+
+        [Test]
+        public void Elements_HaveAFourthTierAndClassesStopAtThree()
+        {
+            // Every element has four ninjas and every class three, so only elements can reach four.
+            foreach (var trait in database.GetAll<TraitDefinition>())
+            {
+                var top = trait.Tiers.Where(tier => tier != null).Max(tier => tier.requiredCount);
+                Assert.AreEqual(trait.Kind == TraitKind.Element ? 4 : 3, top, trait.Id);
+            }
+        }
+
+        [Test]
+        public void EnemyTeams_GrowByChapterUpToSeven()
+        {
+            var expected = new[] { 4, 4, 4, 4, 4, 4, 5, 5, 5, 5, 5, 5, 5, 6, 6, 6, 6, 6, 6, 6, 7, 7, 7, 7 };
+            var sizes = new CampaignMap(database).Stages.Select(stage => stage.Lineup.Slots.Count).ToList();
+
+            CollectionAssert.AreEqual(expected, sizes);
+            Assert.AreEqual(LineupRules.MaxUnits, sizes.Max());
         }
 
         [Test]

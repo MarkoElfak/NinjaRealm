@@ -11,7 +11,7 @@ namespace NinjaRealm.Core.Lineups
         /// <summary>Rows on each team's half.</summary>
         public const int RowsPerTeam = 4;
 
-        public const int MaxUnits = 6;
+        public const int MaxUnits = 7;
 
         public const int MaxWeaponsPerNinja = 3;
 
