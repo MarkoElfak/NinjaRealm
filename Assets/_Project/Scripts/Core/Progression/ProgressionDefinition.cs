@@ -189,6 +189,16 @@ namespace NinjaRealm.Core.Progression
         [SerializeField, Tooltip("The altar's Karma stops filling after this many hours without a collection.")]
         internal int runeKarmaStorageHours = 12;
 
+        [Header("Boss Arena")]
+        [SerializeField, Tooltip("Free fights a day, shared by every boss. They come back at midnight.")]
+        internal int arenaFreeAttempts = 3;
+
+        [SerializeField, Tooltip("Gold for each extra fight bought on the same day, in order. The list's length is how many can be bought.")]
+        internal List<int> arenaAttemptPrices = new List<int>();
+
+        [SerializeField, Tooltip("Karma paid instead of a rune when a boss drops one and the player owns every rune.")]
+        internal int arenaRuneKarma = 100;
+
         [Header("Karma packs (in-app purchases, later)")]
         [SerializeField] internal List<KarmaPack> karmaPacks = new List<KarmaPack>();
 
@@ -245,6 +255,12 @@ namespace NinjaRealm.Core.Progression
         public int RuneKarmaStorageHours => Math.Max(1, runeKarmaStorageHours);
 
         public IReadOnlyList<KarmaPack> KarmaPacks => karmaPacks;
+
+        public int ArenaFreeAttempts => Math.Max(0, arenaFreeAttempts);
+
+        public IReadOnlyList<int> ArenaAttemptPrices => arenaAttemptPrices;
+
+        public int ArenaRuneKarma => Math.Max(0, arenaRuneKarma);
 
         /// <summary>The Karma pack with this ID, or null.</summary>
         public KarmaPack KarmaPackFor(string id)
@@ -486,6 +502,15 @@ namespace NinjaRealm.Core.Progression
                 else if (pack.karma <= 0)
                     yield return $"Karma pack '{pack.id}' gives no Karma.";
             }
+
+            if (arenaFreeAttempts <= 0)
+                yield return "gives no free Boss Arena fights a day.";
+            foreach (var price in arenaAttemptPrices)
+                if (price <= 0)
+                {
+                    yield return "sells a Boss Arena fight for nothing.";
+                    break;
+                }
 
             if (teamSizes.Count == 0)
                 yield return "has no team sizes.";

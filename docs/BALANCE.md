@@ -172,6 +172,19 @@ What the walks showed:
 * **Boss creatures** (seeds 1 to 3) replaced the two-star boss ninjas. A creature fights at its stage's level beside one-star ninjas and stands on the enemy tiles under it. Tries on 1-8 / 2-8 / 3-8: 12 / 16 / 17, 1 / 7 / 1 and 5 / 6 / 7. Chapters took 36 / 45 / 101, 45 / 30 / 80 and 32 / 20 / 82. The Abyssal Kraken needed the most: at 3800 health it fell in one try on every walk, and stepping it up to 11000 health and 140 attack damage only reached a median of 5 tries, because a strong walk comes to 3-8 well ahead of it. It stays at 9000 health and 125 attack damage, where chapter 3 is on its target. If the bosses should be bigger walls, give the creatures a star rank of their own rather than more stats.
 * The first pass (levels 1 to 26, three-star bosses in chapters 2 and 3, team steps at 3, 6 and 10) took a median of 26, 68 and 40 fights, with 44 of chapter 2's fights on its boss and chapter 3 over in one try per stage until its boss.
 
+## Boss Arena
+
+Three free fights a day shared by the three bosses, then up to three more for 200, 400 and 800 Gold. Only a kill pays, and each boss pays its own way. The first kill at each rank pays a bonus once.
+
+| Boss | Ranks I to V (level) | A kill pays (rank I to V) | First kill adds (rank I to V) |
+| --- | --- | --- | --- |
+| Moss Troll | 6, 12, 20, 30, 40 | 25 to 80 Steel and 1 or 2 components (some ranks a chance of one more) | 50 to 160 Steel and 1 to 3 components |
+| Ember Dragon | 16, 24, 32, 42, 52 | 40 to 120 Karma and a 10% to 35% chance of a new rune | 100 to 300 Karma; ranks III and V a certain rune |
+| Abyssal Kraken | 42, 50, 58, 66, 75 | 300 to 1000 Gold and 1 to 3 ninja shards | 800 to 2500 Gold and 1 to 3 shards |
+
+* A rune drop is a rune the player doesn't own, weighted like the Shrine's offers; with every rune owned it pays 100 Karma instead. Shards go to owned ninjas of the boss's element first, so the Kraken feeds Water ninjas.
+* Rank I sits a few levels above the boss's campaign stage because the boss fights alone, without the stage's ninjas or tiles. These levels are a first guess and have not been walked yet; the next step is a walker pass that fights each rank with the team the campaign walk has when it beats the boss.
+
 ## Board tiles
 
 From stage 1-3 on, every stage puts special tiles on the board (see `docs/ARCHITECTURE.md`, Board tiles). A good tile is meant to be worth about three to five levels to the right ninja; a level is +4% health and attack damage.

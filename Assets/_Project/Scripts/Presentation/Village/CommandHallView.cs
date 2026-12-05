@@ -283,6 +283,7 @@ namespace NinjaRealm.Presentation.Village
             var profile = controller.Profile;
             if (profile == null || mapStage == null || !profile.IsUnlocked(mapStage)) return;
             profile.SelectStage(mapStage);
+            profile.ClearBossFight();
             controller.GoToBattle();
         }
     }

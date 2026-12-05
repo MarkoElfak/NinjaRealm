@@ -98,6 +98,35 @@ namespace NinjaRealm.Core.Progression
 
         /// <summary>Store transaction IDs already paid out, so one purchase never gives Karma twice.</summary>
         public List<string> purchases = new List<string>();
+
+        /// <summary>The highest Boss Arena rank killed per boss.</summary>
+        public List<BossProgress> bosses = new List<BossProgress>();
+
+        /// <summary>The day the Boss Arena counts fights for, as yyyy-MM-dd.</summary>
+        public string arenaDate = string.Empty;
+
+        /// <summary>Boss Arena fights started on <see cref="arenaDate"/>.</summary>
+        public int arenaUsed;
+
+        /// <summary>Extra Boss Arena fights bought on <see cref="arenaDate"/>.</summary>
+        public int arenaBought;
+
+        /// <summary>The boss picked in the Boss Arena for the battle scene, by ID. Empty for a campaign fight.</summary>
+        public string arenaBoss = string.Empty;
+
+        /// <summary>The picked boss's rank, from 1.</summary>
+        public int arenaRank;
+
+        /// <summary>The picked boss fight has started and spent its attempt, and its result isn't in yet.</summary>
+        public bool arenaStarted;
+    }
+
+    /// <summary>A Boss Arena boss and the highest rank killed, from 1.</summary>
+    [Serializable]
+    public sealed class BossProgress
+    {
+        public string id;
+        public int rank;
     }
 
     /// <summary>A rune the player owns and its rank, 1 or more.</summary>

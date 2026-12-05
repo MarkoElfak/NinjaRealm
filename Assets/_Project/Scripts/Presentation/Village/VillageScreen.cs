@@ -14,7 +14,7 @@ namespace NinjaRealm.Presentation.Village
     /// map (<see cref="CommandHallView"/>); the Dojo has two tabs, the day's recruits and a hall
     /// that shows every ninja with its model; the Shrine and Blacksmith show the roster's views
     /// (<see cref="RosterViews"/>); the Mint and Steel Mine collect their income; a ninja on the
-    /// plaza opens its details. Layouts: UI/Resources/UI/VillageHud.uxml, BuildingPanel.uxml
+    /// plaza opens its details; the Boss Arena shows <see cref="BossArenaView"/>. Layouts: UI/Resources/UI/VillageHud.uxml, BuildingPanel.uxml
     /// and CommandHall.uxml.
     /// </summary>
     [RequireComponent(typeof(VillageController))]
@@ -77,6 +77,7 @@ namespace NinjaRealm.Presentation.Village
         VisualElement body;
         UiMessage message;
         RosterViews roster;
+        BossArenaView arena;
         DojoTab dojoTab;
         ShrineTab shrineTab;
         NinjaDefinition hallSelected;
@@ -91,6 +92,7 @@ namespace NinjaRealm.Presentation.Village
         {
             controller = GetComponent<VillageController>();
             roster = new RosterViews(() => controller.Profile, () => controller.Content, (ok, text) => message?.Show(ok, text), Rebuild);
+            arena = new BossArenaView(() => controller.Profile, (ok, text) => message?.Show(ok, text), Rebuild, controller.GoToBattle);
         }
 
         void OnEnable()
@@ -629,6 +631,8 @@ namespace NinjaRealm.Presentation.Village
                 body.Add(ShrineBody());
             else if (building.Kind == VillageBuildingKind.Blacksmith)
                 body.Add(roster.Armory());
+            else if (building.Kind == VillageBuildingKind.BossArena)
+                body.Add(arena.Body());
 
             var restored = 0;
             body.Query<ScrollView>().ForEach(view =>

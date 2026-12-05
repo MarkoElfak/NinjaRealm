@@ -108,6 +108,19 @@ namespace NinjaRealm.Core.Fights
             return this;
         }
 
+        /// <summary>Where a Boss Arena boss stands on the enemy half: the middle column, one row from the back.</summary>
+        public const int ArenaColumn = 3;
+
+        public const int ArenaRowFromBack = 1;
+
+        /// <summary>Adds a Boss Arena boss alone on the enemy half at its rank's level. The arena has no tiles.</summary>
+        public CombatSetupBuilder AddArenaBoss(BossDefinition boss, int rank)
+        {
+            if (boss == null) throw new ArgumentNullException(nameof(boss));
+            var arenaRank = boss.ArenaRank(rank) ?? throw new ArgumentOutOfRangeException(nameof(rank), $"{boss.Id} has no arena rank {rank}.");
+            return AddBoss(1, boss, TeamPosition(1, ArenaColumn, ArenaRowFromBack), arenaRank.level);
+        }
+
         /// <summary>Every tile under the hexes a unit of this size fills around a position, in the order they were added.</summary>
         public IEnumerable<TileDefinition> TilesUnder(HexCoord position, int size)
         {

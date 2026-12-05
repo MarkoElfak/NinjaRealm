@@ -78,6 +78,9 @@ namespace NinjaRealm.Editor
         [MenuItem(Menu + "Open Steel Mine")]
         public static void OpenSteelMine() => Open(VillageBuildingKind.SteelMine);
 
+        [MenuItem(Menu + "Open Boss Arena")]
+        public static void OpenBossArena() => Open(VillageBuildingKind.BossArena);
+
         [MenuItem(Menu + "Open First Plaza Ninja")]
         public static void OpenFirstNinja()
         {

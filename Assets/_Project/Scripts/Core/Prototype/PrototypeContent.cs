@@ -261,21 +261,61 @@ namespace NinjaRealm.Core.Prototype
                 new HealAction(Target(TargetKind.Self), 6f));
 
             BossDefinition Boss(string id, string name, string description, TraitDefinition element, SkillDefinition skill,
-                StatValue[] stats, params PassiveEffect[] passives) =>
-                sink.Provide<BossDefinition>("Bosses", "boss." + id, name, b => b.Configure(description, element, skill, stats, passives));
+                StatValue[] stats, BossArenaRank[] arenaRanks, params PassiveEffect[] passives) =>
+                sink.Provide<BossDefinition>("Bosses", "boss." + id, name, b =>
+                {
+                    b.Configure(description, element, skill, stats, passives);
+                    b.SetArenaRanks(arenaRanks);
+                });
+
+            // The Boss Arena: five ranks per boss, rank I a little above its campaign stage. Only a
+            // kill pays, and each boss pays its own way: the troll Steel and components, the dragon
+            // Karma and runes, the kraken Gold and ninja shards. The first kill at a rank pays a bonus.
+            BossArenaRank ArenaRank(int level, BossReward kill, BossReward firstKill) =>
+                new BossArenaRank { level = level, kill = kill, firstKill = firstKill };
+            BossReward Pays(int gold = 0, int steel = 0, int karma = 0, int components = 0, int componentChance = 0, int runeChance = 0, int shards = 0) =>
+                new BossReward
+                {
+                    gold = gold, steel = steel, karma = karma, components = components,
+                    componentChance = componentChance, runeChance = runeChance, shards = shards,
+                };
+            var trollRanks = new[]
+            {
+                ArenaRank(6, Pays(steel: 25, components: 1), Pays(steel: 50, components: 1)),
+                ArenaRank(12, Pays(steel: 35, components: 1, componentChance: 3000), Pays(steel: 70, components: 1)),
+                ArenaRank(20, Pays(steel: 50, components: 1, componentChance: 6000), Pays(steel: 100, components: 2)),
+                ArenaRank(30, Pays(steel: 65, components: 2), Pays(steel: 130, components: 2)),
+                ArenaRank(40, Pays(steel: 80, components: 2, componentChance: 5000), Pays(steel: 160, components: 3)),
+            };
+            var dragonRanks = new[]
+            {
+                ArenaRank(16, Pays(karma: 40, runeChance: 1000), Pays(karma: 100)),
+                ArenaRank(24, Pays(karma: 55, runeChance: 1500), Pays(karma: 150)),
+                ArenaRank(32, Pays(karma: 70, runeChance: 2000), Pays(karma: 200, runeChance: 10000)),
+                ArenaRank(42, Pays(karma: 90, runeChance: 2500), Pays(karma: 250)),
+                ArenaRank(52, Pays(karma: 120, runeChance: 3500), Pays(karma: 300, runeChance: 10000)),
+            };
+            var krakenRanks = new[]
+            {
+                ArenaRank(42, Pays(gold: 300, shards: 1), Pays(gold: 800, shards: 1)),
+                ArenaRank(50, Pays(gold: 450, shards: 1), Pays(gold: 1200, shards: 2)),
+                ArenaRank(58, Pays(gold: 600, shards: 2), Pays(gold: 1600, shards: 2)),
+                ArenaRank(66, Pays(gold: 800, shards: 2), Pays(gold: 2000, shards: 3)),
+                ArenaRank(75, Pays(gold: 1000, shards: 3), Pays(gold: 2500, shards: 3)),
+            };
 
             var mossTroll = Boss("moss_troll", "Moss Troll", "A hill troll grown over with moss and stones. It heals while it fights and goes wild when hurt.",
-                earth, boulderSlam, BossStats(3600f, 85f, 0.6f, 1f, 45f, 30f, 90f),
+                earth, boulderSlam, BossStats(3600f, 85f, 0.6f, 1f, 45f, 30f, 90f), trollRanks,
                 Periodic(5f, EffectScope.Self, new HealAction(Target(TargetKind.Self), 2.5f)),
                 Enrage(new StatBuffAction(Target(TargetKind.Self), attackSpeed, ModifierOperation.AddPercent, 40f, 60f),
                     new StatBuffAction(Target(TargetKind.Self), attackDamage, ModifierOperation.AddPercent, 20f, 60f)));
             var emberDragon = Boss("ember_dragon", "Ember Dragon", "A dragon of cracked lava stone. Its breath burns whole lines, and it burns hotter as it bleeds.",
-                fire, flameBreath, BossStats(3200f, 75f, 0.65f, 2f, 35f, 40f, 80f),
+                fire, flameBreath, BossStats(3200f, 75f, 0.65f, 2f, 35f, 40f, 80f), dragonRanks,
                 Periodic(6f, EffectScope.Self, new DamageAction(Target(TargetKind.RandomEnemies, count: 2), DamageType.Magic, 60f, 0f, true)),
                 Enrage(new StatBuffAction(Target(TargetKind.Self), abilityDamage, ModifierOperation.Add, 35f, 60f),
                     new StatBuffAction(Target(TargetKind.Self), attackSpeed, ModifierOperation.AddPercent, 30f, 60f)));
             var abyssalKraken = Boss("abyssal_kraken", "Abyssal Kraken", "A kraken that rises from a whirlpool. Its tentacles reach anyone, and it hides behind the tide when hurt.",
-                water, tidalGrasp, BossStats(9000f, 125f, 0.9f, 2f, 50f, 60f, 85f),
+                water, tidalGrasp, BossStats(9000f, 125f, 0.9f, 2f, 50f, 60f, 85f), krakenRanks,
                 Enrage(new ShieldAction(Target(TargetKind.Self), 15f, 6f),
                     new StatBuffAction(Target(TargetKind.Self), attackSpeed, ModifierOperation.AddPercent, 40f, 60f)));
 
@@ -652,6 +692,11 @@ namespace NinjaRealm.Core.Prototype
                 p.homeSealPrice = 7500;
                 p.maxLegendaryRunes = 1;
                 p.runeKarmaStorageHours = 12;
+
+                // The Boss Arena: three free fights a day, then three more for Gold.
+                p.arenaFreeAttempts = 3;
+                p.arenaAttemptPrices = new List<int> { 200, 400, 800 };
+                p.arenaRuneKarma = 100;
 
                 // Karma packs for the store. Nothing sells them yet; ProfileService.TryGrantKarmaPack pays one out.
                 p.karmaPacks = new List<ProgressionDefinition.KarmaPack>

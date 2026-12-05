@@ -24,6 +24,9 @@ namespace NinjaRealm.Presentation.Village
 
         /// <summary>Makes Steel over time, to collect.</summary>
         SteelMine,
+
+        /// <summary>Fights the campaign's bosses again, a few times a day, for rewards.</summary>
+        BossArena,
     }
 
     /// <summary>
@@ -141,6 +144,7 @@ namespace NinjaRealm.Presentation.Village
         {
             VillageBuildingKind.CommandHall => "Command Hall",
             VillageBuildingKind.SteelMine => "Steel Mine",
+            VillageBuildingKind.BossArena => "Boss Arena",
             _ => kind.ToString(),
         };
 
@@ -152,6 +156,7 @@ namespace NinjaRealm.Presentation.Village
             VillageBuildingKind.Blacksmith => "Forge combined weapons from two components and Steel.",
             VillageBuildingKind.Mint => "Mints Gold while you are away. Come back to collect it.",
             VillageBuildingKind.SteelMine => "Digs Steel while you are away. Come back to collect it.",
+            VillageBuildingKind.BossArena => "Fight the bosses you beat in the campaign again, at five ranks. Three free fights a day; only a kill pays.",
             _ => "",
         };
 
@@ -163,6 +168,7 @@ namespace NinjaRealm.Presentation.Village
             VillageBuildingKind.Shrine => new Color(0.65f, 0.45f, 0.95f),
             VillageBuildingKind.Blacksmith => new Color(0.55f, 0.55f, 0.6f),
             VillageBuildingKind.Mint => PrototypeGui.Gold,
+            VillageBuildingKind.BossArena => new Color(0.8f, 0.15f, 0.2f),
             _ => new Color(0.45f, 0.6f, 0.75f),
         };
     }

@@ -26,8 +26,8 @@ namespace NinjaRealm.Presentation.Battle
     }
 
     /// <summary>
-    /// Runs the prototype battle loop: lineup setup against a campaign stage, the fight, and the
-    /// result. The screens (LineupScreen, RosterScreen, BattleHud, ResultScreen) read and drive
+    /// Runs the prototype battle loop: lineup setup against a campaign stage or a Boss Arena
+    /// boss, the fight, and the result. The screens (LineupScreen, RosterScreen, BattleHud, ResultScreen) read and drive
     /// it. In play mode the lineup is built from the ninjas and weapons in the player's save
     /// (<see cref="GameProfile"/>), the stage is the one picked there, and every fight pays its
     /// rewards and stars into it.
@@ -51,6 +51,8 @@ namespace NinjaRealm.Presentation.Battle
         bool payOnFinish;
         LineupDefinition lastOpponent;
         StageDefinition lastStage;
+        BossDefinition lastBoss;
+        int lastBossRank;
 
         public BattlePhase Phase { get; private set; } = BattlePhase.Setup;
 
@@ -61,6 +63,17 @@ namespace NinjaRealm.Presentation.Battle
 
         /// <summary>The stage being set up for, or fought.</summary>
         public StageDefinition Stage { get; private set; }
+
+        /// <summary>The Boss Arena boss picked in the village, or null for a campaign fight. While set, it is fought instead of the stage.</summary>
+        public BossDefinition ArenaBoss { get; private set; }
+
+        /// <summary>The picked boss's rank, from 1.</summary>
+        public int ArenaRank { get; private set; }
+
+        public bool IsArenaFight => ArenaBoss != null;
+
+        /// <summary>Why the last press of Fight against the arena boss was refused, or null.</summary>
+        public string ArenaProblem { get; private set; }
 
         /// <summary>The enemy lineup on the board: the stage's, or the one an editor tool started a fight against.</summary>
         public LineupDefinition Opponent { get; private set; }
@@ -84,6 +97,14 @@ namespace NinjaRealm.Presentation.Battle
 
         /// <summary>What the last fight paid, or null when it paid nothing (a replay, or no save).</summary>
         public FightRewards LastRewards { get; private set; }
+
+        /// <summary>What the last Boss Arena fight paid, or null for a replay or a campaign fight.</summary>
+        public BossFightRewards LastBossRewards { get; private set; }
+
+        /// <summary>The boss of the fight just played, or null for a campaign fight.</summary>
+        public BossDefinition LastBoss => lastBoss;
+
+        public int LastBossRank => lastBossRank;
 
         /// <summary>The roster screen is open over the lineup screen.</summary>
         public bool RosterOpen { get; set; }
@@ -138,6 +159,12 @@ namespace NinjaRealm.Presentation.Battle
             Campaign = Profile != null ? Profile.Campaign : new CampaignMap(database);
             Stage = Profile != null ? Profile.CurrentStage() : Campaign.Stages.Count > 0 ? Campaign.Stages[0] : null;
             Opponent = Stage != null ? Stage.Lineup : null;
+            if (Profile != null)
+            {
+                ArenaBoss = Profile.PickedBoss(out var rank);
+                ArenaRank = rank;
+                if (ArenaBoss != null) Opponent = null;
+            }
 
             Lineup = new PlayerLineup(Profile != null ? Profile.TeamSize : LineupRules.MaxUnits);
             Lineup.Changed += () =>
@@ -173,9 +200,9 @@ namespace NinjaRealm.Presentation.Battle
                 FitLineupToProfile();
             }
 
-            Opponent = Stage != null ? Stage.Lineup : null;
+            Opponent = Stage != null && !IsArenaFight ? Stage.Lineup : null;
             board.Build(LineupRules.Columns, LineupRules.RowsPerTeam * 2);
-            ShowTiles(Stage);
+            ShowTiles(IsArenaFight ? null : Stage);
             SetPhase(BattlePhase.Setup);
             RebuildPreview();
         }
@@ -187,7 +214,7 @@ namespace NinjaRealm.Presentation.Battle
         /// <summary>Picks the stage to set up for. Locked stages are refused.</summary>
         public bool SelectStage(StageDefinition stage)
         {
-            if (Phase != BattlePhase.Setup || !IsUnlocked(stage)) return false;
+            if (Phase != BattlePhase.Setup || IsArenaFight || !IsUnlocked(stage)) return false;
             if (stage == Stage) return true;
             Stage = stage;
             Opponent = stage.Lineup;
@@ -213,7 +240,7 @@ namespace NinjaRealm.Presentation.Battle
             Profile != null ? Profile.RunePassives(ninja) : (IEnumerable<PassiveEffect>)Array.Empty<PassiveEffect>();
 
         /// <summary>The special tiles of the picked stage, on both halves. Empty without a stage.</summary>
-        public IReadOnlyList<BoardTile> Tiles => Stage != null ? Stage.Tiles : (IReadOnlyList<BoardTile>)Array.Empty<BoardTile>();
+        public IReadOnlyList<BoardTile> Tiles => Stage != null && !IsArenaFight ? Stage.Tiles : (IReadOnlyList<BoardTile>)Array.Empty<BoardTile>();
 
         /// <summary>The tile under a board hex in the picked stage, and the half it is on. Null when there is none.</summary>
         public TileDefinition TileAt(HexCoord hex, out int team)
@@ -280,7 +307,14 @@ namespace NinjaRealm.Presentation.Battle
                     previewViews.Add(view);
                 }
 
-            if (Stage != null && Stage.Creature != null && Opponent == Stage.Lineup)
+            if (IsArenaFight)
+            {
+                var view = CreateView(index, 1, ArenaBoss,
+                    builder.TeamPosition(1, CombatSetupBuilder.ArenaColumn, CombatSetupBuilder.ArenaRowFromBack));
+                view.SetBars(1f, 0f, 0f);
+                previewViews.Add(view);
+            }
+            else if (Stage != null && Stage.Creature != null && Opponent == Stage.Lineup)
             {
                 var view = CreateView(index, 1, Stage.Creature, builder.TeamPosition(1, Stage.CreatureColumn, Stage.CreatureRow));
                 view.SetBars(1f, 0f, 0f);
@@ -310,16 +344,43 @@ namespace NinjaRealm.Presentation.Battle
 
         // ---------------------------------------------------------------- fight
 
-        public bool CanFight => Phase == BattlePhase.Setup && Lineup != null && Lineup.Slots.Count > 0 && Stage != null && Stage.Lineup != null;
+        public bool CanFight => Phase == BattlePhase.Setup && Lineup != null && Lineup.Slots.Count > 0 &&
+                                (IsArenaFight ? CannotFightArenaBoss() == null : Stage != null && Stage.Lineup != null);
 
-        /// <summary>Starts a fight between the player's lineup and the picked stage.</summary>
+        /// <summary>Why the picked arena boss can't be fought now (no fights left today, say), or null.</summary>
+        public string CannotFightArenaBoss() =>
+            !IsArenaFight ? null : Profile == null ? "The Boss Arena needs a save." : Profile.CannotFightBoss(ArenaBoss, ArenaRank, DateTime.Now);
+
+        /// <summary>Starts a fight between the player's lineup and the picked stage, or the picked arena boss.</summary>
         public void StartFight() => StartFight(seed != 0 ? seed : NewSeed());
 
         public void StartFight(int fightSeed)
         {
-            if (!Initialize() || Lineup.Slots.Count == 0 || Stage == null || Stage.Lineup == null) return;
+            if (!Initialize() || Lineup.Slots.Count == 0) return;
+            if (IsArenaFight)
+            {
+                if (!StartArenaFight(Lineup.Slots, ArenaBoss, ArenaRank, fightSeed)) return;
+                Save();
+                return;
+            }
+
+            if (Stage == null || Stage.Lineup == null) return;
             Save();
             StartFight(Lineup.Slots, Stage, fightSeed, true);
+        }
+
+        /// <summary>Spends one of today's arena fights and fights the boss. False, with <see cref="ArenaProblem"/> set, when no fight is left.</summary>
+        bool StartArenaFight(IReadOnlyList<LineupSlot> playerSlots, BossDefinition boss, int rank, int fightSeed)
+        {
+            ArenaProblem = null;
+            if (Profile == null || !Profile.TryStartBossFight(DateTime.Now, out var problem))
+            {
+                ArenaProblem = Profile == null ? "The Boss Arena needs a save." : problem;
+                return false;
+            }
+
+            StartFight(playerSlots, null, null, _ => NinjaRank.Base, fightSeed, true, boss, rank);
+            return true;
         }
 
         /// <summary>
@@ -339,7 +400,7 @@ namespace NinjaRealm.Presentation.Battle
             StartFight(playerSlots, opponent, null, _ => NinjaRank.Base, fightSeed, false);
 
         void StartFight(IReadOnlyList<LineupSlot> playerSlots, LineupDefinition opponent, StageDefinition stage,
-            Func<NinjaDefinition, NinjaRank> enemyRank, int fightSeed, bool payRewards)
+            Func<NinjaDefinition, NinjaRank> enemyRank, int fightSeed, bool payRewards, BossDefinition boss = null, int bossRank = 0)
         {
             if (!Initialize()) return;
 
@@ -352,7 +413,8 @@ namespace NinjaRealm.Presentation.Battle
             CurrentSeed = fightSeed;
             var builder = CombatSetupBuilder.FromDatabase(database);
             builder.AddLineup(0, playerSlots, RankOf, RunePassives);
-            if (stage != null) builder.AddStage(stage);
+            if (boss != null) builder.AddArenaBoss(boss, bossRank);
+            else if (stage != null) builder.AddStage(stage);
             else if (opponent != null) builder.AddLineup(1, opponent.Slots, enemyRank);
             var setup = builder.Build();
             board.Build(setup.BoardColumns, setup.BoardRows);
@@ -368,9 +430,12 @@ namespace NinjaRealm.Presentation.Battle
             lastPlayerSlots = CopySlots(playerSlots);
             lastOpponent = opponent;
             lastStage = stage;
+            lastBoss = boss;
+            lastBossRank = bossRank;
             Opponent = opponent;
-            payOnFinish = payRewards && Profile != null && stage != null;
+            payOnFinish = payRewards && Profile != null && (stage != null || boss != null);
             LastRewards = null;
+            LastBossRewards = null;
             LastStars = 0;
             SetPhase(BattlePhase.Fight);
             playback.Paused = false;
@@ -393,9 +458,18 @@ namespace NinjaRealm.Presentation.Battle
         /// <summary>Plays the last matchup again with a new seed. It pays like any fight.</summary>
         public void FightAgain() => StartLast(seed != 0 ? seed : NewSeed(), true);
 
+        /// <summary>False after an arena fight when no fight is left today, so the result screen hides "Fight again".</summary>
+        public bool CanFightAgain =>
+            lastBoss == null || (Profile != null && Profile.CannotFightBoss(lastBoss, lastBossRank, DateTime.Now) == null);
+
         void StartLast(int fightSeed, bool payRewards)
         {
-            if (lastStage != null) StartFight(lastPlayerSlots, lastStage, fightSeed, payRewards);
+            if (lastBoss != null)
+            {
+                if (payRewards) StartArenaFight(lastPlayerSlots, lastBoss, lastBossRank, fightSeed);
+                else StartFight(lastPlayerSlots, null, null, _ => NinjaRank.Base, fightSeed, false, lastBoss, lastBossRank);
+            }
+            else if (lastStage != null) StartFight(lastPlayerSlots, lastStage, fightSeed, payRewards);
             else if (lastOpponent != null) StartFight(lastPlayerSlots, lastOpponent, fightSeed);
         }
 
@@ -404,6 +478,7 @@ namespace NinjaRealm.Presentation.Battle
         {
             get
             {
+                if (lastBoss != null || IsArenaFight) return null;
                 var next = Campaign != null ? Campaign.Next(lastStage != null ? lastStage : Stage) : null;
                 return IsUnlocked(next) ? next : null;
             }
@@ -420,10 +495,16 @@ namespace NinjaRealm.Presentation.Battle
         /// <summary>True when the village scene can be loaded, so the screens show a way back.</summary>
         public bool CanLeaveToVillage => Application.isPlaying && GameScenes.CanLoad(GameScenes.Village);
 
-        /// <summary>Saves the lineup and goes back to the village.</summary>
+        /// <summary>Saves the lineup and goes back to the village. An arena boss is forgotten, so the next battle is the campaign's.</summary>
         public void LeaveToVillage()
         {
             Save();
+            if (IsArenaFight)
+            {
+                Profile?.ClearBossFight();
+                GameScenes.ReturnToBossArena = true;
+            }
+
             GameScenes.Load(GameScenes.Village);
         }
 
@@ -437,7 +518,9 @@ namespace NinjaRealm.Presentation.Battle
         {
             if (Phase != BattlePhase.Fight) return;
             LastStars = lastStage != null ? StageStars.For(result) : 0;
-            if (payOnFinish && Profile != null)
+            if (payOnFinish && Profile != null && lastBoss != null)
+                LastBossRewards = Profile.ApplyBossFightResult(result.WinningTeam == 0, CurrentSeed);
+            else if (payOnFinish && Profile != null)
                 LastRewards = Profile.ApplyStageResult(lastStage, LastStars, CurrentSeed);
             payOnFinish = false;
             SetPhase(BattlePhase.Result);

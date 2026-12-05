@@ -152,6 +152,34 @@
     justify-content: center;
 }
 
+/* The Boss Arena: a card per boss, then the picked boss's ranks and rewards */
+
+.boss-card {
+    height: 140px;
+    border-bottom-width: 3px;
+    border-bottom-color: rgba(0, 0, 0, 0);
+}
+
+.boss-card--picked {
+    border-bottom-color: var(--gold);
+    background-color: var(--ink-card-hover);
+}
+
+.arena-details {
+    flex-shrink: 0;
+    border-left-width: 4px;
+}
+
+.arena-details .tabs {
+    margin-top: 8px;
+    margin-bottom: 8px;
+}
+
+.arena-fight {
+    margin-top: 10px;
+    align-self: flex-start;
+}
+
 .recruit__line {
     font-size: 13px;
     white-space: normal;

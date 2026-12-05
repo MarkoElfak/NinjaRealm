@@ -63,7 +63,7 @@ namespace NinjaRealm.Core.Progression
     /// changes the <see cref="PlayerProfile"/>, then saves. Methods that can be refused return
     /// false with a message saying why; on success the message says what happened.
     /// </summary>
-    public sealed class ProfileService
+    public sealed partial class ProfileService
     {
         const string DateFormat = "yyyy-MM-dd";
 
@@ -1599,6 +1599,7 @@ namespace NinjaRealm.Core.Progression
             profile.incomes.RemoveAll(timer => timer == null || Progression.Income(timer.id) == null || !seenIncomes.Add(timer.id));
 
             CleanRunes();
+            CleanArena();
         }
 
         static bool HasChest(ChapterDefinition chapter, int stars)

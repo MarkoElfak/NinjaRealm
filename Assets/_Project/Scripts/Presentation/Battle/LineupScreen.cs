@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Text;
 using NinjaRealm.Combat;
@@ -99,6 +100,7 @@ namespace NinjaRealm.Presentation.Battle
             fight.clicked += () =>
             {
                 if (controller.CanFight) controller.StartFight();
+                else if (controller.IsArenaFight) Say(controller.CannotFightArenaBoss() ?? controller.ArenaProblem ?? "Put a ninja on the board first.");
             };
             clear.clicked += () =>
             {
@@ -388,6 +390,9 @@ namespace NinjaRealm.Presentation.Battle
             var text = new StringBuilder();
             var lineup = controller.Lineup;
             text.Append(controller.Stage != null ? controller.Stage.Id : "-").Append('|').Append(lineup.MaxUnits).Append('|');
+            if (controller.IsArenaFight && controller.Profile != null)
+                text.Append(controller.ArenaBoss.Id).Append('#').Append(controller.ArenaRank).Append('#')
+                    .Append(controller.Profile.ArenaAttemptsLeft(DateTime.Now)).Append('|');
             foreach (var slot in lineup.Slots)
             {
                 text.Append(slot.ninja.Id).Append(slot == selected ? '*' : ' ').Append(slot.column).Append(',').Append(slot.rowFromBack);
@@ -428,6 +433,12 @@ namespace NinjaRealm.Presentation.Battle
         void RefreshStage()
         {
             stagePanel.Clear();
+            if (controller.IsArenaFight)
+            {
+                RefreshArenaBoss();
+                return;
+            }
+
             var stage = controller.Stage;
             var campaign = controller.Campaign;
             if (stage == null || campaign == null)
@@ -480,10 +491,49 @@ namespace NinjaRealm.Presentation.Battle
                 stagePanel.Add(GameUi.Label(pay, "side-line"));
             }
 
+            if (stage.Creature != null)
+                stagePanel.Add(GameUi.Label($"<b>Boss: {stage.Creature.DisplayName}</b>  {stage.Creature.Description}", "side-line"));
             stagePanel.Add(GameUi.Label("Stars: 1 for the win, 2 with half your team standing, 3 with nobody fallen.", "side-line", "muted"));
             AddTiles(stage);
             stagePanel.Add(GameUi.Label("Their synergies", "side-title"));
             AddSynergies(stagePanel, LineupSynergies.Count(opponent.Slots));
+        }
+
+        /// <summary>The Boss Arena boss picked in the village: its rank, level, what a kill pays and the fights left today.</summary>
+        void RefreshArenaBoss()
+        {
+            var boss = controller.ArenaBoss;
+            var rank = controller.ArenaRank;
+            var profile = controller.Profile;
+            var arenaRank = boss.ArenaRank(rank);
+            stagePanel.Add(GameUi.Label("Boss Arena", "small"));
+            stagePanel.Add(GameUi.Label($"{boss.DisplayName}  <color=#ff8066>Rank {ProfileService.RomanRank(rank)}</color>", "title"));
+
+            var card = GameUi.Element("card", "opponent");
+            var top = GameUi.Element("opponent__top");
+            top.Add(GameUi.Label(boss.Element != null ? $"{boss.Element.DisplayName} boss" : "Boss", "strong"));
+            top.Add(GameUi.Label($"Lv {(arenaRank != null ? arenaRank.level : 1)}", "small"));
+            card.Add(top);
+            if (profile != null)
+            {
+                var left = profile.ArenaAttemptsLeft(DateTime.Now);
+                card.Add(GameUi.Label(left > 0 ? $"{left} fight{(left == 1 ? "" : "s")} left today" : "No fights left today", "small"));
+            }
+
+            stagePanel.Add(card);
+            stagePanel.Add(GameUi.Label(boss.Description, "side-line"));
+            if (profile != null && arenaRank != null)
+            {
+                var pay = $"<b>Kill:</b> {profile.BossRewardText(arenaRank.kill)}.";
+                if (rank > profile.BossRankKilled(boss))
+                    pay += $" <color=#{PrototypeGui.Hex(PrototypeGui.Gold)}>First kill: {profile.BossRewardText(arenaRank.firstKill)} more.</color>";
+                stagePanel.Add(GameUi.Label(pay, "side-line"));
+            }
+
+            stagePanel.Add(GameUi.Label("Only a kill pays. Every fight uses one of today's attempts, won or lost.", "side-line", "muted"));
+            if (boss.Skill != null)
+                stagePanel.Add(GameUi.Label($"<b>{boss.Skill.DisplayName}</b>  {boss.Skill.Description}", "side-line"));
+            stagePanel.Add(GameUi.Label("It fills seven hexes, never moves and shrugs off stuns.", "side-line", "muted"));
         }
 
         /// <summary>The stage's special tiles, once each, and which half they are on.</summary>

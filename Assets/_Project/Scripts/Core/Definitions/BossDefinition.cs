@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using NinjaRealm.Core.Content;
 using NinjaRealm.Core.Definitions.Effects;
@@ -5,6 +6,48 @@ using UnityEngine;
 
 namespace NinjaRealm.Core.Definitions
 {
+    /// <summary>
+    /// What killing a boss in the Boss Arena pays. Chances are in basis points (10000 = 100%).
+    /// A component, rune or shard is picked at random from what the player can use.
+    /// </summary>
+    [Serializable]
+    public sealed class BossReward
+    {
+        public int gold;
+        public int steel;
+        public int karma;
+
+        [Tooltip("Weapon components it always gives.")]
+        public int components;
+
+        [Tooltip("Chance of one more weapon component, in basis points.")]
+        public int componentChance;
+
+        [Tooltip("Chance of a rune the player doesn't own yet, in basis points.")]
+        public int runeChance;
+
+        [Tooltip("Shards for the player's ninjas, the boss's element first.")]
+        public int shards;
+
+        public bool IsEmpty => gold <= 0 && steel <= 0 && karma <= 0 && components <= 0 && componentChance <= 0 && runeChance <= 0 && shards <= 0;
+
+        public bool HasNegative => gold < 0 || steel < 0 || karma < 0 || components < 0 || componentChance < 0 || runeChance < 0 || shards < 0;
+    }
+
+    /// <summary>One difficulty of a boss in the Boss Arena: the level it fights at and what killing it pays.</summary>
+    [Serializable]
+    public sealed class BossArenaRank
+    {
+        [Min(1), Tooltip("The boss's level: it scales health and attack damage like a ninja's.")]
+        public int level = 1;
+
+        [Tooltip("Paid for every kill at this rank. A lost fight pays nothing.")]
+        public BossReward kill = new BossReward();
+
+        [Tooltip("Paid on top, once, for the first kill at this rank.")]
+        public BossReward firstKill = new BossReward();
+    }
+
     /// <summary>
     /// A big creature that ends a chapter of the campaign and waits in the Boss Arena: a troll, a
     /// dragon, a kraken. It is not a ninja: nobody recruits it, it counts toward no synergy, and
@@ -39,6 +82,9 @@ namespace NinjaRealm.Core.Definitions
         [SerializeField, Min(0.1f), Tooltip("Model size against a ninja's.")]
         float modelScale = 2.5f;
 
+        [SerializeField, Tooltip("The Boss Arena's ranks, I first. Each opens once the one before is killed; rank I once the boss is beaten in the campaign.")]
+        List<BossArenaRank> arenaRanks = new List<BossArenaRank>();
+
         public override string IdCategory => "boss";
 
         public string Description => description;
@@ -60,6 +106,11 @@ namespace NinjaRealm.Core.Definitions
         public GameObject ModelPrefab => modelPrefab;
 
         public float ModelScale => modelScale;
+
+        public IReadOnlyList<BossArenaRank> ArenaRanks => arenaRanks;
+
+        /// <summary>The Boss Arena rank, counted from 1, or null.</summary>
+        public BossArenaRank ArenaRank(int rank) => rank >= 1 && rank <= arenaRanks.Count ? arenaRanks[rank - 1] : null;
 
         /// <summary>The traits tiles look at: its element.</summary>
         public IEnumerable<TraitDefinition> Traits
@@ -99,6 +150,27 @@ namespace NinjaRealm.Core.Definitions
 
             foreach (var message in EffectValidation.ValidateList(passives, "passive"))
                 yield return message;
+
+            for (var i = 0; i < arenaRanks.Count; i++)
+            {
+                var rank = arenaRanks[i];
+                var name = $"arena rank {i + 1}";
+                if (rank == null || rank.kill == null || rank.firstKill == null)
+                {
+                    yield return $"{name} is empty.";
+                    continue;
+                }
+
+                if (i > 0 && arenaRanks[i - 1] != null && rank.level <= arenaRanks[i - 1].level)
+                    yield return $"{name} is no higher level than the rank before it.";
+                if (rank.kill.IsEmpty)
+                    yield return $"{name} pays nothing for a kill.";
+                if (rank.kill.HasNegative || rank.firstKill.HasNegative)
+                    yield return $"{name} has a negative reward.";
+                if (rank.kill.componentChance > 10000 || rank.kill.runeChance > 10000 ||
+                    rank.firstKill.componentChance > 10000 || rank.firstKill.runeChance > 10000)
+                    yield return $"{name} has a chance over 10000 basis points.";
+            }
         }
 
         internal void Configure(string description, TraitDefinition element, SkillDefinition skill,
@@ -113,5 +185,8 @@ namespace NinjaRealm.Core.Definitions
             this.modelScale = modelScale;
             stunImmune = true;
         }
+
+        internal void SetArenaRanks(IEnumerable<BossArenaRank> ranks) =>
+            arenaRanks = ranks != null ? new List<BossArenaRank>(ranks) : new List<BossArenaRank>();
     }
 }
