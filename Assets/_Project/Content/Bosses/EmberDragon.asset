@@ -41,7 +41,7 @@ MonoBehaviour:
   size: 1
   stunImmune: 1
   portrait: {fileID: 0}
-  modelPrefab: {fileID: 0}
+  modelPrefab: {fileID: 7286213231571845542, guid: 65fec2316c25543ef88f772ae32f1fd6, type: 3}
   modelScale: 2.5
   references:
     version: 2
