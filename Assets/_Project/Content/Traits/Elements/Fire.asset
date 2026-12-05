@@ -21,19 +21,19 @@ MonoBehaviour:
   - requiredCount: 2
     description: Fire ninjas' attacks burn for 4% max health over 2s.
     effects:
-    - rid: 1299951626525605922
+    - rid: 1299951626562306082
   - requiredCount: 3
     description: Burn for 8%, and burning enemies receive 40% less healing.
     effects:
-    - rid: 1299951626525605923
+    - rid: 1299951626562306083
   - requiredCount: 4
     description: Burn for 12%, and burning enemies receive 50% less healing.
     effects:
-    - rid: 1299951626525605924
+    - rid: 1299951626562306084
   references:
     version: 2
     RefIds:
-    - rid: 1299951626525605922
+    - rid: 1299951626562306082
       type: {class: TriggeredEffect, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
       data:
         holders: 1
@@ -43,8 +43,8 @@ MonoBehaviour:
         everyNth: 1
         oncePerFight: 0
         actions:
-        - rid: 1299951626525605925
-    - rid: 1299951626525605923
+        - rid: 1299951626562306085
+    - rid: 1299951626562306083
       type: {class: TriggeredEffect, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
       data:
         holders: 1
@@ -54,9 +54,9 @@ MonoBehaviour:
         everyNth: 1
         oncePerFight: 0
         actions:
-        - rid: 1299951626525605926
-        - rid: 1299951626525605927
-    - rid: 1299951626525605924
+        - rid: 1299951626562306086
+        - rid: 1299951626562306087
+    - rid: 1299951626562306084
       type: {class: TriggeredEffect, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
       data:
         holders: 1
@@ -66,9 +66,9 @@ MonoBehaviour:
         everyNth: 1
         oncePerFight: 0
         actions:
-        - rid: 1299951626525605928
-        - rid: 1299951626525605929
-    - rid: 1299951626525605925
+        - rid: 1299951626562306088
+        - rid: 1299951626562306089
+    - rid: 1299951626562306085
       type: {class: ApplyStatusAction, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
       data:
         target:
@@ -78,7 +78,7 @@ MonoBehaviour:
         status: 2
         value: 4
         durationSeconds: 2
-    - rid: 1299951626525605926
+    - rid: 1299951626562306086
       type: {class: ApplyStatusAction, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
       data:
         target:
@@ -88,7 +88,7 @@ MonoBehaviour:
         status: 2
         value: 8
         durationSeconds: 2
-    - rid: 1299951626525605927
+    - rid: 1299951626562306087
       type: {class: ApplyStatusAction, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
       data:
         target:
@@ -98,7 +98,7 @@ MonoBehaviour:
         status: 4
         value: 40
         durationSeconds: 2
-    - rid: 1299951626525605928
+    - rid: 1299951626562306088
       type: {class: ApplyStatusAction, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
       data:
         target:
@@ -108,7 +108,7 @@ MonoBehaviour:
         status: 2
         value: 12
         durationSeconds: 2
-    - rid: 1299951626525605929
+    - rid: 1299951626562306089
       type: {class: ApplyStatusAction, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
       data:
         target:

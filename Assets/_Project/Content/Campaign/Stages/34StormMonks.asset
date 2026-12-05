@@ -15,7 +15,7 @@ MonoBehaviour:
   id: stage.3_4
   displayName: 3-4 Storm Monks
   lineup: {fileID: 11400000, guid: 6232e22daf51d4b25b33e821116d3fcb, type: 2}
-  level: 33
+  level: 30
   kind: 1
   rewardTier: 4
   boss: {fileID: 0}

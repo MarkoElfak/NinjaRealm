@@ -15,7 +15,7 @@ MonoBehaviour:
   id: stage.3_3
   displayName: 3-3 Pearl Divers
   lineup: {fileID: 11400000, guid: 85134f173d05540ef82f243d73e62071, type: 2}
-  level: 31
+  level: 27
   kind: 0
   rewardTier: 4
   boss: {fileID: 0}

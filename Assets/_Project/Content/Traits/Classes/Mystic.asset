@@ -21,30 +21,30 @@ MonoBehaviour:
   - requiredCount: 2
     description: Mystics gain 20 ability power.
     effects:
-    - rid: 1299951626525606060
+    - rid: 1299951626562306220
   - requiredCount: 3
     description: 40 ability power, and skills cost 10% less mana.
     effects:
-    - rid: 1299951626525606061
-    - rid: 1299951626525606062
+    - rid: 1299951626562306221
+    - rid: 1299951626562306222
   references:
     version: 2
     RefIds:
-    - rid: 1299951626525606060
+    - rid: 1299951626562306220
       type: {class: StatModifierEffect, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
       data:
         holders: 1
         stat: {fileID: 11400000, guid: faf830a8529504b34b4b28a0adadbe41, type: 2}
         operation: 0
         value: 20
-    - rid: 1299951626525606061
+    - rid: 1299951626562306221
       type: {class: StatModifierEffect, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
       data:
         holders: 1
         stat: {fileID: 11400000, guid: faf830a8529504b34b4b28a0adadbe41, type: 2}
         operation: 0
         value: 40
-    - rid: 1299951626525606062
+    - rid: 1299951626562306222
       type: {class: StatModifierEffect, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
       data:
         holders: 1

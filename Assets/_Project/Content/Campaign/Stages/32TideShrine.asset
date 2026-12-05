@@ -15,7 +15,7 @@ MonoBehaviour:
   id: stage.3_2
   displayName: 3-2 Tide Shrine
   lineup: {fileID: 11400000, guid: 410c88e455344b79a6a9fe4696d6ef9d, type: 2}
-  level: 28
+  level: 25
   kind: 0
   rewardTier: 4
   boss: {fileID: 0}

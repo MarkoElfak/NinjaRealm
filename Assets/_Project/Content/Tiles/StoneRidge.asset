@@ -22,33 +22,33 @@ MonoBehaviour:
     - {fileID: 11400000, guid: aab1940b4919c4d3f8350ecef607354b, type: 2}
     harmful: 0
     effects:
-    - rid: 1299951626525605909
-    - rid: 1299951626525605910
+    - rid: 1299951626562306067
+    - rid: 1299951626562306068
     text: 
   - traits:
     - {fileID: 11400000, guid: df63a4a185d7d4cd38d0589986b1e3c6, type: 2}
     harmful: 1
     effects:
-    - rid: 1299951626525605911
+    - rid: 1299951626562306069
     text: 
   references:
     version: 2
     RefIds:
-    - rid: 1299951626525605909
+    - rid: 1299951626562306067
       type: {class: StatModifierEffect, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
       data:
         holders: 0
         stat: {fileID: 11400000, guid: 5b14552f08bab4bf7949b9a1e163e33e, type: 2}
         operation: 0
         value: 30
-    - rid: 1299951626525605910
+    - rid: 1299951626562306068
       type: {class: StatModifierEffect, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
       data:
         holders: 0
         stat: {fileID: 11400000, guid: 5f926ad93d96c4977b8c2e8ffc1cfc83, type: 2}
         operation: 0
         value: 30
-    - rid: 1299951626525605911
+    - rid: 1299951626562306069
       type: {class: StatModifierEffect, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
       data:
         holders: 0

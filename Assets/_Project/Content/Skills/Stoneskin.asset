@@ -17,11 +17,11 @@ MonoBehaviour:
   description: Shields the most injured ally for 30% of their max health.
   castTimeSeconds: 0.5
   actions:
-  - rid: 1299951626525605904
+  - rid: 1299951626562306061
   references:
     version: 2
     RefIds:
-    - rid: 1299951626525605904
+    - rid: 1299951626562306061
       type: {class: ShieldAction, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
       data:
         target:

@@ -21,19 +21,19 @@ MonoBehaviour:
   - requiredCount: 2
     description: Every 4s, heal the most injured ally for 5% max health.
     effects:
-    - rid: 1299951626525606009
+    - rid: 1299951626562306159
   - requiredCount: 3
     description: Heal for 8% instead.
     effects:
-    - rid: 1299951626525606010
+    - rid: 1299951626562306160
   - requiredCount: 4
     description: Heal the two most injured allies for 9% each.
     effects:
-    - rid: 1299951626525606011
+    - rid: 1299951626562306161
   references:
     version: 2
     RefIds:
-    - rid: 1299951626525606009
+    - rid: 1299951626562306159
       type: {class: TriggeredEffect, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
       data:
         holders: 4
@@ -43,8 +43,8 @@ MonoBehaviour:
         everyNth: 1
         oncePerFight: 0
         actions:
-        - rid: 1299951626525606012
-    - rid: 1299951626525606010
+        - rid: 1299951626562306162
+    - rid: 1299951626562306160
       type: {class: TriggeredEffect, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
       data:
         holders: 4
@@ -54,8 +54,8 @@ MonoBehaviour:
         everyNth: 1
         oncePerFight: 0
         actions:
-        - rid: 1299951626525606013
-    - rid: 1299951626525606011
+        - rid: 1299951626562306163
+    - rid: 1299951626562306161
       type: {class: TriggeredEffect, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
       data:
         holders: 4
@@ -65,8 +65,8 @@ MonoBehaviour:
         everyNth: 1
         oncePerFight: 0
         actions:
-        - rid: 1299951626525606014
-    - rid: 1299951626525606012
+        - rid: 1299951626562306164
+    - rid: 1299951626562306162
       type: {class: HealAction, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
       data:
         target:
@@ -74,7 +74,7 @@ MonoBehaviour:
           count: 1
           radius: 1
         percentOfMaxHealth: 5
-    - rid: 1299951626525606013
+    - rid: 1299951626562306163
       type: {class: HealAction, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
       data:
         target:
@@ -82,7 +82,7 @@ MonoBehaviour:
           count: 1
           radius: 1
         percentOfMaxHealth: 8
-    - rid: 1299951626525606014
+    - rid: 1299951626562306164
       type: {class: HealAction, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
       data:
         target:
