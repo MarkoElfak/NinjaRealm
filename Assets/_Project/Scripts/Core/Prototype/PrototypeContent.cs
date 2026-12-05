@@ -415,7 +415,7 @@ namespace NinjaRealm.Core.Prototype
                 Stage(1, 4, banditAmbush, 3, tiles: Tiles(Mine(stoneRidge, 3, 3))),
                 Stage(1, 5, smugglersCamp, 3, tiles: Tiles(Mine(sacredSpring, 3, 0), Mine(emberBrazier, 4, 3))),
                 Stage(1, 6, stolenShrine, 3, tiles: Tiles(Mine(bloodAltar, 3, 3), Mine(highGround, 3, 0), Theirs(barricade, 3, 3))),
-                Stage(1, 7, chiefsGuard, 4, tiles: Tiles(Mine(stoneRidge, 2, 3), Mine(meditationStone, 4, 0), Theirs(stoneRidge, 3, 3))),
+                Stage(1, 7, chiefsGuard, 3, tiles: Tiles(Mine(stoneRidge, 2, 3), Mine(meditationStone, 4, 0), Theirs(stoneRidge, 3, 3))),
                 Stage(1, 8, banditChief, 4, kaito, 2, mei,
                     Tiles(Mine(emberBrazier, 3, 3), Mine(sacredSpring, 2, 0), Mine(galePeak, 4, 3), Theirs(bloodAltar, 3, 3))));
 
@@ -437,21 +437,21 @@ namespace NinjaRealm.Core.Prototype
                         Theirs(emberBrazier, 3, 3), Theirs(bloodAltar, 4, 3))));
 
             Chapter(3, "tide_coast", "Tide Coast", "The Shogun's fleet has landed on the coast. Break through to his guard.", dragonFan,
-                Stage(3, 1, coastRoad, 25, tiles: Tiles(Mine(stoneRidge, 3, 3), Mine(highGround, 2, 0), Mine(emberBrazier, 4, 3),
+                Stage(3, 1, coastRoad, 22, tiles: Tiles(Mine(stoneRidge, 3, 3), Mine(highGround, 2, 0), Mine(emberBrazier, 4, 3),
                     Theirs(sacredSpring, 2, 0), Theirs(barricade, 3, 3))),
-                Stage(3, 2, tideShrine, 28, tiles: Tiles(Mine(emberBrazier, 3, 3), Mine(bloodAltar, 4, 3), Mine(highGround, 3, 0),
+                Stage(3, 2, tideShrine, 25, tiles: Tiles(Mine(emberBrazier, 3, 3), Mine(bloodAltar, 4, 3), Mine(highGround, 3, 0),
                     Theirs(sacredSpring, 4, 0), Theirs(sacredSpring, 2, 0), Theirs(barricade, 3, 3))),
-                Stage(3, 3, pearlDivers, 31, tiles: Tiles(Mine(galePeak, 3, 3), Mine(emberBrazier, 2, 3), Mine(meditationStone, 3, 0),
+                Stage(3, 3, pearlDivers, 27, tiles: Tiles(Mine(galePeak, 3, 3), Mine(emberBrazier, 2, 3), Mine(meditationStone, 3, 0),
                     Mine(mudFlats, 5, 3), Theirs(sacredSpring, 3, 0), Theirs(mudFlats, 3, 3))),
-                Stage(3, 4, stormMonks, 33, tiles: Tiles(Mine(barricade, 3, 3), Mine(highGround, 2, 0), Mine(highGround, 4, 0),
+                Stage(3, 4, stormMonks, 30, tiles: Tiles(Mine(barricade, 3, 3), Mine(highGround, 2, 0), Mine(highGround, 4, 0),
                     Mine(bloodAltar, 5, 3), Theirs(meditationStone, 3, 0), Theirs(meditationStone, 4, 0))),
-                Stage(3, 5, stoneFortress, 35, tiles: Tiles(Mine(emberBrazier, 3, 3), Mine(emberBrazier, 4, 3), Mine(galePeak, 2, 3),
+                Stage(3, 5, stoneFortress, 32, tiles: Tiles(Mine(emberBrazier, 3, 3), Mine(emberBrazier, 4, 3), Mine(galePeak, 2, 3),
                     Mine(meditationStone, 3, 0), Theirs(stoneRidge, 3, 3), Theirs(stoneRidge, 3, 2), Theirs(barricade, 2, 3))),
-                Stage(3, 6, harborBlockade, 37, tiles: Tiles(Mine(stoneRidge, 3, 3), Mine(sacredSpring, 2, 0), Mine(bloodAltar, 4, 3),
+                Stage(3, 6, harborBlockade, 35, tiles: Tiles(Mine(stoneRidge, 3, 3), Mine(sacredSpring, 2, 0), Mine(bloodAltar, 4, 3),
                     Mine(highGround, 4, 0), Theirs(sacredSpring, 4, 0), Theirs(barricade, 3, 3))),
-                Stage(3, 7, shogunsVanguard, 39, tiles: Tiles(Mine(mudFlats, 3, 3), Mine(galePeak, 2, 3), Mine(meditationStone, 2, 0),
+                Stage(3, 7, shogunsVanguard, 37, tiles: Tiles(Mine(mudFlats, 3, 3), Mine(galePeak, 2, 3), Mine(meditationStone, 2, 0),
                     Mine(highGround, 4, 0), Theirs(barricade, 3, 3), Theirs(barricade, 4, 3), Theirs(highGround, 4, 0))),
-                Stage(3, 8, shogunGuard, 40, goro, 2, nami,
+                Stage(3, 8, shogunGuard, 37, goro, 2, nami,
                     Tiles(Mine(emberBrazier, 3, 3), Mine(stoneRidge, 2, 3), Mine(sacredSpring, 3, 0), Mine(bloodAltar, 4, 3),
                         Mine(highGround, 5, 1), Theirs(bloodAltar, 2, 3), Theirs(emberBrazier, 3, 3), Theirs(meditationStone, 3, 0))));
 
