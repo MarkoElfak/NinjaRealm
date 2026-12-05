@@ -18,13 +18,13 @@ MonoBehaviour:
     them by 40% for 3s. Heals itself for 6% max health.
   castTimeSeconds: 0.5
   actions:
-  - rid: 1299951630708900006
-  - rid: 1299951630708900007
-  - rid: 1299951630708900008
+  - rid: 1299951630935392422
+  - rid: 1299951630935392423
+  - rid: 1299951630935392424
   references:
     version: 2
     RefIds:
-    - rid: 1299951630708900006
+    - rid: 1299951630935392422
       type: {class: DamageAction, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
       data:
         target:
@@ -35,7 +35,7 @@ MonoBehaviour:
         baseDamage: 0
         attackDamagePercent: 130
         scalesWithAbilityPower: 0
-    - rid: 1299951630708900007
+    - rid: 1299951630935392423
       type: {class: ApplyStatusAction, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
       data:
         target:
@@ -45,7 +45,7 @@ MonoBehaviour:
         status: 3
         value: 40
         durationSeconds: 3
-    - rid: 1299951630708900008
+    - rid: 1299951630935392424
       type: {class: HealAction, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
       data:
         target:

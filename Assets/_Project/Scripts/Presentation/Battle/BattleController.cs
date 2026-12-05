@@ -373,9 +373,15 @@ namespace NinjaRealm.Presentation.Battle
         bool StartArenaFight(IReadOnlyList<LineupSlot> playerSlots, BossDefinition boss, int rank, int fightSeed)
         {
             ArenaProblem = null;
-            if (Profile == null || !Profile.TryStartBossFight(DateTime.Now, out var problem))
+            if (Profile == null)
             {
-                ArenaProblem = Profile == null ? "The Boss Arena needs a save." : problem;
+                ArenaProblem = "The Boss Arena needs a save.";
+                return false;
+            }
+
+            if (!Profile.TryStartBossFight(DateTime.Now, out var problem))
+            {
+                ArenaProblem = problem;
                 return false;
             }
 

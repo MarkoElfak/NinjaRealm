@@ -36,17 +36,103 @@ MonoBehaviour:
   - stat: {fileID: 11400000, guid: e496c0e9f3cdb4bef86a9fd5b5820f5e, type: 2}
     value: 0
   passives:
-  - rid: 1299951630708899905
-  - rid: 1299951630708899906
+  - rid: 1299951630935392323
+  - rid: 1299951630935392324
   size: 1
   stunImmune: 1
   portrait: {fileID: 0}
   modelPrefab: {fileID: 4845455340512701862, guid: 66b006227cbba4255b098a948c6ee0d2, type: 3}
   modelScale: 2.5
+  arenaRanks:
+  - level: 6
+    kill:
+      gold: 0
+      steel: 25
+      karma: 0
+      components: 1
+      componentChance: 0
+      runeChance: 0
+      shards: 0
+    firstKill:
+      gold: 0
+      steel: 50
+      karma: 0
+      components: 1
+      componentChance: 0
+      runeChance: 0
+      shards: 0
+  - level: 12
+    kill:
+      gold: 0
+      steel: 35
+      karma: 0
+      components: 1
+      componentChance: 3000
+      runeChance: 0
+      shards: 0
+    firstKill:
+      gold: 0
+      steel: 70
+      karma: 0
+      components: 1
+      componentChance: 0
+      runeChance: 0
+      shards: 0
+  - level: 20
+    kill:
+      gold: 0
+      steel: 50
+      karma: 0
+      components: 1
+      componentChance: 6000
+      runeChance: 0
+      shards: 0
+    firstKill:
+      gold: 0
+      steel: 100
+      karma: 0
+      components: 2
+      componentChance: 0
+      runeChance: 0
+      shards: 0
+  - level: 30
+    kill:
+      gold: 0
+      steel: 65
+      karma: 0
+      components: 2
+      componentChance: 0
+      runeChance: 0
+      shards: 0
+    firstKill:
+      gold: 0
+      steel: 130
+      karma: 0
+      components: 2
+      componentChance: 0
+      runeChance: 0
+      shards: 0
+  - level: 40
+    kill:
+      gold: 0
+      steel: 80
+      karma: 0
+      components: 2
+      componentChance: 5000
+      runeChance: 0
+      shards: 0
+    firstKill:
+      gold: 0
+      steel: 160
+      karma: 0
+      components: 3
+      componentChance: 0
+      runeChance: 0
+      shards: 0
   references:
     version: 2
     RefIds:
-    - rid: 1299951630708899905
+    - rid: 1299951630935392323
       type: {class: TriggeredEffect, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
       data:
         holders: 0
@@ -56,8 +142,8 @@ MonoBehaviour:
         everyNth: 1
         oncePerFight: 0
         actions:
-        - rid: 1299951630708899907
-    - rid: 1299951630708899906
+        - rid: 1299951630935392325
+    - rid: 1299951630935392324
       type: {class: TriggeredEffect, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
       data:
         holders: 0
@@ -67,9 +153,9 @@ MonoBehaviour:
         everyNth: 1
         oncePerFight: 1
         actions:
-        - rid: 1299951630708899908
-        - rid: 1299951630708899909
-    - rid: 1299951630708899907
+        - rid: 1299951630935392326
+        - rid: 1299951630935392327
+    - rid: 1299951630935392325
       type: {class: HealAction, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
       data:
         target:
@@ -77,7 +163,7 @@ MonoBehaviour:
           count: 1
           radius: 1
         percentOfMaxHealth: 2.5
-    - rid: 1299951630708899908
+    - rid: 1299951630935392326
       type: {class: StatBuffAction, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
       data:
         target:
@@ -88,7 +174,7 @@ MonoBehaviour:
         operation: 1
         value: 40
         durationSeconds: 60
-    - rid: 1299951630708899909
+    - rid: 1299951630935392327
       type: {class: StatBuffAction, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
       data:
         target:
