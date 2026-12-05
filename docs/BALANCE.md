@@ -171,6 +171,26 @@ What the walks showed:
 * **Luck in the Dojo is the spread.** The same levels take between 93 and 331 fights for the whole campaign depending on which ninjas and shards the Dojo offers. Chapter 3 has the widest spread.
 * The first pass (levels 1 to 26, three-star bosses in chapters 2 and 3, team steps at 3, 6 and 10) took a median of 26, 68 and 40 fights, with 44 of chapter 2's fights on its boss and chapter 3 over in one try per stage until its boss.
 
+## Board tiles
+
+From stage 1-3 on, every stage puts special tiles on the board (see `docs/ARCHITECTURE.md`, Board tiles). A good tile is meant to be worth about three to five levels to the right ninja; a level is +4% health and attack damage.
+
+| Tile | Bonus | Drawback |
+| --- | --- | --- |
+| Ember Brazier | Fire: +20% attack damage | Earth: -20 armor and magic resist |
+| Sacred Spring | Water: +25% heals and shields, +20 starting mana | Fire: -20% attack speed |
+| Stone Ridge | Earth: +30 armor and magic resist | Water: -15% attack speed |
+| High Ground (back two rows) | Mystic and Medic: +1 range | Vanguard and Blademaster: -30% move speed |
+| Barricade (front row) | Vanguard: a shield of 20% max health for 8s | Mystic and Medic: -15% max health |
+| Blood Altar | Everyone: +25% attack damage | Everyone: -15% max health |
+| Gale Peak | Everyone: +25% attack speed | Everyone: -20 armor and magic resist |
+| Meditation Stone | Everyone: +30 starting mana | Everyone: -20% attack speed |
+| Mud Flats | Everyone: +25 armor and magic resist | Everyone: -40% move speed |
+
+* Stages put 1 to 3 tiles on the player's half in chapter 1, 3 to 4 later, and from 1-6 on, 1 to 3 on the enemy's half under the enemies they help (`TileTests.EnemyTiles_LieUnderAnEnemyTheyHelp` checks that).
+* The walker moves ninjas off tiles that only hurt them and puts the ninja a tile helps most onto it. It leaves trade-off tiles alone, so a real player who uses them well needs fewer fights.
+* **Walk with tiles** (seeds 1 to 3): 211, 155 and 174 fights (was 201, 198 and 193). Chapters took 18 / 74 / 119, 45 / 26 / 84 and 25 / 42 / 107. The team ended at an average level of 10.8 to 12.5 and 2.1 to 2.3 stars. The longest stages were Stone Fortress (3-5: 46 and 20 tries on seeds 1 and 2), Shogun's Guard (3-8: 26 tries on seed 3), Smoke Temple (2-7: 22 on seed 1) and Coast Road (3-1: 16 on seed 3). Stone Fortress puts two Stone Ridges and a Barricade under its enemies; if it stays a wall, take one Stone Ridge off it first.
+
 ## Next
 
 * Water sustain against Medics still times out often. A third sustain counter (for example a class with anti-heal) would help once there are more ninjas.
