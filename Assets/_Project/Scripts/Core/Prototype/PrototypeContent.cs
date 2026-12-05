@@ -238,6 +238,47 @@ namespace NinjaRealm.Core.Prototype
             var akane = Ninja("akane", "Akane", Rarity.Legendary, fire, medic, phoenixRite);
             var ryuu = Ninja("ryuu", "Ryuu", Rarity.Legendary, water, blademaster, tidalCleave);
 
+            // Bosses: big creatures that end each chapter and wait in the Boss Arena. Each fills its
+            // hex and the six around it, never moves, shrugs off stuns, and enrages at half health.
+            // Their stats are tuned so a boss alone is worth about three ninjas of its level.
+            StatValue[] BossStats(float hp, float ad, float speed, float reach, float arm, float mr, float mana) => new[]
+            {
+                new StatValue(health, hp), new StatValue(attackDamage, ad), new StatValue(attackSpeed, speed), new StatValue(range, reach),
+                new StatValue(armor, arm), new StatValue(magicResist, mr), new StatValue(maxMana, mana), new StatValue(critChance, 0f),
+            };
+            TriggeredEffect Enrage(params ActionEffect[] actions) =>
+                new TriggeredEffect(EffectTrigger.HealthBelowThreshold, EffectScope.Self, actions) { healthThresholdPercent = 50f, oncePerFight = true };
+
+            var boulderSlam = Skill("boulder_slam", "Boulder Slam", "Slams the ground: 150% attack damage to every enemy next to it, and stuns them for 1s.",
+                new DamageAction(Target(TargetKind.EnemiesInRadiusOfSelf, radius: 1), DamageType.Physical, 0f, 150f, false),
+                Status(Target(TargetKind.EnemiesInRadiusOfSelf, radius: 1), StatusKind.Stun, 0f, 1f));
+            var flameBreath = Skill("flame_breath", "Flame Breath", "Breathes fire: 160 magic damage around the target, and burns them for 8% max health over 4s.",
+                new DamageAction(Target(TargetKind.EnemiesInRadiusOfTarget, radius: 1), DamageType.Magic, 160f, 0f, true),
+                Status(Target(TargetKind.EnemiesInRadiusOfTarget, radius: 1), StatusKind.Burn, 8f, 4f));
+            var tidalGrasp = Skill("tidal_grasp", "Tidal Grasp", "Tentacles strike 3 random enemies for 130% attack damage and slow them by 40% for 3s. Heals itself for 6% max health.",
+                new DamageAction(Target(TargetKind.RandomEnemies, count: 3), DamageType.Physical, 0f, 130f, false),
+                Status(Target(TargetKind.RandomEnemies, count: 3), StatusKind.Slow, 40f, 3f),
+                new HealAction(Target(TargetKind.Self), 6f));
+
+            BossDefinition Boss(string id, string name, string description, TraitDefinition element, SkillDefinition skill,
+                StatValue[] stats, params PassiveEffect[] passives) =>
+                sink.Provide<BossDefinition>("Bosses", "boss." + id, name, b => b.Configure(description, element, skill, stats, passives));
+
+            Boss("moss_troll", "Moss Troll", "A hill troll grown over with moss and stones. It heals while it fights and goes wild when hurt.",
+                earth, boulderSlam, BossStats(3600f, 85f, 0.6f, 1f, 45f, 30f, 90f),
+                Periodic(5f, EffectScope.Self, new HealAction(Target(TargetKind.Self), 2.5f)),
+                Enrage(new StatBuffAction(Target(TargetKind.Self), attackSpeed, ModifierOperation.AddPercent, 40f, 60f),
+                    new StatBuffAction(Target(TargetKind.Self), attackDamage, ModifierOperation.AddPercent, 20f, 60f)));
+            Boss("ember_dragon", "Ember Dragon", "A dragon of cracked lava stone. Its breath burns whole lines, and it burns hotter as it bleeds.",
+                fire, flameBreath, BossStats(3200f, 75f, 0.65f, 2f, 35f, 40f, 80f),
+                Periodic(6f, EffectScope.Self, new DamageAction(Target(TargetKind.RandomEnemies, count: 2), DamageType.Magic, 60f, 0f, true)),
+                Enrage(new StatBuffAction(Target(TargetKind.Self), abilityDamage, ModifierOperation.Add, 35f, 60f),
+                    new StatBuffAction(Target(TargetKind.Self), attackSpeed, ModifierOperation.AddPercent, 30f, 60f)));
+            Boss("abyssal_kraken", "Abyssal Kraken", "A kraken that rises from a whirlpool. Its tentacles reach anyone, and it hides behind the tide when hurt.",
+                water, tidalGrasp, BossStats(3800f, 65f, 0.8f, 2f, 30f, 45f, 100f),
+                Enrage(new ShieldAction(Target(TargetKind.Self), 15f, 6f),
+                    new StatBuffAction(Target(TargetKind.Self), attackSpeed, ModifierOperation.AddPercent, 40f, 60f)));
+
             // Board tiles: special hexes a stage puts on the board. The ninja that starts a fight on
             // one carries its effects all fight. Five favour one kind of ninja and hurt another; four
             // give whoever stands there a bonus and a drawback together. A good tile is worth about

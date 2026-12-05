@@ -11,6 +11,13 @@ namespace NinjaRealm.Combat
         public readonly IReadOnlyList<string> TraitIds;
         public readonly SkillSpec Skill;
 
+        /// <summary>Hexes it fills around its own: 0 for a ninja, 1 for a boss (see <see cref="CombatUnitSpec.Size"/>).</summary>
+        public readonly int Size;
+
+        public readonly bool Immobile;
+
+        public readonly bool StunImmune;
+
         public HexCoord Position { get; internal set; }
         internal HexCoord PreviousPosition;
         public long Health { get; internal set; }
@@ -41,9 +48,22 @@ namespace NinjaRealm.Combat
             DefinitionId = spec.DefinitionId;
             TraitIds = spec.TraitIds;
             Skill = spec.Skill;
+            Size = System.Math.Max(0, spec.Size);
+            Immobile = spec.Immobile;
+            StunImmune = spec.StunImmune;
             Position = spec.Position;
             BaseStats = new Dictionary<string, long>(spec.Stats);
         }
+
+        /// <summary>True when the hex is this unit's own or, for a big unit, one of those it fills.</summary>
+        public bool Covers(HexCoord hex) => HexCoord.Distance(Position, hex) <= Size;
+
+        /// <summary>
+        /// Hexes between two units, edge to edge: 1 when they stand next to each other. Big units
+        /// count from the edge of what they fill, so a ninja next to a boss's outer ring is at 1.
+        /// </summary>
+        public static int Gap(CombatUnit a, CombatUnit b) =>
+            System.Math.Max(0, HexCoord.Distance(a.Position, b.Position) - a.Size - b.Size);
 
         public bool HasTrait(string traitId)
         {

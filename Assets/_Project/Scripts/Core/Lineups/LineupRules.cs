@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using NinjaRealm.Combat;
 using NinjaRealm.Core.Definitions;
 
 namespace NinjaRealm.Core.Lineups
@@ -17,6 +18,28 @@ namespace NinjaRealm.Core.Lineups
 
         public static bool IsOnBoard(int column, int rowFromBack) =>
             column >= 0 && column < Columns && rowFromBack >= 0 && rowFromBack < RowsPerTeam;
+
+        /// <summary>The board hex of a place on a team's half: team 1's half is flipped, as in <c>CombatSetupBuilder.TeamPosition</c>.</summary>
+        public static HexCoord BoardHex(int team, int column, int rowFromBack) =>
+            new HexCoord(column, team == 0 ? rowFromBack : RowsPerTeam * 2 - 1 - rowFromBack);
+
+        /// <summary>Hexes between two places on the same team's half.</summary>
+        public static int HalfDistance(int team, int columnA, int rowA, int columnB, int rowB) =>
+            HexCoord.Distance(BoardHex(team, columnA, rowA), BoardHex(team, columnB, rowB));
+
+        /// <summary>
+        /// True when a unit that fills <paramref name="size"/> rings around this place (a boss) stays
+        /// inside the team's half: every hex it fills is on the half.
+        /// </summary>
+        public static bool FitsOnHalf(int team, int column, int rowFromBack, int size)
+        {
+            if (!IsOnBoard(column, rowFromBack)) return false;
+            var inside = 0;
+            for (var c = 0; c < Columns; c++)
+                for (var r = 0; r < RowsPerTeam; r++)
+                    if (HalfDistance(team, c, r, column, rowFromBack) <= size) inside++;
+            return inside == 3 * size * (size + 1) + 1;
+        }
 
         /// <summary>Problems with a lineup, one message per problem. Empty when the lineup can fight.</summary>
         public static IEnumerable<string> Validate(IReadOnlyList<LineupSlot> slots, int maxUnits = MaxUnits)

@@ -279,12 +279,33 @@ namespace NinjaRealm.Presentation.Battle
                     view.SetBars(1f, 0f, 0f);
                     previewViews.Add(view);
                 }
+
+            if (Stage != null && Stage.Creature != null && Opponent == Stage.Lineup)
+            {
+                var view = CreateView(index, 1, Stage.Creature, builder.TeamPosition(1, Stage.CreatureColumn, Stage.CreatureRow));
+                view.SetBars(1f, 0f, 0f);
+                previewViews.Add(view);
+            }
         }
 
         UnitView CreateView(int index, int team, NinjaDefinition ninja, HexCoord hex)
         {
             var accent = ninja.Element != null ? ninja.Element.Color : Color.grey;
             return UnitView.Create(playback.transform, index, team, ninja.DisplayName, accent, board.ToWorld(hex), ninja.ModelPrefab);
+        }
+
+        UnitView CreateView(int index, int team, BossDefinition boss, HexCoord hex)
+        {
+            var accent = boss.Element != null ? boss.Element.Color : Color.grey;
+            return UnitView.Create(playback.transform, index, team, boss.DisplayName, accent, board.ToWorld(hex), boss.ModelPrefab,
+                boss.ModelScale, boss.Size);
+        }
+
+        /// <summary>The view for a unit of a fight: a ninja, or a boss creature.</summary>
+        UnitView CreateView(int index, CombatUnitSpec spec, ContentDatabase database)
+        {
+            if (database.TryGet<BossDefinition>(spec.DefinitionId, out var boss)) return CreateView(index, spec.Team, boss, spec.Position);
+            return CreateView(index, spec.Team, database.Get<NinjaDefinition>(spec.DefinitionId), spec.Position);
         }
 
         // ---------------------------------------------------------------- fight
@@ -331,8 +352,8 @@ namespace NinjaRealm.Presentation.Battle
             CurrentSeed = fightSeed;
             var builder = CombatSetupBuilder.FromDatabase(database);
             builder.AddLineup(0, playerSlots, RankOf, RunePassives);
-            if (opponent != null) builder.AddLineup(1, opponent.Slots, enemyRank);
-            if (stage != null) builder.AddTiles(stage.Tiles);
+            if (stage != null) builder.AddStage(stage);
+            else if (opponent != null) builder.AddLineup(1, opponent.Slots, enemyRank);
             var setup = builder.Build();
             board.Build(setup.BoardColumns, setup.BoardRows);
             ShowTiles(stage);
@@ -341,8 +362,7 @@ namespace NinjaRealm.Presentation.Battle
             var views = new List<UnitView>();
             for (var i = 0; i < setup.Units.Count; i++)
             {
-                var spec = setup.Units[i];
-                views.Add(CreateView(i, spec.Team, database.Get<NinjaDefinition>(spec.DefinitionId), spec.Position));
+                views.Add(CreateView(i, setup.Units[i], database));
             }
 
             lastPlayerSlots = CopySlots(playerSlots);

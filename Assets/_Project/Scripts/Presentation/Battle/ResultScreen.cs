@@ -212,6 +212,11 @@ namespace NinjaRealm.Presentation.Battle
                 name = ninja.DisplayName;
                 if (ninja.Element != null) color = ninja.Element.Color;
             }
+            else if (database != null && database.TryGet<BossDefinition>(unit.DefinitionId, out var boss))
+            {
+                name = boss.DisplayName;
+                if (boss.Element != null) color = boss.Element.Color;
+            }
 
             var row = GameUi.Element("log-row");
             var nameCell = GameUi.Element("log__name");

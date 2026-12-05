@@ -141,6 +141,16 @@ Stages put special tiles on the board so placement is a real choice. A tile's ef
 
 To add a tile: add it in `PrototypeContent` with `Tile(...)`, put it on stages with `Mine(...)` and `Theirs(...)`, then **Reset Prototype Content to Defaults** and **Rebuild Database**.
 
+## Bosses
+
+Big creatures (a troll, a dragon, a kraken) that end each chapter and wait in the Boss Arena. A boss is not a ninja: nobody recruits it and it counts toward no synergy.
+
+* `BossDefinition` (`boss.` IDs): description, element, skill, base stats, passives (such as a heal every few seconds and an enrage at half health, the same `TriggeredEffect` blocks weapons use), `Size`, `StunImmune`, model and `ModelScale`.
+* Simulation: `CombatUnitSpec.Size` is how many rings of hexes around its own a unit fills (0 for a ninja, 1 for a boss: its hex and the six around it). `CombatUnit.Gap` measures hexes edge to edge, so ranges, "next to" and area radii all count from what a big unit fills, and nobody steps into those hexes. `Immobile` units never move, and `StunImmune` ones ignore stuns.
+* Fights: `CombatSetupBuilder.AddBoss(team, boss, hex, level)` adds one at a level that scales its health and attack damage like a ninja's. It carries the passives of every tile under a hex it fills (`TileDefinition.PassivesFor(boss)`: the parts for its element and for everyone). `AddStage(stage)` adds a stage's whole enemy side: lineup, creature and tiles.
+* `StageDefinition.Creature` puts one on a stage at `CreatureColumn` and `CreatureRow` on the enemy half. Validation checks that every hex it fills is on the half (`LineupRules.FitsOnHalf`) and that no lineup ninja stands in one.
+* Battle scene: `UnitView.Create(..., scale, footprint)` draws it `ModelScale` times a ninja's height with a ring over the hexes it fills. A model without an animator (Meshy only rigs humanoids) moves in code (`UnitView.IsProcedural`): it breathes, lunges, rears up to cast, flinches and topples over. Without a model it is a horned placeholder in its element colour.
+
 ## Campaign
 
 `NinjaRealm.Core.Campaign` is the single-player path: chapters of stages, fought in order.

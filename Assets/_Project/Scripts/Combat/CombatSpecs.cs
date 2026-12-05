@@ -39,6 +39,18 @@ namespace NinjaRealm.Combat
         public readonly List<string> TraitIds = new List<string>();
         public SkillSpec Skill;
 
+        /// <summary>
+        /// How many hexes around its own the unit fills: 0 for a ninja, 1 for a boss that fills its
+        /// hex and the six around it. Ranges and areas are measured from the edge of what it fills.
+        /// </summary>
+        public int Size;
+
+        /// <summary>Never moves, for example a boss rooted in the middle of its half.</summary>
+        public bool Immobile;
+
+        /// <summary>Stuns do not land on it, so a boss can't be locked down for the whole fight.</summary>
+        public bool StunImmune;
+
         /// <summary>Passives the unit carries itself, for example from weapons.</summary>
         public readonly List<PassiveSpec> Passives = new List<PassiveSpec>();
     }
