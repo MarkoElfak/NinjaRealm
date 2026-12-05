@@ -21,15 +21,15 @@ MonoBehaviour:
   - requiredCount: 2
     description: Vanguards start with a shield of 15% max health for 6s.
     effects:
-    - rid: 1299951624741191727
+    - rid: 1299951630501806147
   - requiredCount: 3
     description: The shield is 30% instead.
     effects:
-    - rid: 1299951624741191728
+    - rid: 1299951630501806148
   references:
     version: 2
     RefIds:
-    - rid: 1299951624741191727
+    - rid: 1299951630501806147
       type: {class: TriggeredEffect, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
       data:
         holders: 1
@@ -39,8 +39,8 @@ MonoBehaviour:
         everyNth: 1
         oncePerFight: 1
         actions:
-        - rid: 1299951624741191729
-    - rid: 1299951624741191728
+        - rid: 1299951630501806149
+    - rid: 1299951630501806148
       type: {class: TriggeredEffect, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
       data:
         holders: 1
@@ -50,8 +50,8 @@ MonoBehaviour:
         everyNth: 1
         oncePerFight: 1
         actions:
-        - rid: 1299951624741191730
-    - rid: 1299951624741191729
+        - rid: 1299951630501806150
+    - rid: 1299951630501806149
       type: {class: ShieldAction, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
       data:
         target:
@@ -60,7 +60,7 @@ MonoBehaviour:
           radius: 1
         percentOfMaxHealth: 15
         durationSeconds: 6
-    - rid: 1299951624741191730
+    - rid: 1299951630501806150
       type: {class: ShieldAction, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
       data:
         target:

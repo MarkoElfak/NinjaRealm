@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7edf43c63b554d91a94ecbfee41a4fad, type: 3}
+  m_Name: BoulderSlam
+  m_EditorClassIdentifier: NinjaRealm.Core::NinjaRealm.Core.Definitions.SkillDefinition
+  id: skill.boulder_slam
+  displayName: Boulder Slam
+  description: 'Slams the ground: 150% attack damage to every enemy next to it, and
+    stuns them for 1s.'
+  castTimeSeconds: 0.5
+  actions:
+  - rid: 1299951630501806080
+  - rid: 1299951630501806081
+  references:
+    version: 2
+    RefIds:
+    - rid: 1299951630501806080
+      type: {class: DamageAction, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
+      data:
+        target:
+          kind: 5
+          count: 1
+          radius: 1
+        damageType: 0
+        baseDamage: 0
+        attackDamagePercent: 150
+        scalesWithAbilityPower: 0
+    - rid: 1299951630501806081
+      type: {class: ApplyStatusAction, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
+      data:
+        target:
+          kind: 5
+          count: 1
+          radius: 1
+        status: 0
+        value: 0
+        durationSeconds: 1

@@ -18,12 +18,12 @@ MonoBehaviour:
     4s.
   castTimeSeconds: 0.5
   actions:
-  - rid: 1299951624741191766
-  - rid: 1299951624741191767
+  - rid: 1299951630501806186
+  - rid: 1299951630501806187
   references:
     version: 2
     RefIds:
-    - rid: 1299951624741191766
+    - rid: 1299951630501806186
       type: {class: ApplyStatusAction, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
       data:
         target:
@@ -33,7 +33,7 @@ MonoBehaviour:
         status: 1
         value: 0
         durationSeconds: 2
-    - rid: 1299951624741191767
+    - rid: 1299951630501806187
       type: {class: ApplyStatusAction, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
       data:
         target:

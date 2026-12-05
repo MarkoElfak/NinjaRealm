@@ -1,0 +1,101 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3cb7d6fc01314134a6e711cf3f05f187, type: 3}
+  m_Name: MossTroll
+  m_EditorClassIdentifier: NinjaRealm.Core::NinjaRealm.Core.Definitions.BossDefinition
+  id: boss.moss_troll
+  displayName: Moss Troll
+  description: A hill troll grown over with moss and stones. It heals while it fights
+    and goes wild when hurt.
+  element: {fileID: 11400000, guid: aab1940b4919c4d3f8350ecef607354b, type: 2}
+  skill: {fileID: 11400000, guid: 3f3317b2d495b4e77807aef28d062f19, type: 2}
+  baseStats:
+  - stat: {fileID: 11400000, guid: d8592416d77ff4076b568b187068961f, type: 2}
+    value: 3600
+  - stat: {fileID: 11400000, guid: 03c6bfeec1d874d918e033513da824be, type: 2}
+    value: 85
+  - stat: {fileID: 11400000, guid: 042efc9b76e8544529a2a3b66d29458e, type: 2}
+    value: 0.6
+  - stat: {fileID: 11400000, guid: fb3218ad4ece549f489755bb3551f415, type: 2}
+    value: 1
+  - stat: {fileID: 11400000, guid: 5b14552f08bab4bf7949b9a1e163e33e, type: 2}
+    value: 45
+  - stat: {fileID: 11400000, guid: 5f926ad93d96c4977b8c2e8ffc1cfc83, type: 2}
+    value: 30
+  - stat: {fileID: 11400000, guid: 2997b6728e63d4b77a55255e8dde3a5d, type: 2}
+    value: 90
+  - stat: {fileID: 11400000, guid: e496c0e9f3cdb4bef86a9fd5b5820f5e, type: 2}
+    value: 0
+  passives:
+  - rid: 1299951630501806087
+  - rid: 1299951630501806088
+  size: 1
+  stunImmune: 1
+  portrait: {fileID: 0}
+  modelPrefab: {fileID: 0}
+  modelScale: 2.5
+  references:
+    version: 2
+    RefIds:
+    - rid: 1299951630501806087
+      type: {class: TriggeredEffect, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
+      data:
+        holders: 0
+        trigger: 3
+        intervalSeconds: 5
+        healthThresholdPercent: 40
+        everyNth: 1
+        oncePerFight: 0
+        actions:
+        - rid: 1299951630501806089
+    - rid: 1299951630501806088
+      type: {class: TriggeredEffect, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
+      data:
+        holders: 0
+        trigger: 4
+        intervalSeconds: 4
+        healthThresholdPercent: 50
+        everyNth: 1
+        oncePerFight: 1
+        actions:
+        - rid: 1299951630501806090
+        - rid: 1299951630501806091
+    - rid: 1299951630501806089
+      type: {class: HealAction, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
+      data:
+        target:
+          kind: 0
+          count: 1
+          radius: 1
+        percentOfMaxHealth: 2.5
+    - rid: 1299951630501806090
+      type: {class: StatBuffAction, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
+      data:
+        target:
+          kind: 0
+          count: 1
+          radius: 1
+        stat: {fileID: 11400000, guid: 042efc9b76e8544529a2a3b66d29458e, type: 2}
+        operation: 1
+        value: 40
+        durationSeconds: 60
+    - rid: 1299951630501806091
+      type: {class: StatBuffAction, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
+      data:
+        target:
+          kind: 0
+          count: 1
+          radius: 1
+        stat: {fileID: 11400000, guid: 03c6bfeec1d874d918e033513da824be, type: 2}
+        operation: 1
+        value: 20
+        durationSeconds: 60

@@ -13,6 +13,9 @@ MonoBehaviour:
   m_Name: ContentDatabase
   m_EditorClassIdentifier: NinjaRealm.Core::NinjaRealm.Core.Content.ContentDatabase
   definitions:
+  - {fileID: 11400000, guid: 1076ecbd7a5734b7b99a605656069c6b, type: 2}
+  - {fileID: 11400000, guid: ebf2629f0b6c64b0abd7032926260990, type: 2}
+  - {fileID: 11400000, guid: e9f1ae39bb5cf4a2498cea9743b8ffaa, type: 2}
   - {fileID: 11400000, guid: c81fbb56ec1f64a7f9c77cd1365dde18, type: 2}
   - {fileID: 11400000, guid: e62af879aaa884305bb0a4676e58b5c0, type: 2}
   - {fileID: 11400000, guid: dbacb69398e214c5ab7e7af5b91becc7, type: 2}
@@ -78,8 +81,10 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 4fe91d1ce28a6498abb0d372a18325b9, type: 2}
   - {fileID: 11400000, guid: b75adea5d60a34753be7b5cbf308f6da, type: 2}
   - {fileID: 11400000, guid: ed5e3d33853c04ec394f0174da46262a, type: 2}
+  - {fileID: 11400000, guid: 3f3317b2d495b4e77807aef28d062f19, type: 2}
   - {fileID: 11400000, guid: d66126c7581ff4ce58d147450d67e642, type: 2}
   - {fileID: 11400000, guid: d1f96279d8fd24ee5bda00bbe867a094, type: 2}
+  - {fileID: 11400000, guid: 86c7bb8037a3a4507a7d540117367058, type: 2}
   - {fileID: 11400000, guid: 84a9c14ecd0c14d0ab03b04566c7747b, type: 2}
   - {fileID: 11400000, guid: 90601c64753a24b168a6eb3e00b29eda, type: 2}
   - {fileID: 11400000, guid: a143cb04b2a5946d7888546827a03a82, type: 2}
@@ -88,6 +93,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: c639c2ee2b53249e09e334ef2a93ba71, type: 2}
   - {fileID: 11400000, guid: 36c961f7767c94a8986024eed83bb84f, type: 2}
   - {fileID: 11400000, guid: 26db3cbe38d4f4e3dbaece4f52e249c3, type: 2}
+  - {fileID: 11400000, guid: 435f2b59892d64bbb8b2a8eed5fdac71, type: 2}
   - {fileID: 11400000, guid: 15e5501eaa38e4c14b84871dee608bdc, type: 2}
   - {fileID: 11400000, guid: eefebf1a39c51449f878ad8945337f9f, type: 2}
   - {fileID: 11400000, guid: 40c081970619d4528b10fa74fec68ffe, type: 2}

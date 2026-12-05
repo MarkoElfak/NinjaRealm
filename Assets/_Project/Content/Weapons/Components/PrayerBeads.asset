@@ -19,13 +19,13 @@ MonoBehaviour:
   componentB: {fileID: 0}
   description: +15 ability power.
   effects:
-  - rid: 1299951624741191796
+  - rid: 1299951630501806230
   icon: {fileID: 0}
   modelPrefab: {fileID: 0}
   references:
     version: 2
     RefIds:
-    - rid: 1299951624741191796
+    - rid: 1299951630501806230
       type: {class: StatModifierEffect, ns: NinjaRealm.Core.Definitions.Effects, asm: NinjaRealm.Core}
       data:
         holders: 0
