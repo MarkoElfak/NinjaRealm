@@ -18,6 +18,7 @@ namespace NinjaRealm.Editor
         public const string Root = "Assets/_Project/Art/Meshy";
         public const string CharactersRoot = Root + "/Characters";
         public const string AnimationsRoot = Root + "/Animations";
+        public const string BossesRoot = Root + "/Bosses";
 
         /// <summary>Clips that play on repeat. Every other clip plays once.</summary>
         public static readonly string[] LoopingClips = { "Idle", "Run" };
@@ -68,9 +69,10 @@ namespace NinjaRealm.Editor
             importer.materialImportMode = ModelImporterMaterialImportMode.ImportViaMaterialDescription;
             importer.materialLocation = ModelImporterMaterialLocation.InPrefab;
 
-            // Rigged characters and animation clips share one humanoid setup. Unrigged models
-            // (buildings, props, characters before rigging) stay static.
-            var animated = IsUnder(assetPath, AnimationsRoot) || (IsUnder(assetPath, CharactersRoot) && HasSkeleton(assetPath));
+            // Rigged characters (and the troll, the one boss on two legs) and animation clips share one
+            // humanoid setup. Unrigged models (buildings, props, the dragon and kraken) stay static.
+            var animated = IsUnder(assetPath, AnimationsRoot) ||
+                           ((IsUnder(assetPath, CharactersRoot) || IsUnder(assetPath, BossesRoot)) && HasSkeleton(assetPath));
             if (animated)
             {
                 importer.animationType = ModelImporterAnimationType.Human;
