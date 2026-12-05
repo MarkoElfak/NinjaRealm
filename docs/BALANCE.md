@@ -187,7 +187,7 @@ From stage 1-3 on, every stage puts special tiles on the board (see `docs/ARCHIT
 | Meditation Stone | Everyone: +30 starting mana | Everyone: -20% attack speed |
 | Mud Flats | Everyone: +25 armor and magic resist | Everyone: -40% move speed |
 
-* Stages put 1 to 3 tiles on the player's half in chapter 1, 3 to 4 later, and from 1-6 on, 1 to 3 on the enemy's half under the enemies they help (`TileTests.EnemyTiles_LieUnderAnEnemyTheyHelp` checks that).
+* Stages put 1 to 3 tiles on the player's half in chapter 1 and 2 to 5 later, and from 1-6 on, 1 to 3 on the enemy's half under the enemies they help (`TileTests.EnemyTiles_LieUnderAnEnemyTheyHelp` checks that).
 * The walker moves ninjas off tiles that only hurt them and puts the ninja a tile helps most onto it. It leaves trade-off tiles alone, so a real player who uses them well needs fewer fights.
 * **Walk with tiles** (seeds 1 to 3): 211, 155 and 174 fights (was 201, 198 and 193). Chapters took 18 / 74 / 119, 45 / 26 / 84 and 25 / 42 / 107. The team ended at an average level of 10.8 to 12.5 and 2.1 to 2.3 stars. The longest stages were Stone Fortress (3-5: 46 and 20 tries on seeds 1 and 2), Shogun's Guard (3-8: 26 tries on seed 3), Smoke Temple (2-7: 22 on seed 1) and Coast Road (3-1: 16 on seed 3). Stone Fortress puts two Stone Ridges and a Barricade under its enemies; if it stays a wall, take one Stone Ridge off it first.
 
