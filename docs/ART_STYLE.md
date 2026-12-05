@@ -85,4 +85,5 @@ The village (`Assets/Scenes/Village.unity`, see `docs/ARCHITECTURE.md`) uses one
 | `Shrine` | Shrine | small Shinto shrine on a stone base, curved dark-blue roof, red lacquered wood, rope with paper streamers, offering box, glowing lanterns, front view |
 | `Mint` | Mint | Japanese mint building with a treasury storehouse, thick white plaster walls, dark-blue tile roof, gold coin sign, chests of gold coins at the door, front view |
 | `SteelMine` | Steel Mine | mountain mine entrance with a wooden frame in a rocky cliff, mine cart on rails with iron ore, lanterns, small wooden hut with a dark-blue roof, front view |
+| `BossArena` | Boss Arena | Japanese boss fighting arena, round stone arena ring with tiered stone steps, a big red torii gate at the entrance hung with carved demon oni masks, war drums, burning braziers on stone posts, rope barrier with paper streamers, three-quarter front view (smart topology `meshy-t2.5`, 8,000 polygons) |
 
